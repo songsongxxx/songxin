@@ -9,7 +9,7 @@ html, body {
 
 @font-face {
     font-family: 'HIDESerif';
-    src: url('/font/HIDESerif 0.9.4.otf') format('opentype');
+    src: url('../font/HIDESerif 0.9.4.otf') format('opentype');
     font-weight: normal;
     font-style: normal;
 }
@@ -217,59 +217,6 @@ img {
     width: 33.9%;
 }
 
-/* ��������������ʽ */
-::-webkit-scrollbar {
-    width: 8px; /* �������Ŀ��� */
-    height: 8px; /* �������ĸ߶ȣ�����ˮƽ�������� */
-}
-
-
-/* �������Ļ��� */
-::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, #bbb, #999); /* ���ӽ���Ч�� */
-    border-radius: 8px; /* ����Բ�� */
-    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.2); /* ��������Ӱ��������θ� */
-    transition: background 0.3s ease, box-shadow 0.3s ease; /* ƽ������ͣ����Ч�� */
-}
-
-    /* ��������ͣʱ����ʽ */
-    ::-webkit-scrollbar-thumb:hover {
-        background: linear-gradient(180deg, #999, #777); /* ��ͣʱ����Ľ��� */
-        box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.3); /* ������Ӱ */
-    }
-
-/* ����������Ĺ����ʽ */
-::-webkit-scrollbar-horizontal {
-    height: 8px; /* ����������߶� */
-}
-
-/* ����������Ļ�����ʽ */
-::-webkit-scrollbar-thumb-horizontal {
-    background: linear-gradient(90deg, #bbb, #999); /* ���򻬿�Ľ��䷽�����Ϊˮƽ */
-}
-
-    /* ˮƽ�������Ļ�����ͣ��ʽ */
-    ::-webkit-scrollbar-thumb-horizontal:hover {
-        background: linear-gradient(90deg, #999, #777); /* �����ˮƽ���� */
-    }
-
-/* ֧�ְ�ɫģʽ */
-@media (prefers-color-scheme: dark) {
-    ::-webkit-scrollbar-track {
-        background: linear-gradient(180deg, #333, #444); /* ��ɫ������� */
-        box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.5);
-    }
-
-    ::-webkit-scrollbar-thumb {
-        background: linear-gradient(180deg, #666, #444); /* ��ɫ���鱳�� */
-        box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.5);
-    }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: linear-gradient(180deg, #444, #222); /* ��ɫ������ͣЧ�� */
-        }
-}
-
 /* 普通黑色粗体 */
 body, * {
     font-weight: bold !important;
@@ -319,3 +266,11 @@ body, * {
     max-width: 160px !important;
   }
 }
+#about-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+#about-stage canvas { display: block; width: 100%; height: 100%; }
+.mobile-about #body-content { position: relative; }

@@ -1,0 +1,79 @@
+.image_container img {
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.image_container img:hover {
+    transform: scale(1.1);
+}
+
+img {
+    margin-right: 0.5vw;
+    height: 100%;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+img:hover {
+    transform: scale(1.1);
+}
+
+#modal {
+    position: fixed;
+    display: none;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 99;
+    overflow: hidden;
+}
+
+#modal img {
+    position: absolute;
+    max-width: 90vw;
+    max-height: 90vh;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+    transform: translate(-50%, -50%);
+}
+
+.modal-label {
+    position: absolute;
+    top: 50%;
+    font-size: 16px;
+    color: white;
+    font-weight: 100;
+    padding: 5px 10px;
+    transform: translateY(-50%);
+    z-index: 100;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+}
+
+#leftLabel {
+    left: 10px;
+}
+
+#rightLabel {
+    right: 10px;
+}
+
+.image-container {
+    position: absolute;
+    left: 23px;
+    top: 48%;
+    transform: translateY(-50%);
+    text-align: center;
+}
+
+.exit-text {
+    margin-top: 5px;
+    font-size: 9px;
+    color: white;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}

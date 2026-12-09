@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Selected Contributions</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2016%2016%27/%3E">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body { color: #35323b; cursor: auto; }
+        main { margin: 15vh auto 4rem; }
+        .intro { padding-inline: clamp(24px, 5vw, 80px); max-width: 48rem; margin: auto; }
+        .projects { width: min(84%, 96rem); margin: clamp(36px, 7vh, 80px) auto 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1vw; }
+        .project { position: relative; display: block; color: white; }
+        .project img { display: block; width: 100%; aspect-ratio: 1.96; object-fit: cover; }
+        .caption { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 5%; gap: .25em; background: linear-gradient(transparent, #16141ceb); opacity: 0; transition: opacity .18s; }
+        .caption strong { font-size: clamp(20px, 2.2vw, 36px); }
+        .project:hover .caption, .project:focus-visible .caption { opacity: 1; }
+        @media (hover: none) { .caption { opacity: 1; } }
+        @media (max-width: 680px) { .projects { width: calc(100% - 48px); grid-template-columns: 1fr; } .project { grid-column: 1; } }
+        h1 { margin: 0 0 .5em; font-size: clamp(36px, 6vw, 76px); font-weight: normal; }
+        p { max-width: 38em; font-size: clamp(17px, 2vw, 24px); line-height: 1.5; }
+    </style>
+    <link rel="stylesheet" href="css/navigation.css">
+<link rel="stylesheet" href="css/mobile.css" media="(max-width: 760px)">
+    <link rel="stylesheet" href="css/scrollbars.css">
+    <link rel="stylesheet" href="css/cursor.css">
+    <script defer src="js/ascii-cursor.js"></script>
+</head>
+<body class="mobile-contributions">
+    <nav class="page-nav" aria-label="Page navigation">
+        <a class="nav-left" href="index.html">back home</a>
+    </nav>
+    <main>
+        <header class="intro">
+        <h1>Selected Contributions</h1>
+        <p>Selected technical and creative contributions to projects by other artists and studios.</p>
+        </header>
+        <div class="projects">
+            <a class="project" href="contribution/1/guanyin-ii-the-caretaker.html">
+                <img src="contribution/1/guanyin_ii_the_caretaker_still_11.png" alt="">
+                <span class="caption"><strong>Guanyin II: The Caretaker</strong><span>Lawrence Lek · 2026</span><span>Game Design/Programming · Character/Environment Design</span></span>
+            </a>
+            <a class="project" href="contribution/2/anima-kinesis.html">
+                <img src="contribution/2/anima_kinesis_primitive_warfare_still_01.png" alt="">
+                <span class="caption"><strong>ANIMA KINESIS: Primitive Warfare</strong><span>2026–ongoing</span><span>UI/UX Designer</span></span>
+            </a>
+            <a class="project" href="contribution/3/somna-spores.html">
+                <img src="contribution/3/somna_spores_still_03.png" alt="">
+                <span class="caption"><strong>Somna Spores</strong><span>UGLY HOUSEWIFE · Audrey and Song Xin</span></span>
+            </a>
+        </div>
+    </main>
+</body>
+</html>

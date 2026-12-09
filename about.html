@@ -6,24 +6,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title>ABOUT</title>
-    <link rel="icon" href="sword.jpg" type="image/jpg">
-    <link rel="stylesheet" href="/css/style_about.css">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2016%2016%27/%3E">
+    <link rel="stylesheet" href="css/style_about.css">
     <link rel="stylesheet" href="https://use.typekit.net/iip6ucd.css">
-    <script defer=defer>
-        document.addEventListener('DOMContentLoaded', function () {
-            document.getElementById("body-content").classList.add('show-content')
-
-        });</script>
-
-    <!-- css fix -->
-    <link rel="stylesheet" href="/css/addon.css" />
+    <script defer src="js/page-reveal.js"></script>
 
 
-
+    <link rel="stylesheet" href="css/addon.css" />
+    <link rel="stylesheet" href="css/cv-reader.css">
+    <script defer src="js/cv-reader.js"></script>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.128/examples/js/loaders/GLTFLoader.js"></script> <!-- GLTF 加载器 -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/examples/js/loaders/GLTFLoader.js"></script>
 
 
     <!-- ✅ 引入 DRACOLoader -->
@@ -31,8 +25,11 @@
     <!-- ✅ 引入 DOrbitControls -->
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 
-<!-- ✅ PointerLockControls 是 Three.js 官方的第一人称视角控制器，能让你用鼠标控制视角，键盘控制走动，像在虚拟世界里自由探索。 -->
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/PointerLockControls.js"></script>
+
+    <link rel="stylesheet" href="css/navigation.css">
+<link rel="stylesheet" href="css/mobile.css" media="(max-width: 760px)">
+    <link rel="stylesheet" href="css/scrollbars.css">
+    <link rel="stylesheet" href="css/cursor.css">
 </head>
 
 
@@ -106,13 +103,13 @@
 
   </style>
 </head>
-<body>
+<body class="mobile-about">
+    <div id="about-stage" aria-hidden="true"></div>
 
     <div id="body-content">
-        <div class="navigation_container">
-            <a href="index.html">
-                <:::::::::::::::::}] back </a>
-        </div>
+        <nav class="page-nav about-nav" aria-label="Page navigation">
+        <a class="nav-left" href="index.html">back home</a>
+    </nav>
         <div class="image_container">
             <div class="text_grid">
                 <div class="row1">
@@ -168,8 +165,6 @@
                         </b>
                     </div>
 
-
-
                     <div class="column6">
 
 
@@ -193,7 +188,7 @@
                 </div>
 
             </div>
-          <!--   <img class="tilt__content" src="about_bio001 copy.png" alt="About Image" style="opacity: 0.5;">-->
+
         </div>
     </div>
 
@@ -225,27 +220,22 @@
  \* */
   \ /
    ¤    </pre>
-  <script>
-    (function () {
-      const el = document.getElementById('ascii-cursor');
-      if (!el) return;
-      const frameOpen = ["(\\___/)", " \\* */", "  \\ /", "   ¤    "].join("\n");
-      const frameBlink = ["(\\___/)", " \\^ ^/", "  \\ /", "   *    "].join("\n");
-      el.textContent = frameOpen;
-      function doBlinkOnce(){ el.textContent = frameBlink; setTimeout(()=>{ el.textContent = frameOpen; },120); }
-      (function schedule(){
-        setTimeout(()=>{
-          if (Math.random() < 0.5) { doBlinkOnce(); setTimeout(doBlinkOnce,180); } else { doBlinkOnce(); }
-          schedule();
-        }, 800 + Math.random()*1800);
-      })();
-      const move = (e)=>{ el.style.left = e.clientX+'px'; el.style.top = e.clientY+'px'; el.style.opacity = '1'; };
-      document.addEventListener('mousemove', move);
-      document.addEventListener('mouseleave', ()=>{ el.style.opacity = '0'; });
-      document.addEventListener('mouseenter', ()=>{ el.style.opacity = '1'; });
-    })();
-  </script>
+  <script src="js/ascii-cursor.js"></script>
 
+  <a class="cv-book about-cv" href="assets/cv/songxin%27s%20cv.pdf" aria-label="Read Song Xin’s CV">
+    <svg viewBox="0 0 100 136" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="cv-paper-tone" x2="0" y2="1" gradientUnits="objectBoundingBox">
+          <stop offset="0" stop-color="#fff"/><stop offset=".63" stop-color="#fff"/>
+          <stop offset="1" stop-color="#d9d8d9"/>
+        </linearGradient>
+      </defs>
+      <path d="M1 1h74l24 23v111H1Z" fill="url(#cv-paper-tone)" stroke="#929094"/>
+      <path d="M75 1v23h24Z" fill="#dfdce7" stroke="#9996a1" stroke-linejoin="round"/>
+      <path d="M82 81q0 5-5 5 5 0 5 6 0-6 5-6-5 0-5-5Z" fill="#78747e"/>
+      <text x="50" y="124" text-anchor="middle" fill="#373539" style="font: italic 44px Georgia, serif">CV</text>
+    </svg>
+  </a>
 </body>
 
 </html>

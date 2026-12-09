@@ -1,22 +1,19 @@
-// qqspace.js
-// ✅ 使用 ES module CDN
-//import * as THREE from 'https://cdn.skypack.dev/three@0.128.0';
-//import { FBXLoader } from 'https://cdn.skypack.dev/three@0.128.0/examples/jsm/loaders/FBXLoader.js';
-//import { OrbitControls } from 'https://cdn.skypack.dev/three@0.128.0/examples/jsm/controls/OrbitControls.js';
-
-// ✅ 使用 UNPKG 的 ES 模块 CDN（不能混用其他 CDN）
-
-
 let mixer;
-let smallMixer;
-let model;
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
 const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.setClearColor(0xffffff, 1);
-document.body.appendChild(renderer.domElement);
+const stage = document.getElementById('about-stage');
+stage.appendChild(renderer.domElement);
+function resizeScene() {
+    const width = stage.clientWidth;
+    const height = stage.clientHeight;
+    renderer.setSize(width, height, false);
+    camera.aspect = width / Math.max(1, height);
+    camera.updateProjectionMatrix();
+}
+resizeScene();
 renderer.physicallyCorrectLights = true;
 renderer.outputEncoding = THREE.sRGBEncoding;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -56,8 +53,8 @@ scene.add(createRedAxis(new THREE.Vector3(0, 0, 0), new THREE.Vector3(axisLength
 scene.add(createRedAxis(new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, axisLength, 0)));
 scene.add(createRedAxis(new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 0, axisLength)));
 
-loader.load('/3d/hurtmice.glb', function (gltf) {
-    model = gltf.scene;
+loader.load('3d/hurtmice.glb', function (gltf) {
+    const model = gltf.scene;
     model.traverse((child) => {
         if (child.isMesh) {
             child.material.transparent = false;
@@ -96,54 +93,6 @@ loader.load('/3d/hurtmice.glb', function (gltf) {
     console.error("❌ GLB 加载失败:", error);
 });
 
-// 删除聚光灯和光束相关代码
-// const spotTarget = new THREE.Object3D();
-// spotTarget.position.set(0, 0, 0); // 指向模型中心
-// scene.add(spotTarget);
-
-// const spot = new THREE.SpotLight(0xff2a2a, 4, 14, Math.PI / 9, 0.4, 2);
-// spot.position.set(0, 5, 0); // 放在模型正上方
-// spot.target = spotTarget;
-// spot.castShadow = true;
-// spot.shadow.mapSize.set(1024, 1024);
-// spot.shadow.bias = -0.0001;
-// scene.add(spot);
-// scene.add(spot.target);
-
-// const height = spot.distance || 10;
-// const radius = Math.tan(spot.angle) * height;
-// const coneGeo = new THREE.ConeGeometry(radius, height, 32, 1, true);
-// coneGeo.translate(0, -height/2, 0);
-// const coneMat = new THREE.MeshBasicMaterial({
-//     color: 0xff2a2a,
-//     transparent: true,
-//     opacity: 0.22,
-//     depthWrite: false,
-//     blending: THREE.AdditiveBlending,
-//     side: THREE.DoubleSide
-// });
-// const beam = new THREE.Mesh(coneGeo, coneMat);
-// beam.position.copy(spot.position);
-// scene.add(beam);
-
-// const tmp = new THREE.Vector3();
-// function updateBeam() {
-//     spot.target.getWorldPosition(tmp);
-//     beam.lookAt(tmp);
-// }
-
-// 用网格线替换地面
-// 删除或注释原地面 mesh：
-// const ground = new THREE.Mesh(
-//     new THREE.PlaneGeometry(12, 12),
-//     new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1 })
-// );
-// ground.rotation.x = -Math.PI / 2;
-// ground.position.y = -0.1;
-// ground.receiveShadow = true;
-// scene.add(ground);
-
-// 新增线框地面
 const grid = new THREE.GridHelper(12, 24, 0xff2222, 0x888888);
 grid.position.y = -0.1;
 scene.add(grid);
@@ -173,11 +122,8 @@ function animate() {
     }
 
     if (mixer) mixer.update(0.016);
-    if (smallMixer) smallMixer.update(0.016);
 
     renderer.render(scene, camera);
 }
 
-window.addEventListener('resize', () => {
-    location.reload();
-});
+new ResizeObserver(resizeScene).observe(stage);

@@ -1,0 +1,75 @@
+﻿.viewing-images, .viewing-images body { overflow: hidden !important; }
+dialog.image-viewer {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+  color: white;
+  cursor: auto;
+}
+.image-viewer::backdrop { background: rgb(12 12 14 / 88%); }
+.image-viewer[open] {
+  display: grid;
+  grid-template: " . . close" 44px "prev photo next" minmax(0, 1fr) ". . ." 44px / 48px minmax(0, 1fr) 48px;
+  gap: 4px;
+}
+.viewer-stage {
+  grid-area: photo;
+  display: grid;
+  place-items: center;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  touch-action: pan-y pinch-zoom;
+}
+.image-viewer .viewer-stage img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+  transform: none;
+  border-radius: clamp(10px, 2vw, 36px);
+  box-shadow: 0 0 14px #ffffff38;
+}
+.image-viewer button {
+  place-self: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: inherit;
+  font: 26px/1 sans-serif;
+  cursor: pointer;
+}
+.image-viewer button:disabled { opacity: .25; cursor: default; }
+.viewer-stage:has(.scene-frame) { container-type: size; }
+.image-viewer .viewer-stage .scene-frame {
+  width: min(100cqw, 200cqh);
+  height: auto;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+}
+.viewer-stage img[data-zoom], .albums img[data-zoom] { object-view-box: inset(3%); }
+.viewer-prev { grid-area: prev; }
+.viewer-next { grid-area: next; }
+.viewer-close { grid-area: close; }
+@media (max-width: 760px) {
+  .mobile-work .image-viewer button {
+    color: #fff !important;
+    font: 26px/1 sans-serif !important;
+    touch-action: manipulation;
+  }
+  .image-viewer[open] {
+    grid-template: ". . close" 44px "photo photo photo" minmax(0, 1fr) "prev . next" 44px / 44px 1fr 44px;
+  }
+}

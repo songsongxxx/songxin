@@ -5,62 +5,38 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title>RESONANCE</title>
-    <link rel="icon" href="assets/sword.jpg" type="image/jpg">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2016%2016%27/%3E">
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/style__projects.css">
-    <!-- removed Typekit to enforce HIDESerif only -->
-    <!-- <link rel="stylesheet" href="https://use.typekit.net/iip6ucd.css"> -->
 
-    <script defer>
-        document.addEventListener('DOMContentLoaded', function () {
-            document.getElementById("body-content").classList.add('show-content')
+    <script defer src="js/project-trail.js"></script>
+    <script defer src="js/page-reveal.js"></script>
 
-        });
-    </script>
 
-    <!-- css fix -->
     <link rel="stylesheet" href="css/addon.css" />
 
+    <link rel="stylesheet" href="css/navigation.css">
+<link rel="stylesheet" href="css/mobile.css" media="(max-width: 760px)">
+    <link rel="stylesheet" href="css/image-viewer.css">
+    <link rel="stylesheet" href="css/scrollbars.css">
+    <link rel="stylesheet" href="css/cursor.css">
 </head>
 
-<body>
+<body class="mobile-work">
 
 
-    <!-- Modal -->
-    <div id="modal" class="modal">
-        <!-- 左侧翻图标识 -->
-        <span id="leftLabel" class="modal-label"><::::::::::::::::: }] ---- </span>
 
-        <img id="modalImage" class="modal-image">
-
-        <!-- 右侧翻图标识 -->
-        <span id="rightLabel" class="modal-label"> ----[{   :::::::::::::::::></span>
-
-        <!-- <img id="rightImage" src="star_cursor_32px.cur">-->
-        <div id="leftContainer" class="image-container">
-            <!-- 左箭头下方的文字 -->
-            <div id="leftText" class="exit-text">𝘤𝘭𝘪𝘤𝘬 𝘵𝘩𝘦 𝘪𝘮𝘢𝘨𝘦 𝘵𝘰 𝘦𝘹𝘪𝘵</div>
-        </div>
-
-    </div>
+    
 
     <div id="body-content">
 
 
         <div class="top_container">
-            <div class="navigation_container">
-                <a href="index.html">
-                    <:::::::::::::::::}] back
-                </a>
-
-                <a href="skin_bones2.html">
-                    <:::::::::::::::::}] previous
-                </a>
-
-                <a href="scar.html">
-                    next [{:::::::::::::::::>
-                </a>
-            </div>
+            <nav class="page-nav" aria-label="Page navigation">
+        <a class="nav-left" href="index.html">back home</a>
+        <a class="nav-left" href="skin_bones2.html">previous</a>
+        <a class="nav-right" href="scar.html">next</a>
+    </nav>
             <div class="text_container">
                 <div class="description_container">
                     <div class="title_container">
@@ -91,19 +67,19 @@
         <div>
             <div class="bottom_container">
                 <div class="video_container">
-                    <video src="assets/ResResonance.mp4" controls autoplay muted loop></video>
+                    <video src="assets/ResResonance.mp4" controls data-autoplay preload="none" muted loop></video>
                 </div>
 
                 <div class="image_container enlarged-horizontal">
                     <img src="assets/Respic1.jpeg" alt="Description of the image" class="clickable-image">
-                    <img src="assets/Respic2.jpeg" alt="Description of the image" class="clickable-image">
-                    <img src="assets/Respic3.jpeg" alt="Description of the image" class="clickable-image">
+                    <img loading="lazy" decoding="async" src="assets/Respic2.jpeg" alt="Description of the image" class="clickable-image">
+                    <img loading="lazy" decoding="async" src="assets/Respic3.jpeg" alt="Description of the image" class="clickable-image">
                 </div>
 
                 <div class="image_container">
-                    <img src="assets/Respic4.jpeg" alt="Description of the image" class="clickable-image">
-                    <img src="assets/Resanother line to desplay01.png" alt="Description of the image" class="clickable-image">
-                    <img src="assets/Resanother line to desplay02.png" alt="Description of the image" class="clickable-image">
+                    <img loading="lazy" decoding="async" src="assets/Respic4.jpeg" alt="Description of the image" class="clickable-image">
+                    <img loading="lazy" decoding="async" src="assets/Resanother line to desplay01.png" alt="Description of the image" class="clickable-image">
+                    <img loading="lazy" decoding="async" src="assets/Resanother line to desplay02.png" alt="Description of the image" class="clickable-image">
                 </div>
 
                 <div class="others_text" style="margin-bottom: 30%;">
@@ -118,245 +94,22 @@
 
             </div>
 
-            <!-- Modal -->
-            <div id="modal" class="modal">
-                <img id="modalImage" class="modal-image">
-            </div>
+        
 
         </div>
 
-        <style>
-            /* 缩略图样式 */
-            .image_container img {
-                cursor: pointer;
-                transition: transform 0.2s ease;
-            }
+        <link rel="stylesheet" href="css/gallery.css">
 
-                .image_container img:hover {
-                    transform: scale(1.1);
-                }
-
-            /* 缩略图样式 */
-            img {
-                margin-right: 0.5vw;
-                height: 100%;
-                cursor: pointer;
-                transition: transform 0.2s ease;
-            }
-
-                img:hover {
-                    transform: scale(1.1); /* 放大效果 */
-                }
-
-            /* Modal styles */
-            .modal {
-                display: none; /* 默认隐藏 */
-                position: fixed;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                background-color: rgba(0, 0, 0, 0.8); /* 黑色透明背景 */
-                z-index: 1000;
-                overflow: hidden; /* 确保模态框内内容不会溢出 */
-            }
-
-                .modal img {
-                    position: absolute; /* 用于动态定位 */
-                    max-width: 90vw; /* 最大宽度适配屏幕 */
-                    max-height: 90vh; /* 最大高度适配屏幕 */
-                    border-radius: 10px;
-                    box-shadow: 0 0 15px rgba(255, 255, 255, 0.8); /* 白色发光效果 */
-                    transform: translate(-50%, -50%); /* 基于中心点定位 */
-                }
-        </style>
-
-
-        <style>
-            #modal {
-                position: fixed;
-                display: none; /* 默认隐藏 */
-                top: 0;
-                left: 0;
-                right: 0;
-                bottom: 0;
-                width: 100%;
-                height: 100%;
-                background-color: rgba(0, 0, 0, 0.8); /* 黑色透明背景 */
-                z-index: 99;
-                /* overflow: hidden; /* 确保模态框内内容不会溢出 */
-            }
-
-                #modal img {
-                    position: absolute; /* 用于动态定位 */
-                    max-width: 90vw; /* 最大宽度适配屏幕 */
-                    max-height: 90vh; /* 最大高度适配屏幕 */
-                    height: auto;
-                    border-radius: 10px;
-                    box-shadow: 0 0 15px rgba(255, 255, 255, 0.8); /* 白色发光效果 */
-                    transform: translate(-50%, -50%); /* 基于中心点定位 */
-                }
-
-            /* 左右翻图标识 */
-            .modal-label {
-                position: absolute;
-                top: 50%;
-                font-size: 16px;
-                color: white;
-                font-weight: 100;
-                padding: 5px 10px;
-                transform: translateY(-50%);
-                z-index: 100;
-                text-shadow: 0 0 15px rgba(255, 255, 255, 0.8); /* 外发光效果 */
-            }
-
-            #leftLabel {
-                left: 10px;
-            }
-
-            #rightLabel {
-                right: 10px;
-            }
-
-            /* 左右箭头 */
-            #leftImage, #rightImage {
-                width: 32px;
-                height: 32px;
-                position: absolute;
-                top: 50%;
-                transform: translateY(-50%);
-                z-index: 100;
-            }
-
-            #leftImage {
-                left: 10px;
-            }
-
-            #rightImage {
-                right: 10px;
-            }
-
-
-            /* 包裹左箭头和文字的容器 */
-            .image-container {
-                position: absolute;
-                left: 23px;
-                top: 48%;
-                transform: translateY(-50%);
-                text-align: center; /* 确保文字居中 */
-            }
-
-            /* 左箭头下方的文字 */
-            .exit-text {
-                margin-top: 5px;
-                font-size: 9px;
-                color: white;
-                font-weight: bold;
-                text-shadow: 0 0 10px rgba(255, 255, 255, 0.8); /* 外发光效果 */
-            }
-        </style>
-
-        <script>
-            const images = document.querySelectorAll(".clickable-image");
-            const modal = document.getElementById("modal");
-            const modalImage = document.getElementById("modalImage");
-            var selectedModalItem = null
-
-            function selectImage(img) {
-                selectedModalItem = img;
-                console.log(`select ${img.nodeName}, ${img.src}`);
-
-                // 设置模态框图片源
-                modalImage.src = img.src;
-
-                // 获取缩略图的中心点位置
-                const rect = img.getBoundingClientRect();
-                const centerX = rect.left + rect.width / 2; // 缩略图中心点 X 坐标
-                const centerY = rect.top + rect.height / 2; // 缩略图中心点 Y 坐标
-
-                // 将图片初始位置设置为缩略图中心
-                modalImage.style.left = `${centerX}px`;
-                modalImage.style.top = `${centerY}px`;
-
-                // 等待图片加载后将其移至屏幕中央
-                setTimeout(() => {
-                    modalImage.style.left = "50%";
-                    modalImage.style.top = "50%";
-                }, 0);
-
-                // 显示模态框
-                modal.style.display = "block";
-            }
-
-            // 点击缩略图时显示模态框
-            images.forEach(img => {
-                img.addEventListener("click", (e) => {
-                    selectImage(img);
-                });
-            });
-
-
-            // 点击模态框关闭
-            modal.addEventListener("click", (e) => {
-                let parent = selectedModalItem?.parentNode;
-                if (parent == null || !parent.classList.contains("image_container")) {
-                    modal.style.display = "none";
-                    return;
-                }
-
-                let d = Math.floor(e.clientX / modal.clientWidth * 3);
-                if (d == 0) {   // left of screen
-                    if (selectedModalItem.previousElementSibling) {
-                        let prev = selectedModalItem.previousElementSibling;
-                        while (prev != null && !prev.classList.contains("clickable-image")) {
-                            prev = prev.previousElementSibling;
-                        }
-                        if (prev != null) {
-                            selectImage(prev);
-                        }
-                    }
-                } else if (d == 2) { // right of screen
-                    if (selectedModalItem.nextElementSibling) {
-                        let next = selectedModalItem.nextElementSibling;
-                        while (next != null && !next.classList.contains("clickable-image")) {
-                            next = next.nextElementSibling;
-                        }
-                        if (next != null) {
-                            selectImage(next);
-                        }
-                    }
-                } else {    // middle of screen d==1
-                    modal.style.display = "none"; // 隐藏模态框
-                    selectedModalItem = null;
-                }
-            });
-
-
-        </script>
+        <script src="js/gallery.js"></script>
 
 
     </div>
 
     <!-- ASCII cursor (shared) -->
-    <pre id="ascii-cursor" class="ascii-cursor" aria-hidden="true">(\___/)
+    <pre id="ascii-cursor" data-slow-blink class="ascii-cursor" aria-hidden="true">(\___/)
  \* */
   \ /
    ¤    </pre>
-    <script>
-      (function () {
-        const el = document.getElementById('ascii-cursor');
-        if (!el) return;
-        const frameOpen = ["(\\___/)", " \\* */", "  \\ /", "   ¤    "].join("\n");
-        const frameBlink = ["(\\___/)", " \\^ ^/", "  \\ /", "   *    "].join("\n");
-        el.textContent = frameOpen;
-        function doBlinkOnce(){ el.textContent = frameBlink; setTimeout(()=>{ el.textContent = frameOpen; },120); }
-        (function schedule(){ setTimeout(()=>{ if (Math.random()<0.25){ doBlinkOnce(); setTimeout(doBlinkOnce,220);} else { doBlinkOnce(); } schedule(); }, 2000+Math.random()*5000); })();
-        const move = (e)=>{ el.style.left = e.clientX+'px'; el.style.top = e.clientY+'px'; el.style.opacity = '1'; };
-        document.addEventListener('mousemove', move);
-        document.addEventListener('mouseleave', ()=>{ el.style.opacity = '0'; });
-        document.addEventListener('mouseenter', ()=>{ el.style.opacity = '1'; });
-      })();
-    </script>
+    <script src="js/ascii-cursor.js"></script>
 </body>
 </html>
-``` 

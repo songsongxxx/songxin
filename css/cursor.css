@@ -1,0 +1,48 @@
+#ascii-cursor {
+  position: fixed;
+  margin: 0;
+  top: 0;
+  left: 0;
+  will-change: transform;
+  pointer-events: none;
+  user-select: none;
+  z-index: 9999;
+  white-space: pre;
+  font-size: 12px !important;
+  line-height: 1;
+  opacity: 0;
+}
+#ascii-cursor .blink-star {
+  position: absolute;
+  left: 50%;
+  top: 35%;
+  opacity: 0;
+  font: 9px/1 monospace !important;
+  color: #756e80 !important;
+  text-shadow: 0 0 2px white;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #ascii-cursor.blinking .blink-star { animation: blink-spark 480ms ease-out; }
+  @keyframes blink-spark {
+    from { opacity: .95; transform: translate(calc(var(--dx) / 2), calc(var(--dy) / 2)); }
+    to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.65); }
+  }
+}
+@media (any-hover: hover) and (any-pointer: fine) {
+  html.mouse-active, html.mouse-active body { cursor: none; }
+  .mouse-active #ascii-cursor { display: block; }
+  :root {
+    --link-cursor: var(--arrow-dark, url("../assets/cursor-star-dark.svg") 26 6, pointer);
+  }
+  .image-viewer, .mobile-contributions .project, .red-glow-all {
+    --link-cursor: var(--arrow-light, url("../assets/cursor-star-light.svg") 26 6, pointer);
+  }
+  .image-viewer, .image-viewer .viewer-stage img,
+  :is(a[href], button:enabled:not(.cv-magnify), summary, [role="button"], [style*="cursor:pointer"]),
+  :is(a[href], button:enabled:not(.cv-magnify), summary, [role="button"]) * {
+    cursor: var(--link-cursor) !important;
+  }
+  body:has(:is(a[href], button:enabled, summary, [role="button"], [style*="cursor:pointer"]):hover) .ascii-cursor {
+    visibility: hidden;
+  }
+}

@@ -6,21 +6,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <title>(☄◣ω◢)☄song xin</title>
-    <link rel="icon" href="assets/sword.jpg" type="image/jpg" />
-    <!-- removed Typekit to enforce HIDESerif only -->
-    <!-- <link rel="preconnect" href="https://use.typekit.net" crossorigin> -->
-    <!-- <link rel="preconnect" href="https://p.typekit.net" crossorigin> -->
-    <!-- <link rel="stylesheet" href="https://use.typekit.net/iip6ucd.css" /> -->
-    <!-- remove inline @font-face; use site css only -->
-    <!-- load your site css after fonts so initial render uses the right faces -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2016%2016%27/%3E">
+
     <link rel="stylesheet" href="css/style.css" />
-    <!-- css fix -->
+
     <link rel="stylesheet" href="css/addon.css" />
+    <script defer src="js/project-trail.js"></script>
+    <script defer src="js/ascii-cursor.js"></script>
+    <link rel="stylesheet" href="css/navigation.css">
+<link rel="stylesheet" href="css/mobile.css" media="(max-width: 760px)">
+    <link rel="stylesheet" href="css/scrollbars.css">
+    <link rel="stylesheet" href="css/cursor.css">
 </head>
 
-<body>
+<body class="mobile-home">
+    <div class="scroll-guide" aria-hidden="true">
+        <i></i>
+        <svg viewBox="0 0 20 36" focusable="false">
+            <path d="M10 0v13M4 9q6 6 12 0" fill="none" stroke="#738b9d"/>
+            <path d="M2 13l8 5 8-5-8 21Z" fill="#b7c8d4" stroke="#617c91" stroke-linejoin="round"/>
+            <path d="M10 18l6-3-6 16Z" fill="#f2f6f8"/>
+        </svg>
+    </div>
     <div id="body-content">
-        <div class="header">
+        <nav class="header" aria-label="Main navigation">
             <div class="h-container1">
                 <a href="about.html">about me :C</a>
                 <span class="ascii">o()xxxx[{:::::::::::::::::::::::::::></span><br><br>
@@ -30,12 +39,16 @@
             </div>
             <div class="h-container3">
                 <span class="ascii">&lt;:::::::::::::::::::::::::::}]xxxx()o</span>
-                <a href="bio.html">&nbsp;Cv</a>
+                <a class="contributions-link" href="contributions.html" aria-describedby="contributions-note">contributions</a>
+                <a id="contributions-note" href="contributions.html">Selected technical and creative contributions to projects by other artists and studios.</a>
             </div>
-        </div>
+        </nav>
 
         <div class="tilt__container">
-            <img class="tilt__content" src="assets/sword_mainAlternative.png" alt="Sword1" />
+            <img class="tilt__content" src="assets/sword_mainAlternative.png"
+                 srcset="assets/sword-540.png 540w, assets/sword-900.png 900w, assets/sword-1200.png 1200w, assets/sword_mainAlternative.png 1482w"
+                 sizes="(max-width: 540px) 100vw, (max-width: 760px) 540px, 45vw"
+                 fetchpriority="high" alt="Sword1" />
             <svg class="svg__container" version="1.1" xmlns="http://www.w3.org/2000/svg"
                 xmlns:xlink="http://www.w3.org/1999/xlink" x="100%" y="100%" viewBox="0 0 235.5 1145"
                 style="enable-background:new 0 0 235.5 1145;" xml:space="preserve">
@@ -49,8 +62,7 @@
 
                     <svg width="800" height="600">
                         <!-- 曲线和文字路径 -->
-                        <path id="curveForVisual" d="M102.45,139.1c-3.63,8.05-8.71,22.04-9.12,40.08c-0.23,9.98-0.56,24.5,6.9,39.51
-             c3.3,6.63,5.85,8.82,7.54,15.34c2.86,11.08-0.22,21.46-3.23,28.45" style="stroke: none; fill: none;" />
+
 
                         <path id="curveForText" d="M90.45,139.1c-3.63,8.05-8.71,22.04-9.12,40.08c-0.23,9.98-0.56,24.5,6.9,39.51
              c3.3,6.63,5.85,8.82,7.54,15.34c2.86,11.08-0.22,21.46-3.23,28.45" style="fill: none; stroke: none;" />
@@ -61,66 +73,55 @@
                         <!-- 第0-1组文字 AV PERFORMANCE -->
                         <a href="Hypersensitivity.html"
                            data-title="Hypersensitivity"
-                           data-year="2025"
+                           data-year="2025–2026"
                            data-caption="HYPERSENSITIVITY"
                            data-subtitle="Medium: video game; video installation; performance (multi-format iterations of a single work)"
-                           data-img="assets//acud1.jpg">
+                           data-accent="#44140f" data-img="assets/acud1.jpg">
                             <path id="SVGID_x5F_00000001665608352497858580000012200524357628595117_x5F_" class="st0" d="M68.5,62.5
                 c6.79,3.2,31.81,13.98,63,6c30.8-7.88,47.49-28.91,52-35" />
                             <text>
                                 <textPath
                                     xlink:href="#SVGID_x5F_00000001665608352497858580000012200524357628595117_x5F_"
                                     startOffset="0%">
-                                    <tspan
+                                    <tspan class="project-title"
                                         style="font-family: 'neue-haas-grotesk-display'; font-size: 6px; font-weight: bold; fill: #787890; letter-spacing: 0.2px; ">
-                                        ✧- 01&nbsp;&nbsp;&nbsp; Hypersensitivity
+                                        ✧- 01&nbsp;&nbsp;&nbsp; HYPERSENSITIVITY
                                     </tspan>
                                 </textPath>
                             </text>
                             
-                            <path id="HALF ON GROUND,OTHER ON UNDERGROUND" class="st0" d="M68.5,74.5
+                            <path id="project01-year" class="st0" d="M68.5,74.5
                             c6.79,3.2,31.81,13.98,63,6c30.8-7.88,47.49-28.91,52-35" />
                             <text>
-                                <textPath xlink:href="#HALF ON GROUND,OTHER ON UNDERGROUND" startOffset="0%">
+                                <textPath href="#project01-year" startOffset="0%">
                                     <tspan
                                         style="font-family: 'prestige-elite-std'; font-size: 8px; font-style: italic; fill: #b8b8d0;">
                                         ҉͉̫̇͊͑</tspan>
-                                    <tspan style="font-family:'prestige-elite-std'; font-size:7px; fill: #717171;">²⁰²⁵
+                                    <tspan style="font-family:'prestige-elite-std'; font-size:7px; fill: #717171;">²⁰²⁵⁻²⁰²⁶
                                     </tspan>
                                 </textPath>
                             </text>
                         </a>
 
-
-
-                        <!-- 第0-1组文字 AV PERFORMANCE-->
-                        <a href="HalfBodyIsontheGroundandtheOtherHalfIsUnderground.html"
-                           data-title="Half Body Is on the Ground and the Other Half Is Underground"
-                           data-year="2024"
-                           data-img="assets/slug2.png"
+                        <!-- 02 · Half the body is on the ground and the other half is underground -->
+                        <a href="Half the body is on the ground and the other half is underground.html"
+                           data-title="Half the body is on the ground and the other half is underground"
+                           data-year="2024–ongoing"
+                           data-accent="#852432" data-img="assets/slug2.png"
                            data-subtitle="Medium: installation; performance (multi-format iterations of a single work)">
-                            <path id="SVGID_x5F_1_x5F_" class="st0"
-                                d="M202.45,69.1c-3.63,8.05-8.71,22.04-9.12,40.08c-0.23,9.98-0.56,24.5,6.9,39.51 c3.3,6.63,5.85,8.82,7.54,15.34c2.86,11.08-0.22,21.46-3.23,28.45" />
-                            <text>
-                                <textPath xlink:href="#SVGID_x5F_1_x5F_" startOffset="0%">
-                                    <tspan
-                                        style="font-family: 'neue-haas-grotesk-display'; font-size: 5px; font-weight: bold; fill: #787890; letter-spacing: 0.2px; ">
-                                        ✧- 02&nbsp;&nbsp;&nbsp; HALF ON GROUND,OTHER ON UNDERGROUND
-                                    </tspan>
-                                </textPath>
+                            <defs>
+                                <path id="project02-curve" d="M219 49 C214 68 197 95 201 116 C203 127 211 134 208 149 Q207 159 203 168" />
+                            </defs>
+                            <text class="artwork-index-title project-title">
+                                <textPath href="#project02-curve">✧-02&nbsp;&nbsp;&nbsp;Half the body is on the ground</textPath>
                             </text>
-                            <path id="SVGID_x5F_00000009581809835904760540000017963972527912133527_x5F_" class="st0" d="M213.11,69.19
-						c-3.14,8.25-7.37,22.52-6.7,40.56c0.37,9.97,0.91,24.49,9.26,39.03c3.69,6.42,6.37,8.45,8.44,14.86
-						c3.52,10.89,1.07,21.44-1.52,28.6" />
-                            <text>
-                                <textPath
-                                    xlink:href="#SVGID_x5F_00000009581809835904760540000017963972527912133527_x5F_"
-                                    startOffset="3.5553%">
-                                    <tspan
-                                    style="font-family:'prestige-elite-std'; font-size:8px; font-style:italic; fill: #b8b8b8;">
-                                        ҉͉̫̇͊͑ℐ𝓃𝓈𝓉𝒶𝓁𝓁𝒶𝓉𝒾𝑜𝓃</tspan>
-                                    <tspan style="font-family:'prestige-elite-std'; font-size:5px; fill: #717171;">
-                                        ²⁰²⁴</tspan>
+                            <text class="artwork-index-title project-title" transform="translate(10 0)">
+                                <textPath href="#project02-curve" startOffset="32%">and the other half is underground</textPath>
+                            </text>
+                            <text transform="translate(-13 0)">
+                                <textPath href="#project02-curve">
+                                    <tspan font-size="8" font-style="italic" fill="#b8b8b8">҉͉̫̇͊͑ℐ𝓃𝓈𝓉𝒶𝓁𝓁𝒶𝓉𝒾𝑜𝓃</tspan>
+                                    <tspan dx="5" style="font-family:'prestige-elite-std'; font-size:7px; fill: #717171;">²⁰²⁴⁻ᵒⁿᵍᵒⁱⁿᵍ</tspan>
                                 </textPath>
                             </text>
                         </a>
@@ -129,7 +130,7 @@
                         <a href="bugmod.html"
                         data-title="BUG MODE"
                            data-year="2023"
-                           data-img="assets/bug01.JPG"
+                           data-accent="#755783" data-img="assets/bug01.JPG"
                            data-subtitle="Medium: video game">
                            
                             <text>
@@ -148,11 +149,11 @@
                         <a href="bugmod.html"
                            data-title="BUG MODE"
                            data-year="2023"
-                           data-img="assets/bug01.JPG"
+                           data-accent="#755783" data-img="assets/bug01.JPG"
                            data-subtitle="Medium: video game">
                             <text>
                                 <textPath xlink:href="#curveForText1" startOffset="0%">
-                                    <tspan
+                                    <tspan class="project-title"
                                     style="font-family: 'neue-haas-grotesk-display'; font-size: 6px; font-weight: bold; fill: #787890; letter-spacing: 0.2px; ">
                                         ✧-03&nbsp&nbsp&nbspBUG MODE</tspan>
                                 </textPath>
@@ -165,7 +166,7 @@
                         <a href="skin_bones3.html"
                         data-title="SKIN AND BONES"
                         data-year="2024"
-                        data-img="assets/Skin2janice-02.jpg"
+                        data-accent="#183c7f" data-img="assets/Skin2janice-02.jpg"
                         data-subtitle="Medium: performance">
                             <text>
                                 <textPath
@@ -184,7 +185,7 @@
                                 <textPath
                                     xlink:href="#SVGID_x5F_00000173858665975278347310000014248384847787518399_x5F_"
                                     startOffset="5.2083%">
-                                    <tspan
+                                    <tspan class="project-title"
                                     style="font-family: 'neue-haas-grotesk-display'; font-size: 6px; font-weight: bold; fill: #787890; letter-spacing: 0.2px; ">
                                         ✧-04 &nbsp&nbsp&nbspSKIN AND BONES</tspan>
                                 </textPath>
@@ -199,7 +200,7 @@
                             <a href="resonance.html"
                             data-title="RESONANCE"
                             data-year="2022"
-                            data-img="assets/Respic1.jpeg"
+                            data-accent="#abb1c3" data-img="assets/Respic1.jpeg"
                             data-subtitle="Medium: installation">
                             <text>
                                 <textPath xlink:href="#curveForTextRESONATE" startOffset="0%">
@@ -220,11 +221,11 @@
                             <a href="resonance.html"
                             data-title="RESONANCE"
                             data-year="2022"
-                            data-img="assets/Respic1.jpeg"
+                            data-accent="#abb1c3" data-img="assets/Respic1.jpeg"
                             data-subtitle="Medium: installation">
                             <text>
                                 <textPath xlink:href="#curveForTextRESONATE1" startOffset="0%">
-                                    <tspan
+                                    <tspan class="project-title"
                                     style="font-family: 'neue-haas-grotesk-display'; font-size: 6px; font-weight: bold; fill: #787890; letter-spacing: 0.2px; ">
                                         ✧-05 &nbsp&nbsp&nbspRESONANCE
                                     </tspan>
@@ -237,7 +238,7 @@
                         <a href="scar.html"
                         data-title="SCAR"
                         data-year="2023"
-                        data-img="assets/Scar01.jpg"
+                        data-accent="#e17e93" data-img="assets/Scar01.jpg"
                         data-subtitle="Medium: installation">
                             <path id="SVGID_x5F_00000010299452429665857600000009701173080617424795_x5F_scar1" class="st0" d="M150.72,340.28
          c9.49-0.66,30.45-3.49,49.3-18.9c16.74-13.68,23.1-30.13,28.94-45.25c9.58-24.79,11.38-48.45,10.31-67.48"
@@ -246,7 +247,7 @@
                                 <textPath
                                     xlink:href="#SVGID_x5F_00000010299452429665857600000009701173080617424795_x5F_scar1"
                                     startOffset="5%">
-                                    <tspan
+                                    <tspan class="project-title"
                                     style="font-family: 'neue-haas-grotesk-display'; font-size: 6px; font-weight: bold; fill: #787890; letter-spacing: 0.2px; ">
                                         ✧-06 &nbsp&nbsp&nbspSCAR</tspan>
                                 </textPath>
@@ -273,14 +274,14 @@
                     <a href="Sword archive.html"
                        data-title="SWORD Archive"
                        data-year="2022–2024"
-                       data-img="assets/Futurepic3.jpeg"
+                       data-accent="#9eb2d1" data-img="assets/Futurepic3.jpeg"
                        data-subtitle="Medium: work archive">
                         <path id="SVGID_x5F_00000010299452429665857600000009701173080617424795_x5F_" class="st0" d="M18.72,463.28
 			c9.49-0.66,30.45-3.49,49.3-18.9c16.74-13.68,23.1-30.13,28.94-45.25c9.58-24.79,11.38-48.45,10.31-67.48" />
                         <text>
                             <textPath xlink:href="#SVGID_x5F_00000010299452429665857600000009701173080617424795_x5F_"
                                 startOffset="0.065%">
-                                <tspan
+                                <tspan class="project-title"
                                 style="font-family: 'neue-haas-grotesk-display'; font-size: 6px; font-weight: bold; fill: #787890; letter-spacing: 0.2px; ">
                                     ✧-07 &nbsp&nbsp&nbspSWORD✧✧ Archive</tspan>
                             </textPath>
@@ -306,7 +307,7 @@
                        data-title="OTHERS"
                        data-year="2019–2024"
                        data-subtitle="Work in the realms of: set design, fashion accessories, set design"
-                       data-img="assets/others01.01mask-sissymisfitt's performance-future shock on fold-30th November 2023.jpg">
+                       data-accent="#666666" data-img="assets/others01.01mask-sissymisfitt's performance-future shock on fold-30th November 2023.jpg">
                         <path id="SVGID_x5F_00000120519874819489593300000007429120922725532846_x5F_" class="st0" d="M190.19,501.18
 			c3.75,7.38,8.15,18.08,10.41,31.57c2.81,16.75,0.69,30.38-1.14,42.09c-2.75,17.58-5.58,19.25-6.71,29.33
 			c-1.34,11.97,0.42,29.46,15.34,52.37" />
@@ -330,68 +331,28 @@
                         <text>
                             <textPath xlink:href="#SVGID_x5F_00000018226658082081624760000008643630386258354576_x5F_"
                                 startOffset="0%">
-                                <tspan
+                                <tspan class="project-title"
                                     style="font-family: 'neue-haas-grotesk-display'; font-size: 6px; font-weight: bold; fill: #787890; letter-spacing: 0.2px;">
                                     ✧-08 &nbsp&nbsp&nbspOTHERS</tspan>
                             </textPath>
                         </text>
                     </a>
 
-                    <!-- 第0-9组文字 othe
-                    <a href="others.html"
-                       data-title="OTHERS"
-                       data-year="2019–2024"
-                       data-img="assets/others01.01mask-sissymisfitt's performance-future shock on fold-30th November 2023.jpg">
-                        <path id="SVGID_x5F_00000073711180188930606750000007544858917672139951_x5F_9" class="st0"
-                            d="M75,560.15 c11.42,36.92,23.63,65.8,32.95,85.81c10.26,22.03,21.55,43.03,41.33,79.83c7.93,14.76,14.59,26.88,19.1,35.06"
-                            transform="rotate(40, 16.81, 560.15)" />
-                        <text>
-                            <textPath xlink:href="#SVGID_x5F_00000073711180188930606750000007544858917672139951_x5F_9"
-                                startOffset="1.5223%">
-                                <tspan
-                                    style="font-family: 'neue-haas-grotesk-display'; font-size: 6px; font-weight: bold; fill: #787890; letter-spacing: 0.3px;">
-                                    ✧-08 &nbsp&nbsp&nbspOTHERS</tspan>
-                            </textPath>
-                        </text>
-                        <path id="SVGID_x5F_00000073711180188930606750000007544858917672139951_x5F_0" class="st0"
-                            d="M62,560.15 c11.42,36.92,23.63,65.8,32.95,85.81c10.26,22.03,21.55,43.03,41.33,79.83c7.93,14.76,14.59,26.88,19.1,35.06"
-                            transform="rotate(40, 16.81, 560.15)" />
-                        <text>
-                            <textPath xlink:href="#SVGID_x5F_00000073711180188930606750000007544858917672139951_x5F_0"
-                                startOffset="0%">
-                                <tspan
-                                    style="font-family: 'prestige-elite-std'; font-size: 8px; font-weight: bold; fill: #b8b8d0; letter-spacing: 0.3px; ">
-                                    ҉͉̫̇͊͑𝓌𝑜𝓇𝓀 𝒶𝓇𝒸𝒽𝒾𝓋𝑒</tspan>
-                                <tspan style="font-family:'prestige-elite-std'; font-size:10px;"> </tspan>
-                                <tspan style="font-family:'prestige-elite-std'; font-size:7px; fill: #717171;">
-                                    ²⁰¹⁹⁻²⁰²⁴</tspan>
-                            </textPath>
-                        </text>
-                        <path id="SVGID_x5F_00000073711180188930606750000007544858917672139951_x5F_8" class="st0"
-                            d="M75,560.15 c11.42,36.92,23.63,65.8,32.95,85.81c10.26,22.03,21.55,43.03,41.33,79.83c7.93,14.76,14.59,26.88,19.1,35.06"
-                            transform="rotate(40, 16.81, 560.15)" />
-                        <text>
-                            <textPath xlink:href="#SVGID_x5F_00000041256367494042601430000014184009964776218800_x5F_8"
-                                startOffset="0">
-                                <tspan
-                                    style="font-family:'prestige-elite-std'; font-size:3px;font-style:italic; fill: #b8b8b8">
-                                    ҉͉̫̇͊͑𝓌𝑜𝓇𝓀 𝒶𝓇𝒸𝒽𝒾𝓋𝑒</tspan>
-                                <tspan style="font-family:'prestige-elite-std'; font-size:10px;"> </tspan>
-                                <tspan style="font-family:'prestige-elite-std'; font-size:7px; fill: #717171;"> ²⁰²³
-                                </tspan>
-                            </textPath>
-                        </text>
-                    </a>-->
+
+                    </svg>
                 </g>
             </svg>
         </div>
 
         <!-- Hover preview overlay -->
         <div id="hover-preview" class="hover-preview" aria-hidden="true">
+            <button type="button" class="preview-close" aria-label="Close preview">?</button>
+            <a class="preview-link" tabindex="-1">
             <figure>
                 <img id="hover-preview-img" alt="">
                 <figcaption id="hover-preview-caption"></figcaption>
             </figure>
+            </a>
         </div>
 
         <!-- ASCII cursor -->
@@ -420,95 +381,28 @@
                     });
                 }
 
-                // ASCII cursor
-                const asciiCursor = document.getElementById('ascii-cursor');
-                if (asciiCursor) {
-                    const move = (e) => {
-                        asciiCursor.style.left = e.clientX + 'px';
-                        asciiCursor.style.top = e.clientY + 'px';
-                        asciiCursor.style.opacity = '1';
-                    };
-                    document.addEventListener('mousemove', move);
-                    document.addEventListener('mouseleave', () => { asciiCursor.style.opacity = '0'; });
-                    document.addEventListener('mouseenter', () => { asciiCursor.style.opacity = '1'; });
-
-                    // ASCII cursor: random blink
-                    const frameOpen = [
-                        "(\\___/)",
-                        " \\* */",
-                        "  \\ /",
-                        "   ¤    "
-                    ].join("\n");
-
-                    const frameBlink = [
-                        "(\\___/)",
-                        " \\^ ^/",
-                        "  \\ /",
-                        "   *    "
-                    ].join("\n");
-
-                    // ensure we start from the open frame
-                    asciiCursor.textContent = frameOpen;
-
-                    function doBlinkOnce() {
-                        asciiCursor.textContent = frameBlink;
-                        setTimeout(() => {
-                            asciiCursor.textContent = frameOpen;
-                        }, 120); // blink duration
-                    }
-
-                    function scheduleBlink() {
-                        const delay = 800 + Math.random() * 1800; // faster: 0.8–2.6s
-                        setTimeout(() => {
-                            // 50% chance to do a cute double-blink
-                            if (Math.random() < 0.5) {
-                                doBlinkOnce();
-                                setTimeout(doBlinkOnce, 180);
-                            } else {
-                                doBlinkOnce();
-                            }
-                            scheduleBlink(); // schedule next
-                        }, delay);
-                    }
-
-                    scheduleBlink();
-                }
-
                 // Hover preview
                 const preview = document.getElementById('hover-preview');
                 const pImg = document.getElementById('hover-preview-img');
                 const pCap = document.getElementById('hover-preview-caption');
 
-                async function resolveImageUrl(raw) {
-                    if (!raw) return null;
-                    const candidates = [
-                        raw,
-                        '../' + raw.replace(/^\.\//, ''),
-                        '/' + (window.location.pathname.split('/').filter(Boolean)[0] || '') + '/' + raw.replace(/^\/+/, '')
-                    ].filter((v, i, a) => v && a.indexOf(v) === i);
+                const link = preview.querySelector('.preview-link');
+                const close = preview.querySelector('.preview-close');
+                let hideTimer;
+                let activeProject;
 
-                    for (const url of candidates) {
-                        const ok = await new Promise((res) => {
-                            const probe = new Image();
-                            probe.onload = () => res(true);
-                            probe.onerror = () => res(false);
-                            probe.src = url;
-                        });
-                        if (ok) return url;
-                    }
-                    console.warn('Preview image not found for:', raw, 'tried:', candidates);
-                    return null;
-                }
-
-                async function showPreview(a) {
-                    const finalUrl = await resolveImageUrl(a.dataset.img);
-                    if (!finalUrl) return;
-
+                function showPreview(a, tapped = false) {
+                    clearTimeout(hideTimer);
+                    activeProject = a;
+                    link.href = a.getAttribute('href');
+                    link.tabIndex = tapped ? 0 : -1;
+                    preview.classList.toggle('touch-preview', tapped);
                     const title = a.dataset.caption || a.dataset.title || '';
                     const year = a.dataset.year || '';
                     const subtitle = a.dataset.subtitle || '';
 
-                    pImg.src = finalUrl;
+                    preview.style.setProperty('--preview-accent', a.dataset.accent);
+                    pImg.src = a.dataset.img;
                     pImg.alt = title || 'project image';
 
                     pCap.innerHTML = '';
@@ -537,7 +431,13 @@
                 }
 
                 function hidePreview() {
-                    preview.classList.remove('show');
+                    clearTimeout(hideTimer);
+                    const restoreFocus = preview.contains(document.activeElement);
+                    preview.classList.remove('show', 'touch-preview');
+                    if (restoreFocus) activeProject?.focus();
+                    activeProject = null;
+                    link.removeAttribute('href');
+                    link.tabIndex = -1;
                     preview.setAttribute('aria-hidden', 'true');
                     document.body.classList.remove('preview-open');
                     pImg.removeAttribute('src');
@@ -545,10 +445,65 @@
                     pCap.textContent = '';
                 }
 
-                document.querySelectorAll('.svg__container a').forEach((a) => {
-                    a.addEventListener('mouseenter', () => showPreview(a));
-                    a.addEventListener('mouseleave', hidePreview);
+                function scheduleHide() {
+                    if (!preview.classList.contains('touch-preview')) {
+                        clearTimeout(hideTimer);
+                        hideTimer = setTimeout(hidePreview, 180);
+                    }
+                }
+
+                document.querySelectorAll('.svg__container a[data-img]').forEach(a => {
+                    let touchInput = false;
+                    a.addEventListener('pointerdown', e => { touchInput = e.pointerType !== 'mouse'; });
+                    a.addEventListener('pointerenter', e => {
+                        if (e.pointerType === 'mouse') showPreview(a);
+                    });
+                    a.addEventListener('pointerleave', scheduleHide);
+                    a.addEventListener('click', e => {
+                        if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+                        if (!touchInput && !matchMedia('(hover: none)').matches) return;
+                        e.preventDefault();
+                        showPreview(a, true);
+                        link.focus({ preventScroll: true });
+                    });
                 });
+                link.addEventListener('pointerenter', () => clearTimeout(hideTimer));
+                link.addEventListener('pointerleave', e => {
+                    if (e.pointerType === 'mouse' && !preview.classList.contains('touch-preview')) {
+                        hidePreview();
+                    }
+                });
+                window.addEventListener('blur', hidePreview);
+                close.addEventListener('click', hidePreview);
+                preview.addEventListener('click', e => {
+                    if (e.target === preview) hidePreview();
+                });
+                document.addEventListener('keydown', e => {
+                    if (e.key === 'Escape' && activeProject) hidePreview();
+                });
+                window.addEventListener('pageshow', hidePreview);
+
+                const guide = document.querySelector('.scroll-guide');
+                let pending = false;
+                function updateGuide() {
+                    pending = false;
+                    const page = document.scrollingElement;
+                    const range = page.scrollHeight - page.clientHeight;
+                    const progress = range > 0 ? Math.max(0, Math.min(1, page.scrollTop / range)) : 0;
+                    guide.style.setProperty('--position', (progress * 100) + '%');
+                    guide.classList.toggle('visible', range > 1 && page.scrollTop < range - 2);
+                }
+                function queueGuide() {
+                    if (!pending) {
+                        pending = true;
+                        requestAnimationFrame(updateGuide);
+                    }
+                }
+                window.addEventListener('scroll', queueGuide, { passive: true });
+                window.addEventListener('resize', queueGuide);
+                window.addEventListener('pageshow', queueGuide);
+                new ResizeObserver(queueGuide).observe(document.body);
+                updateGuide();
             });
         </script>
     </div>

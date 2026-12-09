@@ -72,6 +72,25 @@ body {
 
 
 
+nav.header .contributions-link {
+    font-size: clamp(18px, 1.9vw, 34px) !important;
+}
+
+#contributions-note {
+    display: block;
+    white-space: normal;
+    max-width: 34ch;
+    margin: 4px 0 0 auto;
+    font-size: clamp(12px, 0.95vw, 16px) !important;
+    line-height: 1.35;
+    color: #69656d !important;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    #contributions-note { transition: transform 160ms ease-out; }
+    #contributions-note:hover { transform: translateY(-2px); }
+}
+
 .tilt__container {
     position: relative; 
     width: 45%;
@@ -79,6 +98,8 @@ body {
     display: flex;
     margin: auto;
     perspective: 1000px;
+    /* Center the visible blade within the artwork's transparent margins. */
+    transform: translateX(-14%);
     
 }
 
@@ -106,6 +127,64 @@ img{
     position: absolute;
     z-index: 100;
 
+}
+
+.svg__container .visited-title,
+.svg__container .visited-title textPath {
+    fill: #526d86 !important;
+}
+.project-trail { pointer-events: none; }
+.project-trail path {
+    fill: none;
+    stroke: #7793a9;
+    stroke-opacity: .52;
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+}
+.scroll-guide {
+    position: fixed;
+    z-index: 2;
+    left: max(1.6vw, env(safe-area-inset-left));
+    top: 15%;
+    bottom: max(5%, calc(env(safe-area-inset-bottom) + 36px));
+    width: 1px;
+    pointer-events: none;
+    background: linear-gradient(transparent, #7894a6a6 16%, #647f94c9 90%);
+    opacity: 0;
+    transition: opacity .25s;
+}
+.scroll-guide.visible { opacity: 1; }
+.preview-open .scroll-guide { opacity: 0; }
+.scroll-guide svg {
+    position: absolute;
+    top: calc(100% - 8px);
+    left: 50%;
+    width: 20px;
+    height: 36px;
+    transform: translateX(-50%);
+}
+.scroll-guide i {
+    position: absolute;
+    top: var(--position, 0%);
+    height: 24px;
+    width: 1px;
+    transform: translateY(calc(-1 * var(--position, 0%)));
+    background: linear-gradient(transparent, #69869d);
+}
+@media (prefers-reduced-motion: no-preference) {
+    .scroll-guide svg { animation: guide-down 2.6s ease-in-out infinite; }
+    @keyframes guide-down { 50% { transform: translate(-50%, 4px); } }
+}
+@media (max-width: 760px) {
+    .scroll-guide { left: calc(env(safe-area-inset-left) + 10px); top: 22%; bottom: max(7%, calc(env(safe-area-inset-bottom) + 27px)); }
+    .scroll-guide svg { width: 16px; height: 29px; }
+}
+
+.artwork-index-title {
+  font-size: 6px;
+  font-weight: bold;
+  fill: #787890;
+  letter-spacing: 0.2px;
 }
 
 a text {
@@ -166,44 +245,6 @@ a:hover text {
 /* Hide ASCII cursor when modal open */
 .modal-open .ascii-cursor { display: none; }
 
-
-/* ��������������ʽ */
-::-webkit-scrollbar {
-    width: 8px; /* �������Ŀ��� */
-    height: 8px; /* �������ĸ߶ȣ�����ˮƽ�������� */
-}
-
-/* �������Ĺ�� */
-::-webkit-scrollbar-track {
-    background: linear-gradient(180deg, #f9f9f9, #ececec); /* ���ӽ��䱳�� */
-    border-radius: 8px; /* ����͵�Բ�� */
-    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.1); /* ��������ӰЧ�� */
-}
-
-/* �������Ļ��� */
-::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, #bbb, #999); /* ���ӽ���Ч�� */
-    border-radius: 8px; /* ����Բ�� */
-    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.2); /* ��������Ӱ��������θ� */
-    transition: background 0.3s ease, box-shadow 0.3s ease; /* ƽ������ͣ����Ч�� */
-}
-
-    /* ��������ͣʱ����ʽ */
-    ::-webkit-scrollbar-thumb:hover {
-        background: linear-gradient(180deg, #999, #777); /* ��ͣʱ����Ľ��� */
-        box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.3); /* ������Ӱ */
-    }
-
-/* ����������Ĺ����ʽ */
-::-webkit-scrollbar-horizontal {
-    height: 8px; /* ����������߶� */
-}
-
-/* ����������Ļ�����ʽ */
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: linear-gradient(180deg, #444, #222); /* ��ɫ������ͣЧ�� */
-        }
 
 /* utility classes for cleaned header markup */
 .subtitle {
@@ -279,7 +320,6 @@ a:hover text {
   max-width: 80vw;          /* allow larger image when centered */
   max-height: 70vh;
   border-radius: clamp(48px, 6vw, 120px); /* more round */
-  box-shadow: 0 10px 30px rgba(0,0,0,0.35), 0 0 18px rgba(255, 0, 0, 0.35);
 }
 
 .hover-preview figcaption {
@@ -299,46 +339,6 @@ a:hover text {
   }
   .hover-preview img { max-width: 80vw; }
   .hover-preview figcaption { max-width: 90vw; text-align: center; }
-}
-
-/* Title: larger and stronger red glow */
-.hover-preview figcaption .hp-title {
-  display: block;
-  font-weight: 700;
-  font-size: clamp(20px, 2.4vw, 32px);
-  color: #000;
-  text-shadow:
-    0 0 4px rgba(255, 0, 0, 0.80),
-    0 0 22px rgba(255, 0, 0, 0.60),
-    0 0 46px rgba(255, 0, 0, 0.50);
-}
-
-/* Subtitle: smaller than title */
-.hover-preview figcaption .hp-subtitle {
-  display: block;
-  margin-top: 6px;
-  font-weight: 700; /* same as title */
-  font-size: clamp(14px, 1.8vw, 22px); /* smaller */
-  color: #000;
-  line-height: 1.35;
-  text-shadow:
-    0 0 3px rgba(0, 0, 0, 0.85),
-    0 0 6px rgba(255, 0, 0, 0.90),
-    0 0 24px rgba(255, 0, 0, 0.70),
-    0 0 52px rgba(255, 0, 0, 0.55);
-}
-
-/* Year: larger for emphasis */
-.hover-preview figcaption .hp-year {
-  display: inline-block;
-  margin-left: 4px;
-  font-weight: 600;
-  font-size: clamp(18px, 2.2vw, 30px); /* bigger */
-  color: #000;
-  text-shadow:
-    0 0 3px rgba(255, 0, 0, 0.70),
-    0 0 16px rgba(255, 0, 0, 0.45),
-    0 0 32px rgba(255, 0, 0, 0.35);
 }
 
 /* Hide ASCII cursor while preview is visible */

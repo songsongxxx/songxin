@@ -6,54 +6,34 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title>Hypersensitivity</title>
-    <link rel="icon" href="assets/sword.jpg" type="image/jpg">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2016%2016%27/%3E">
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/style__projects.css">
 
-    <script defer>
-        document.addEventListener('DOMContentLoaded', function () {
-            document.getElementById("body-content").classList.add('show-content')
+    <script defer src="js/project-trail.js"></script>
+    <script defer src="js/page-reveal.js"></script>
 
-        });
-    </script>
 
-    <!-- css fix -->
     <link rel="stylesheet" href="css/addon.css" />
 
+    <link rel="stylesheet" href="css/navigation.css">
+<link rel="stylesheet" href="css/mobile.css" media="(max-width: 760px)">
+    <link rel="stylesheet" href="css/image-viewer.css">
+    <link rel="stylesheet" href="css/scrollbars.css">
+    <link rel="stylesheet" href="css/cursor.css">
 </head>
 
-<body>
+<body class="mobile-work">
 
-    <!-- Modal -->
-    <div id="modal" class="modal">
-        <!-- 左侧翻图标识 -->
-        <span id="leftLabel" class="modal-label">
-            <::::::::::::::::: }] ---- </span>
 
-                <img id="modalImage" class="modal-image">
-
-                <!-- 右侧翻图标识 -->
-                <span id="rightLabel" class="modal-label"> ----[{ :::::::::::::::::></span>
-
-                <!-- <img id="rightImage" src="star_cursor_32px.cur">-->
-                <div id="leftContainer" class="image-container">
-                    <!-- 左箭头下方的文字 -->
-                    <div id="leftText" class="exit-text">𝘤𝘭𝘪𝘤𝘬 𝘵𝘩𝘦 𝘪𝘮𝘢𝘨𝘦 𝘵𝘰 𝘦𝘹𝘪𝘵</div>
-                </div>
-
-    </div>
+    
 
     <div id="body-content" class="page-hypersensitivity">
         <div class="top_container">
-            <div class="navigation_container">
-                <a href="index.html">
-                    <:::::::::::::::::}] back </a>
-
-                        <a href="HalfBodyIsontheGroundandtheOtherHalfIsUnderground.html">
-                            next[{:::::::::::::::::>
-                        </a>
-
-            </div>
+            <nav class="page-nav" aria-label="Page navigation">
+        <a class="nav-left" href="index.html">back home</a>
+        <a class="nav-right" href="Half the body is on the ground and the other half is underground.html">next</a>
+    </nav>
 
             <div class="text_container">
                 <div class="description_container">
@@ -146,11 +126,6 @@ wandering the space between rupture and reconstruction.
             </div>
         </div>
 
-
-
-
-
-
         <style>
 
             /* 模态框样式 */
@@ -217,11 +192,6 @@ wandering the space between rupture and reconstruction.
             }
         </style>
 
-
-
-
-
-
         <!-- 视频区域 -->
         <div class="bottom_container">
 
@@ -229,11 +199,11 @@ wandering the space between rupture and reconstruction.
             <!-- 第0组图片 -->
             <div class="image_container enlarged-horizontal">
                 <img src="assets/tansmedia1.png" alt="Description of the image" class="clickable-image">
-                <img src="assets/tansmedia2.png" alt="Description of the image" class="clickable-image">
-                <img src="assets/tansmedia3.png" alt="Description of the image" class="clickable-image">
+                <img loading="lazy" decoding="async" src="assets/tansmedia2.png" alt="Description of the image" class="clickable-image">
+                <img loading="lazy" decoding="async" src="assets/tansmedia3.png" alt="Description of the image" class="clickable-image">
             </div>
             <div class="image_container">
-                <video src="assets/tansmedia.mp4" controls autoplay muted loop></video>
+                <video src="assets/tansmedia.mp4" controls data-autoplay preload="none" muted loop></video>
 
             </div>
 
@@ -266,13 +236,13 @@ wandering the space between rupture and reconstruction.
 
             <!-- 第一组图片 -->
             <div class="image_container">
-                <img src="assets/acud1.jpg" alt="Description of the image" class="clickable-image">
-                <img src="assets/acud2.jpg" alt="Description of the image" class="clickable-image">
-                <img src="assets/acud3.jpg" alt="Description of the image" class="clickable-image">
+                <img loading="lazy" decoding="async" src="assets/acud1.jpg" alt="Description of the image" class="clickable-image">
+                <img loading="lazy" decoding="async" src="assets/acud2.jpg" alt="Description of the image" class="clickable-image">
+                <img loading="lazy" decoding="async" src="assets/acud3.jpg" alt="Description of the image" class="clickable-image">
 
             </div>
             <div class="image_container">
-                <video src="assets/ACUD Galerie.mp4" controls autoplay muted loop></video>
+                <video src="assets/ACUD Galerie.mp4" controls data-autoplay preload="none" muted loop></video>
 
             </div>
 
@@ -299,8 +269,8 @@ wandering the space between rupture and reconstruction.
 
             <!-- 第一组图片 -->
             <div class="image_container">
-                <img src="assets/transmission.png" alt="Description of the image" class="clickable-image">
-                <video src="assets/transmission.MOV" controls autoplay muted loop></video>
+                <img loading="lazy" decoding="async" src="assets/transmission.png" alt="Description of the image" class="clickable-image">
+                <video src="assets/transmission.MOV" controls data-autoplay preload="none" muted loop></video>
             </div>
 
             <div class="others_text">
@@ -369,10 +339,6 @@ wandering the space between rupture and reconstruction.
                 box-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
             }
         </style>
-
-
-
-
 
         <style>
             #modal {
@@ -456,67 +422,7 @@ wandering the space between rupture and reconstruction.
             }
         </style>
 
-        <script>
-            const images = document.querySelectorAll(".clickable-image");
-            const modal = document.getElementById("modal");
-            const modalImage = document.getElementById("modalImage");
-            var selectedModalItem = null
-
-            function selectImage(img) {
-                selectedModalItem = img;
-                console.log(`select ${img.nodeName}, ${img.src}`);
-
-                // 设置模态框图片源
-                modalImage.src = img.src;
-
-                // 显示模态框
-                modal.style.display = "flex";              // centered via flex
-                document.body.classList.add('modal-open'); // lock background scroll
-            }
-
-            // 点击缩略图时显示模态框
-            images.forEach(img => {
-                img.addEventListener("click", (e) => {
-                    selectImage(img);
-                });
-            });
-
-            // 点击模态框关闭
-            modal.addEventListener("click", (e) => {
-                let parent = selectedModalItem?.parentNode;
-                if (parent == null || !parent.classList.contains("image_container")) {
-                    modal.style.display = "none";
-                    return;
-                }
-
-                let d = Math.floor(e.clientX / modal.clientWidth * 3);
-                if (d == 0) {   // left of screen
-                    if (selectedModalItem.previousElementSibling) {
-                        let prev = selectedModalItem.previousElementSibling;
-                        while (prev != null && !prev.classList.contains("clickable-image")) {
-                            prev = prev.previousElementSibling;
-                        }
-                        if (prev != null) {
-                            selectImage(prev);
-                        }
-                    }
-                } else if (d == 2) { // right of screen
-                    if (selectedModalItem.nextElementSibling) {
-                        let next = selectedModalItem.nextElementSibling;
-                        while (next != null && !next.classList.contains("clickable-image")) {
-                            next = next.nextElementSibling;
-                        }
-                        if (next != null) {
-                            selectImage(next);
-                        }
-                    }
-                } else {    // middle of screen d==1
-                    modal.style.display = "none"; // 隐藏模态框
-                    selectedModalItem = null;
-                    document.body.classList.remove('modal-open'); // unlock scroll
-                }
-            });
-        </script>
+        <script src="js/gallery.js"></script>
     </div>
 
     <!-- ASCII cursor (shared) -->
@@ -524,25 +430,6 @@ wandering the space between rupture and reconstruction.
  \* */
   \ /
    ¤    </pre>
-    <script>
-      (function () {
-        const el = document.getElementById('ascii-cursor');
-        if (!el) return;
-        const frameOpen = ["(\\___/)", " \\* */", "  \\ /", "   ¤    "].join("\n");
-        const frameBlink = ["(\\___/)", " \\^ ^/", "  \\ /", "   *    "].join("\n");
-        el.textContent = frameOpen;
-        function doBlinkOnce(){ el.textContent = frameBlink; setTimeout(()=>{ el.textContent = frameOpen; },120); }
-        (function schedule(){
-          setTimeout(()=>{
-            if (Math.random()<0.5){ doBlinkOnce(); setTimeout(doBlinkOnce,180);} else { doBlinkOnce(); }
-            schedule();
-          }, 800+Math.random()*1800);
-        })();
-        const move = (e)=>{ el.style.left = e.clientX+'px'; el.style.top = e.clientY+'px'; el.style.opacity = '1'; };
-        document.addEventListener('mousemove', move);
-        document.addEventListener('mouseleave', ()=>{ el.style.opacity = '0'; });
-        document.addEventListener('mouseenter', ()=>{ el.style.opacity = '1'; });
-      })();
-    </script>
+    <script src="js/ascii-cursor.js"></script>
 </body>
 </html>

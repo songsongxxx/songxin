@@ -5,60 +5,35 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title>Performance</title>
-    <link rel="icon" href="assets/sword.jpg" type="image/jpg">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2016%2016%27/%3E">
     <link rel="stylesheet" href="css/style_others.css">
     <link rel="stylesheet" href="css/style.css">
 
-    <script defer>
-        document.addEventListener('DOMContentLoaded', function () {
-            document.getElementById("body-content").classList.add('show-content')
+    <script defer src="js/page-reveal.js"></script>
 
-        });
-    </script>
-
-
-    <!-- css fix -->
     <link rel="stylesheet" href="css/addon.css" />
 
+    <link rel="stylesheet" href="css/navigation.css">
+<link rel="stylesheet" href="css/mobile.css" media="(max-width: 760px)">
+    <link rel="stylesheet" href="css/image-viewer.css">
+    <link rel="stylesheet" href="css/scrollbars.css">
+    <link rel="stylesheet" href="css/cursor.css">
 </head>
 
-<body>
+<body class="mobile-work">
     <div id="body-content" class="page-hypersensitivity">
 
-        <!-- Modal -->
+    
 
-        <div id="modal" class="modal">
-            <!-- 左侧翻图标识 -->
-            <span id="leftLabel" class="modal-label"><::::::::::::::::: }] ---- </span>
-
-            <img id="modalImage" class="modal-image">
-
-            <!-- 右侧翻图标识 -->
-            <span id="rightLabel" class="modal-label"> ----[{   :::::::::::::::::></span>
-
-            <!-- <img id="rightImage" src="star_cursor_32px.cur">-->
-            <div id="leftContainer" class="image-container">
-                <!-- 左箭头下方的文字 -->
-                <div id="leftText" class="exit-text">𝘤𝘭𝘪𝘤𝘬 𝘵𝘩𝘦 𝘪𝘮𝘢𝘨𝘦 𝘵𝘰 𝘦𝘹𝘪𝘵</div>
-            </div>
-
-        </div>
+        
 
 
         <div class="top_container">
-            <div class="navigation_container">
-                <a href="index.html">
-                    <:::::::::::::::::}] back
-                </a>
-
-                <a href="HALF ON GROUND,OTHER ON UNDERGROUND.html">
-                    <:::::::::::::::::}] previous
-                </a> 
-
-                <a href="bugmod.html">
-                    next[{:::::::::::::::::>
-                </a>
-            </div>
+            <nav class="page-nav" aria-label="Page navigation">
+        <a class="nav-left" href="index.html">back home</a>
+        <a class="nav-left" href="Half the body is on the ground and the other half is underground.html">previous</a>
+        <a class="nav-right" href="bugmod.html">next</a>
+    </nav>
 
             <div class="text_container">
                 <div class="description_container">
@@ -87,14 +62,12 @@
 
         </div>
 
-
-
         <div class="bottom_container" style="transform: translateY(6%);">
 
             <div class="image_container enlarged-vertical">
                 <img src="assets/boundarycondition1.jpg" alt="Description of the image" class="clickable-image">
-                <img src="assets/boundarycondition2.jpg" alt="Description of the image" class="clickable-image">
-                <img src="assets/boundarycondition3.jpg" alt="Description of the image" class="clickable-image">
+                <img loading="lazy" decoding="async" src="assets/boundarycondition2.jpg" alt="Description of the image" class="clickable-image">
+                <img loading="lazy" decoding="async" src="assets/boundarycondition3.jpg" alt="Description of the image" class="clickable-image">
             </div>
             <div class="video_container">
                 <img src="assets/church.jpg" alt="Description of the image">
@@ -104,7 +77,7 @@
                 <video src="assets/church03.mov#t=0.1" muted loop controls preload="metadata"></video>
                 <video src="assets/church04.MP4#t=0.1" muted loop controls preload="metadata"></video>
                 <video src="assets/church05.mp4#t=0.1" muted loop controls preload="metadata"></video>
-                <!--<video src="church06.MOV#t=0.1" muted loop controls preload="metadata"></video>-->
+
 
                 <style>
                     video {
@@ -114,6 +87,10 @@
 
                 <script>
                     document.querySelectorAll("video").forEach(video => {
+                        if (window.matchMedia("(hover: none)").matches) {
+                            video.controls = true;
+                            return;
+                        }
                         video.removeAttribute("controls"); // 默认不显示 controls
 
                         video.addEventListener("mouseenter", () => {
@@ -147,29 +124,13 @@
                         </tspan>
             </div>
 
-
-
-            <script>
-                document.addEventListener("DOMContentLoaded", function () {
-                    lightbox.option({
-                        'resizeDuration': 200,
-                        'wrapAround': true
-                    });
-                });
-            </script>
-
-
-
-
             <div class="image_container enlarged-horizontal">
-                <img class="gallery-container clickable-image" src="assets/somergallery01.JPG" alt="Description of the image">
-                <img class="gallery-container clickable-image" src="assets/somergallery02.JPG" alt="Description of the image">
-                <img class="gallery-container clickable-image" src="assets/somergallery03.JPG" alt="Description of the image">
-                <img class="gallery-container clickable-image" src="assets/somergallery04.JPG" alt="Description of the image">
-                <img class="gallery-container clickable-image" src="assets/somergallery05.JPG" alt="Description of the image">
+                <img loading="lazy" decoding="async" class="gallery-container clickable-image" src="assets/somergallery01.JPG" alt="Description of the image">
+                <img loading="lazy" decoding="async" class="gallery-container clickable-image" src="assets/somergallery02.JPG" alt="Description of the image">
+                <img loading="lazy" decoding="async" class="gallery-container clickable-image" src="assets/somergallery03.JPG" alt="Description of the image">
+                <img loading="lazy" decoding="async" class="gallery-container clickable-image" src="assets/somergallery04.JPG" alt="Description of the image">
+                <img loading="lazy" decoding="async" class="gallery-container clickable-image" src="assets/somergallery05.JPG" alt="Description of the image">
             </div>
-
-
 
             <div class="others_text">
                 <b>ꌶ Performance with @arnabeth </b><br>
@@ -185,14 +146,12 @@
                 </tspan>
             </div>
 
-
-
             <div class="image_container enlarged-horizontal">
-                <img src="assets/DOCK11-01.jpg" alt="Description of the image" class="clickable-image">
-                <img src="assets/DOCK11-02.jpg" alt="Description of the image" class="clickable-image">
-                <img src="assets/DOCK11-03.jpg" alt="Description of the image" class="clickable-image">
-                <img src="assets/DOCK11-04.jpg" alt="Description of the image" class="clickable-image">
-                <img src="assets/DOCK11-05.jpg" alt="Description of the image" class="clickable-image">
+                <img loading="lazy" decoding="async" src="assets/DOCK11-01.jpg" alt="Description of the image" class="clickable-image">
+                <img loading="lazy" decoding="async" src="assets/DOCK11-02.jpg" alt="Description of the image" class="clickable-image">
+                <img loading="lazy" decoding="async" src="assets/DOCK11-03.jpg" alt="Description of the image" class="clickable-image">
+                <img loading="lazy" decoding="async" src="assets/DOCK11-04.jpg" alt="Description of the image" class="clickable-image">
+                <img loading="lazy" decoding="async" src="assets/DOCK11-05.jpg" alt="Description of the image" class="clickable-image">
             </div>
 
             <div class="others_text">
@@ -218,13 +177,11 @@
                 </tspan>
             </div>
 
-
-
             <div class="image_container enlarged-horizontal">
-                <img src="assets/kule00.png" alt="Description of the image" class="clickable-image">
-                <img src="assets/kule01.png" alt="Description of the image" class="clickable-image">
-                <img src="assets/kule02.png" alt="Description of the image" class="clickable-image">
-                <img src="assets/kule03.png" alt="Description of the image" class="clickable-image">
+                <img loading="lazy" decoding="async" src="assets/kule00.png" alt="Description of the image" class="clickable-image">
+                <img loading="lazy" decoding="async" src="assets/kule01.png" alt="Description of the image" class="clickable-image">
+                <img loading="lazy" decoding="async" src="assets/kule02.png" alt="Description of the image" class="clickable-image">
+                <img loading="lazy" decoding="async" src="assets/kule03.png" alt="Description of the image" class="clickable-image">
 
             </div>
 
@@ -254,7 +211,7 @@
             </div>
 
             <div class="video_container">
-                <video src="assets/cave.mp4" controls autoplay muted loop></video>
+                <video src="assets/cave.mp4" controls data-autoplay preload="none" muted loop></video>
 
                 <style>
                     video {
@@ -267,13 +224,11 @@
             </div>
 
             <div class="image_container enlarged-horizontal">
-                <img src="assets/AN8X00.jpg" alt="Description of the image" class="clickable-image">
-                <img src="assets/AN8X01.JPG" alt="Description of the image" class="clickable-image">
-                <img src="assets/AN8X02.JPG" alt="Description of the image" class="clickable-image">
-                <img src="assets/AN8X03.jpg" alt="Description of the image" class="clickable-image">
+                <img loading="lazy" decoding="async" src="assets/AN8X00.jpg" alt="Description of the image" class="clickable-image">
+                <img loading="lazy" decoding="async" src="assets/AN8X01.JPG" alt="Description of the image" class="clickable-image">
+                <img loading="lazy" decoding="async" src="assets/AN8X02.JPG" alt="Description of the image" class="clickable-image">
+                <img loading="lazy" decoding="async" src="assets/AN8X03.jpg" alt="Description of the image" class="clickable-image">
             </div>
-
-
 
             <div class="others_text">
                 <b>ꌶChant of the eclipse</b><br>
@@ -310,9 +265,9 @@
 
 
             <div class="image_container enlarged-horizontal">
-                <img src="assets/dragonbirdcave00.png" alt="Description of the image" class="clickable-image">
-                <img src="assets/dragonbirdcave01.png" alt="Description of the image" class="clickable-image">
-                <img src="assets/dragonbirdcave02.png" alt="Description of the image" class="clickable-image">
+                <img loading="lazy" decoding="async" src="assets/dragonbirdcave00.png" alt="Description of the image" class="clickable-image">
+                <img loading="lazy" decoding="async" src="assets/dragonbirdcave01.png" alt="Description of the image" class="clickable-image">
+                <img loading="lazy" decoding="async" src="assets/dragonbirdcave02.png" alt="Description of the image" class="clickable-image">
             </div>
 
 
@@ -340,12 +295,7 @@
                 </tspan>
             </div>
 
-            <!-- Modal -->
-            <!-- <div id="modal" class="modal">
-                <img id="modalImage" class="modal-image">
-            </div> -->
-
-
+        
 
             <style>
                 /* 缩略图样式 */
@@ -454,203 +404,16 @@
                 }
             </style>
 
-
-
-            <script>
-                const images = document.querySelectorAll(".clickable-image");
-                const modal = document.getElementById("modal");
-                const modalImage = document.getElementById("modalImage");
-                var selectedModalItem = null
-
-                function selectImage(img) {
-                    selectedModalItem = img;
-                    console.log(`select ${img.nodeName}, ${img.src}`);
-
-                    // 设置模态框图片源
-                    modalImage.src = img.src;
-
-                    // 获取缩略图的中心点位置
-                    const rect = img.getBoundingClientRect();
-                    const centerX = rect.left + rect.width / 2; // 缩略图中心点 X 坐标
-                    const centerY = rect.top + rect.height / 2; // 缩略图中心点 Y 坐标
-
-                    // 将图片初始位置设置为缩略图中心
-                    modalImage.style.left = `${centerX}px`;
-                    modalImage.style.top = `${centerY}px`;
-
-                    // 等待图片加载后将其移至屏幕中央
-                    setTimeout(() => {
-                        modalImage.style.left = "50%";
-                        modalImage.style.top = "50%";
-                    }, 0);
-
-                    // 显示模态框
-                    modal.style.display = "block";
-                }
-
-                // 点击缩略图时显示模态框
-                images.forEach(img => {
-                    img.addEventListener("click", (e) => {
-                        selectImage(img);
-                    });
-                });
-
-
-                // 点击模态框关闭
-                modal.addEventListener("click", (e) => {
-                    let parent = selectedModalItem?.parentNode;
-                    if (parent == null || !parent.classList.contains("image_container")) {
-                        modal.style.display = "none";
-                        return;
-                    }
-
-                    let d = Math.floor(e.clientX / modal.clientWidth * 3);
-                    if (d == 0) {   // left of screen
-                        if (selectedModalItem.previousElementSibling) {
-                            let prev = selectedModalItem.previousElementSibling;
-                            while (prev != null && !prev.classList.contains("clickable-image")) {
-                                prev = prev.previousElementSibling;
-                            }
-                            if (prev != null) {
-                                selectImage(prev);
-                            }
-                        }
-                    } else if (d == 2) { // right of screen
-                        if (selectedModalItem.nextElementSibling) {
-                            let next = selectedModalItem.nextElementSibling;
-                            while (next != null && !next.classList.contains("clickable-image")) {
-                                next = next.nextElementSibling;
-                            }
-                            if (next != null) {
-                                selectImage(next);
-                            }
-                        }
-                    } else {    // middle of screen d==1
-                        modal.style.display = "none"; // 隐藏模态框
-                        selectedModalItem = null;
-                    }
-                });
-
-
-            </script>
-
-            <!-- <script>
-            document.addEventListener('DOMContentLoaded', function () {
-                // 获取所有可点击的图片
-                const images = document.querySelectorAll(".clickable-image");
-                const modal = document.getElementById("modal");
-                const modalImage = document.getElementById("modalImage");
-
-                images.forEach(img => {
-                    img.addEventListener("click", () => {
-                        modalImage.src = img.src; // 设置模态框中的图片
-                        modal.style.display = "block"; // 显示模态框
-                    });
-                });
-
-                // 点击模态框关闭
-                modal.addEventListener("click", () => {
-                    modal.style.display = "none"; // 隐藏模态框
-                });
-            });</script> -->
-            <!-- <script defer>
-                document.addEventListener('DOMContentLoaded', function () {
-                    document.body.classList.add('show-content');
-                });</script>
-
-            <script>
-                document.addEventListener('DOMContentLoaded', function () {
-                    console.log("Script loaded");
-
-                    // 获取图片和模态框元素
-                    const images = document.querySelectorAll(".clickable-image");
-                    const modal = document.getElementById("modal");
-                    const modalImage = document.getElementById("modalImage");
-
-                    // 检查模态框和图片是否存在
-                    if (images.length > 0 && modal && modalImage) {
-                        console.log("Images and modal found");
-
-                        // 为每张图片添加点击事件
-                        images.forEach(img => {
-                            img.addEventListener("click", () => {
-                                console.log("Image clicked:", img.src);
-                                modalImage.src = img.src; // 设置模态框中的图片
-                                modal.style.display = "block"; // 显示模态框
-                            });
-                        });
-
-                        // 点击模态框时隐藏
-                        modal.addEventListener("click", () => {
-                            console.log("Modal clicked: closing");
-                            modal.style.display = "none";
-                        });
-                    } else {
-                        console.error("Required elements not found!");
-                    }
-                });</script> -->
-
+            <script src="js/gallery.js"></script>
 
         </div>
-
-
-        <script>
-            function toggleFullScreen(img) {
-                // 如果当前页面支持全屏API
-                if (!document.fullscreenElement) {
-                    // 进入全屏模式
-                    if (img.requestFullscreen) {
-                        img.requestFullscreen();
-                    } else if (img.mozRequestFullScreen) { // Firefox
-                        img.mozRequestFullScreen();
-                    } else if (img.webkitRequestFullscreen) { // Chrome, Safari and Opera
-                        img.webkitRequestFullscreen();
-                    } else if (img.msRequestFullscreen) { // IE/Edge
-                        img.msRequestFullscreen();
-                    }
-                } else {
-                    // 退出全屏模式
-                    if (document.exitFullscreen) {
-                        document.exitFullscreen();
-                    } else if (document.mozCancelFullScreen) { // Firefox
-                        document.mozCancelFullScreen();
-                    } else if (document.webkitExitFullscreen) { // Chrome, Safari and Opera
-                        document.webkitExitFullscreen();
-                    } else if (document.msExitFullscreen) { // IE/Edge
-                        document.msExitFullscreen();
-                    }
-                }
-            }
-        </script>
-
-        <!-- 在页面末尾引入 fslightbox.js -->
-        <script src="js/fslightbox.js"></script>
 
         <!-- ASCII cursor (shared) -->
         <pre id="ascii-cursor" class="ascii-cursor" aria-hidden="true">(\___/)
  \* */
   \ /
    ¤    </pre>
-        <script>
-          (function () {
-            const el = document.getElementById('ascii-cursor');
-            if (!el) return;
-            const frameOpen = ["(\\___/)", " \\* */", "  \\ /", "   ¤    "].join("\n");
-            const frameBlink = ["(\\___/)", " \\^ ^/", "  \\ /", "   *    "].join("\n");
-            el.textContent = frameOpen;
-            function doBlinkOnce(){ el.textContent = frameBlink; setTimeout(()=>{ el.textContent = frameOpen; },120); }
-            (function schedule(){
-              setTimeout(()=>{
-                if (Math.random()<0.5){ doBlinkOnce(); setTimeout(doBlinkOnce,180);} else { doBlinkOnce(); }
-                schedule();
-              }, 800+Math.random()*1800);
-            })();
-            const move = (e)=>{ el.style.left = e.clientX+'px'; el.style.top = e.clientY+'px'; el.style.opacity = '1'; };
-            document.addEventListener('mousemove', move);
-            document.addEventListener('mouseleave', ()=>{ el.style.opacity = '0'; });
-            document.addEventListener('mouseenter', ()=>{ el.style.opacity = '1'; });
-          })();
-        </script>
+        <script src="js/ascii-cursor.js"></script>
     </div>
 </body>
 </html>
