@@ -3,6 +3,8 @@
   cursor: auto;
   background: radial-gradient(ellipse at 17% 3%, #f0eaf4, transparent 50%),
     radial-gradient(ellipse at 88% 62%, #edf1ee, transparent 52%), #faf9f6;
+  background-repeat: no-repeat;
+  display: flow-root;
   min-height: 100vh;
   overflow-x: clip;
 }

@@ -56,7 +56,10 @@
       const section = document.getElementById(albumId) ||
         thumb.closest('[data-album], .image_container, .mobile-contribution main') || thumb.parentElement;
       group = Array.from(section.querySelectorAll(selector + ', template[data-album-video]'));
-      display(albumId ? group.findIndex(item => item.src === thumb.src) : group.indexOf(thumb));
+      const selected = albumId
+        ? group.findIndex(item => item.closest('a')?.href === trigger.href)
+        : group.indexOf(thumb);
+      display(Math.max(0, selected));
       viewer.showModal();
       document.documentElement.classList.add('viewing-images');
     });
