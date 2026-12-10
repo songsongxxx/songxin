@@ -11,13 +11,11 @@
         body { color: #35323b; cursor: auto; }
         main { width: min(88%, 76rem); margin: 8vh auto; }
         h1 { margin: 0; font-size: clamp(36px, 5vw, 78px); font-weight: normal; }
-        canvas, video { display: block; width: 100%; aspect-ratio: 16/9; background: #18171b; }
-        .project-cover:has(figure[hidden]) .project-panels { position: static; }
-        canvas { touch-action: none; cursor: grab; }
-        figcaption { margin-top: .6em; }
-        [hidden] { display: none !important; }
+        .project-cover iframe { display: block; width: 100%; aspect-ratio: 16/9; border: 0; }
+        .project-cover .project-panels { position: static; }
     </style>
     <link rel="stylesheet" href="../../css/mobile.css" media="(max-width: 760px)">
+    <link rel="stylesheet" href="../../css/typography.css">
 </head>
 <body class="mobile-contribution">
     <nav class="page-nav"><a class="nav-left" href="../../index.html">back home</a></nav>
@@ -27,14 +25,7 @@
             <a class="contributions-index" href="../../contributions.html">View all projects I’ve contributed to &rarr;</a>
         </header>
         <div class="project-cover">
-            <!-- Set data-hosted-src to the public HTTPS URL after uploading to R2. -->
-            <figure hidden data-hosted-src="">
-                <video controls playsinline crossorigin="anonymous" preload="none" aria-label="Familiars film"></video>
-                <figcaption>
-                    <button type="button" hidden>Play</button>
-                    <span role="status"></span>
-                </figcaption>
-            </figure>
+            <iframe src="https://www.youtube.com/embed/qaT8RyUC2Y4" title="Familiars (2024) on YouTube" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; gyroscope; accelerometer; picture-in-picture; fullscreen" allowfullscreen></iframe>
             <div class="project-panels">
                 <details>
                     <summary>Project Credit</summary>
@@ -49,9 +40,5 @@
             </div>
         </div>
     </main>
-    <script type="importmap">
-        {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.module.js"}}
-    </script>
-    <script type="module" src="player.js"></script>
 </body>
 </html>

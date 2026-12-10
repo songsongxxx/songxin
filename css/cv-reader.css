@@ -21,8 +21,12 @@
 .cv-reading, .cv-reading body { overflow: hidden; }
 .cv-reading .ascii-cursor { visibility: hidden; }
 
+/* CV 背景框：阅读窗口的半透明磨砂外框，圆角与直边使用相同的渐隐宽度。 */
 .cv-reader {
   --edge: clamp(8px, 1.25vw, 16px);
+  --radius: clamp(28px, 5vw, 64px);
+  --corner-fade: #000 calc(var(--radius) - var(--edge)), transparent var(--radius);
+  --middle: calc(100% - 2 * var(--radius));
   --fade: transparent, #000 var(--edge), #000 calc(100% - var(--edge)), transparent;
   box-sizing: border-box;
   width: min(92vw, 900px);
@@ -34,15 +38,22 @@
   padding: var(--edge);
   overflow: hidden;
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--radius);
   background: rgb(231 229 236 / 55%);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   color: #36323d;
-  -webkit-mask-image: linear-gradient(to right, var(--fade)), linear-gradient(to bottom, var(--fade));
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, var(--fade)), linear-gradient(to bottom, var(--fade));
-  mask-composite: intersect;
+  --frame-mask:
+    radial-gradient(circle at bottom right, var(--corner-fade)) top left / var(--radius) var(--radius),
+    radial-gradient(circle at bottom left, var(--corner-fade)) top right / var(--radius) var(--radius),
+    radial-gradient(circle at top right, var(--corner-fade)) bottom left / var(--radius) var(--radius),
+    radial-gradient(circle at top left, var(--corner-fade)) bottom right / var(--radius) var(--radius),
+    linear-gradient(to bottom, var(--fade)) center / var(--middle) 100%,
+    linear-gradient(to right, var(--fade)) center / 100% var(--middle);
+  -webkit-mask: var(--frame-mask);
+  mask: var(--frame-mask);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
   cursor: auto;
   font: 16px/1.25 HIDESerif, serif;
 }

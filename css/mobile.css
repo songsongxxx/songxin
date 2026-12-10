@@ -33,11 +33,13 @@ html:has(.mobile-work), html:has(.mobile-about) {
 .mobile-home .svg__container { inset: 0; width: 100%; height: auto; }
 
 body.mobile-about { margin: 0; height: auto; overflow: visible; background: var(--stage-tone); isolation: isolate; }
-.mobile-about .about-nav { position: relative; }
+.mobile-about { --scene-height: min(74vw, 55svh); }
+.mobile-about .about-nav { position: relative; height: 52px; }
 .mobile-about #about-stage {
-  mix-blend-mode: multiply;
-  opacity: .32;
-  pointer-events: none;
+  position: absolute;
+  inset: 52px 0 auto;
+  height: var(--scene-height);
+  touch-action: pan-y;
 }
 .mobile-about #body-content { z-index: 1; }
 .mobile-about #loading { inset: 60px auto auto 16px; pointer-events: none; }
@@ -94,3 +96,35 @@ body.mobile-work { height: auto; overflow: visible; padding: 0; }
 .mobile-contribution main { width: calc(100% - 32px); overflow-wrap: anywhere; }
 .mobile-contribution video { width: 100%; height: auto; }
 .mobile-contribution .stills { grid-template-columns: 1fr; }
+
+.mobile-about .about-layout { padding-top: calc(var(--scene-height) + 12px); }
+.mobile-about .about-column { min-width: 0; }
+.mobile-about .about-column summary,
+.mobile-about .about-column address a { min-height: 44px; align-content: center; }
+.mobile-about #xin-message { position: absolute; }
+.mobile-about #floor-title {
+  position: static;
+  width: auto;
+  height: auto;
+  clip-path: none;
+  margin: 0;
+}
+.mobile-about.scene-ready #floor-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+.mobile-contribution .project-cover .project-panels {
+  position: static;
+  order: 0;
+  flex-wrap: wrap;
+  margin-top: .5rem;
+}
+.mobile-contribution .project-panels details { max-width: 100%; }
+.mobile-contribution .project-panels { --type-subheading: 1rem; }
+.mobile-contribution .project-panels summary { min-height: 44px; box-sizing: border-box; }
+@media (max-width: 380px) {
+  .mobile-home .header { grid-template-columns: 1fr auto; }
+  .mobile-home .h-container2 { grid-column: 1 / -1; grid-row: 1; }
+}

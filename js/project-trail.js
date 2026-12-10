@@ -1,11 +1,11 @@
-﻿(() => {
+(() => {
   const prefix = 'songxin:project-visit:' + new URL('.', location.href).pathname;
   const home = document.querySelector('.mobile-home .svg__container');
   if (!home) {
     const key = prefix + location.pathname.split('/').pop();
     function record() {
       try {
-        if (!localStorage.getItem(key)) localStorage.setItem(key, String(Date.now()));
+        if (!sessionStorage.getItem(key)) sessionStorage.setItem(key, String(Date.now()));
       } catch { /* Storage can be disabled in private browsing. */ }
     }
     if (document.prerendering) document.addEventListener('prerenderingchange', record, { once: true });
@@ -29,7 +29,7 @@
       const anchor = title.closest('a');
       const file = new URL(anchor.getAttribute('href'), location.href).pathname.split('/').pop();
       let time;
-      try { time = Number(localStorage.getItem(prefix + file)); } catch { return; }
+      try { time = Number(sessionStorage.getItem(prefix + file)); } catch { return; }
       title.classList.toggle('visited-title', time > 0);
       if (!time || seen.has(file) || !title.getNumberOfChars()) continue;
       const origin = title.getStartPositionOfChar(0).matrixTransform(title.getScreenCTM()).matrixTransform(inverse);

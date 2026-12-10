@@ -1,5 +1,11 @@
 document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('body-content').classList.add('show-content');
+  const introduction = document.querySelector('.poem-half')?.closest('.scroll_container');
+  if (introduction) {
+    const updateEdge = () => introduction.classList.toggle('soft-top-edge', introduction.scrollTop > 0);
+    introduction.addEventListener('scroll', updateEdge, { passive: true });
+    updateEdge();
+  }
   const videos = document.querySelectorAll('video[data-autoplay]');
   if (!videos.length) return;
   if (!('IntersectionObserver' in window)) {

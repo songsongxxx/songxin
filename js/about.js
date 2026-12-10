@@ -9,6 +9,7 @@ stage.appendChild(renderer.domElement);
 function resizeScene() {
     const width = stage.clientWidth;
     const height = stage.clientHeight;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height, false);
     camera.aspect = width / Math.max(1, height);
     camera.updateProjectionMatrix();
@@ -77,8 +78,10 @@ loader.load('3d/hurtmice.glb', function (gltf) {
     });
 
     document.getElementById('loading').style.display = 'none';
+    document.body.classList.add('scene-ready');
     animate();
 }, undefined, function (error) {
+    document.getElementById('loading').style.display = 'none';
     console.error("❌ GLB 加载失败:", error);
 });
 
@@ -92,7 +95,33 @@ const verticalAxis = new THREE.BufferGeometry().setFromPoints([
 grid.add(new THREE.Line(verticalAxis, new THREE.LineBasicMaterial({ color: 0xff2222 })));
 scene.add(grid);
 
-camera.position.set(0, 0.1, 0.29); // 例如设置初始距离为2
+const titleCanvas = document.createElement('canvas');
+titleCanvas.width = 2048;
+titleCanvas.height = 512;
+const titleContext = titleCanvas.getContext('2d');
+titleContext.scale(2, 2);
+const titleTexture = new THREE.CanvasTexture(titleCanvas);
+titleTexture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+function drawFloorTitle() {
+    titleContext.clearRect(0, 0, 1024, 256);
+    titleContext.font = '180px HIDESerif, Georgia, serif';
+    titleContext.textAlign = 'center';
+    titleContext.textBaseline = 'middle';
+    titleContext.fillStyle = '#353239';
+    titleContext.fillText(document.getElementById('floor-title').textContent, 512, 128);
+    titleTexture.needsUpdate = true;
+}
+drawFloorTitle();
+document.fonts.load('180px HIDESerif').then(drawFloorTitle);
+const floorTitle = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.19, 0.0475),
+    new THREE.MeshBasicMaterial({ map: titleTexture, transparent: true, depthWrite: false })
+);
+floorTitle.rotation.x = -Math.PI / 2;
+floorTitle.position.set(0.245, 0.0002, 0.018);
+grid.add(floorTitle);
+
+camera.position.set(0, 0.16, 0.464);
 controls.update();
 
 function animate() {

@@ -1,0 +1,116 @@
+/* Role-based typography. Important layer rules take precedence over the
+   individual portfolio pages' older important and inline declarations. */
+@layer typography {
+  :root {
+    --site-face: HIDESerif, Georgia, serif;
+    --reading-face: Georgia, "Times New Roman", serif;
+    --type-title: clamp(1.875rem, 1.4rem + 1.9vw, 3rem);
+    --type-section: clamp(1.25rem, 1.12rem + .55vw, 1.625rem);
+    --type-body: clamp(1rem, .96rem + .18vw, 1.125rem);
+    --type-subheading: clamp(1rem, .96rem + .18vw, 1.125rem);
+    --type-body-small: .9375rem;
+    --type-note: .875rem;
+    --type-note-small: .75rem;
+    --type-nav: clamp(18px, calc(16px + .9vw), 30px);
+  }
+
+  :root:not(:has(body.mobile-work)) {
+    font-size: 100% !important;
+  }
+
+  body, .about-column, .artist-bio, nav, button, input, select,
+  h1, h2, h3, p, span, a, tspan, summary, .project-panel-body {
+    font-family: var(--site-face) !important;
+  }
+
+  .page-nav a, nav.header a:not(#contributions-note), .navigation_container a,
+  .contributions-index {
+    font-size: var(--type-nav) !important;
+  }
+
+  /* Legacy project pages scale the root font with viewport width. */
+  .mobile-work .scroll_container {
+    --type-body: clamp(16px, calc(15.36px + .18vw), 18px);
+    --type-note: 14px;
+    font-size: var(--type-body) !important;
+    font-weight: 400 !important;
+    line-height: 1.5 !important;
+  }
+
+  .mobile-work .scroll_container :where(p, span, tspan, div, a, em, i) {
+    font-size: inherit !important;
+    font-weight: inherit !important;
+    line-height: inherit !important;
+  }
+
+  .mobile-work .scroll_container :is(.poem-half, small, [style*="smaller"]) {
+    font-size: var(--type-note) !important;
+  }
+
+  .mobile-work .credit_container [style*="smaller"] {
+    font-size: 14px !important;
+  }
+
+  .mobile-work :is(.scroll_container, .credit_container, .others_text),
+  .mobile-work :is(.scroll_container, .credit_container, .others_text) * {
+    font-family: var(--reading-face) !important;
+  }
+
+  @scope (body:not(.mobile-work)) {
+    body, .about-column, .artist-bio, p, address, .scroll_container,
+    .project-panel-body, .others_text, .others_text h2 {
+      font-family: var(--reading-face) !important;
+      font-size: var(--type-body) !important;
+      line-height: 1.5 !important;
+      font-weight: 400 !important;
+    }
+
+    h1, .title_container h1 {
+      font-size: var(--type-title) !important;
+      font-weight: 400 !important;
+      line-height: 1.12 !important;
+    }
+
+    h2, h3, .caption strong, .hp-title, .project-panels summary {
+      font-size: var(--type-section) !important;
+      font-weight: 400 !important;
+      line-height: 1.22 !important;
+    }
+
+    :is(p, address, .artist-bio, .scroll_container, .project-panel-body,
+        .credit_container, .others_text) :where(span, tspan, a, em, i, b, strong, dt, dd, dl, small),
+    .credit_container, .credit_container h2, figcaption {
+      font-family: var(--reading-face) !important;
+    }
+
+    .scene-intro p, .artist-bio p { line-height: 1.55 !important; }
+
+    small, figcaption, .about-column footer, .credit_container,
+    .credit_container h2, .caption > span, .hp-subtitle {
+      font-size: var(--type-note) !important;
+      line-height: 1.4 !important;
+    }
+
+    #contributions-note { font-size: 1rem !important; line-height: 1.4 !important; }
+
+    .header .subtitle {
+      font-size: var(--type-body) !important;
+    }
+
+    :is(h1, h2, h3, p, address, .credit_container, .scroll_container,
+        .others_text, .project-panel-body) :is(span, tspan, a, em, i, b, strong, dt, dd, dl),
+    .scroll_container > tspan {
+      font-size: inherit !important;
+      font-weight: inherit !important;
+    }
+
+    .about-column :is(h2, summary), .project-panels summary, h3 { font-size: var(--type-subheading) !important; }
+    .about-column :is(address, details p) { font-size: var(--type-body-small) !important; }
+    .about-column .artist-bio p, .project-panel-body, .project-panel-body p {
+      font-size: var(--type-note) !important;
+    }
+    .about-column small { font-size: var(--type-note-small) !important; }
+
+    .about-column strong { font-weight: 600 !important; }
+  }
+}
