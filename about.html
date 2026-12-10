@@ -38,7 +38,7 @@
     html, body { height: 100%; }
     body {
       margin: 0;
-      background: #fff; /* 若想透明，改成 transparent 并在 JS 里设 alpha */
+      background: var(--stage-tone);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
@@ -81,7 +81,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(255,255,255,0.8);
+      background: rgb(var(--mist) / 80%);
       font: 500 14px/1.2 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       z-index: 9;
     }
@@ -104,92 +104,69 @@
   </style>
 </head>
 <body class="mobile-about">
-    <div id="about-stage" aria-hidden="true"></div>
+    <div id="about-stage">
+        <a id="xin-message" href="https://www.instagram.com/songxin.xin/" target="_blank">
+            hi, i’m xin!<br> Ask me to send you my portfolio ^0^ hire me!!
+        </a>
+    </div>
 
     <div id="body-content">
         <nav class="page-nav about-nav" aria-label="Page navigation">
         <a class="nav-left" href="index.html">back home</a>
     </nav>
-        <div class="image_container">
-            <div class="text_grid">
-                <div class="row1">
-                    <div class="column1">
-                        <br><br>
-                        。･ﾟ･CONTACT:<br><br>
-                        +44 7785797842 <br>
-                        songxinxinxx@gmail.com <br>
-                        <a href="https://www.instagram.com/songxin.xin" target="_blank">@songxin.xin</a><br><br>
-
-                        *Bachelor of Fine Arts in Product Design <br>Sep. 2015 - Jun. 2019 <br>Beijing Institute of
-                        Fashion Technology<br><br>
-                        *MA Computational Arts <br> Sep. 2021 - Sep. 2022 <br>Goldsmiths, University of London<br><br>
-
-
-                        <b>
-                        song xin's work evolves from fashion and computational arts to performance and body practices.
-                        In her creations, the relationship between technological systems and the body is not one of
-                        collaboration, but a process of rupture and reconstruction. She uses games and performance to
-                        test reality, where the body becomes a site for exploration, resistance, and self-redefinition
-                        within the ever-evolving spaces of the virtual and the real.
-                        </b><br /><br />Her solo and
-                        collaborative works have been presented in London (IKLECTIK, Artsect Gallery, Fold), Berlin,
-                        Leipzig, Shanghai, Vicenza, Poznań, and beyond. Currently based in London.<br>
+        <main class="about-layout">
+            <div class="about-column">
+                <section>
+                    <h1>About me</h1>
+                    <div class="artist-bio">
+                        <p>Song xin's work evolves from fashion and computational arts to performance and body practices. In her creations, the relationship between technological systems and the body is not one of collaboration, but a process of rupture and reconstruction.</p>
+                        <p>She uses games and performance to test reality, where the body becomes a site for exploration, resistance, and self-redefinition within the ever-evolving spaces of the virtual and the real.</p>
                     </div>
-                    <div class="column2" style="margin-top: auto;">
-
-
-                    </div>
-                </div>
-                <div class="row3">
-                    <div class="column9">
-                        <br><br>
-                        。･ﾟ𝑺𝑬𝑳𝑬𝑪𝑻𝑬𝑫𝑭𝑬𝑨𝑻𝑼𝑹𝑬𝑺。･ﾟ<br><br>
-
-                        <b>
-                            。･ﾟ Feature article in
-                            <a href="https://www.coeval-magazine.com/coeval/song-xin" target="_blank">COEVAL
-                                Magazine</a>,
-                            published on March 18, 2025, written by
-                            <a href="https://sarahrevamohr.net/" target="_blank">Sarah Reva Mohr</a>.<br><br>
-                        </b>
-
-                        <b>
-                            。･ﾟFeature
-                            <a href="https://noexitsmag.com/Song-Xin-Agency-Recursivity-and-the-Body-s-Soft-Technology"
-                                target="_blank">
-                                "Song Xin: Agency, Recursivity, and the Body's Soft Technology"
-                            </a>
-                            in <a href="https://noexitsmag.com" target="_blank">No Exit Magazine</a>,
-                            a long-form interview written by
-                            <a href="https://veronicagisondi.com/" target="_blank">Veronica Gisondi</a>.
-                        </b>
-                    </div>
-
-                    <div class="column6">
-
-
-                    </div>
-                    <div class="column7"></div>
-                    <div class="column8"></div>
-                </div>
-                <div class="row3">
-                    <div class="column9">
-
-
-                    </div>
-                    <div class="column10"></div>
-                    <div class="column11"></div>
-                </div>
-                <div class="row3">
-                    <div class="column9" style="font-size: 0.6vw;"><br>
-                        ⁽ﾉ>ω<⁾ﾉ :｡･:*:･ﾟ’★,｡･:*:･ﾟ’☆ Website designed and developed by: <br>
-                            Ria Sarathi & xin
-                    </div>
-                </div>
-
+                </section>
+                <section>
+                    <h2>Contact</h2>
+                    <address>
+                        <a href="tel:+447785797842">+44 7785797842</a>
+                        <a href="mailto:songxinxinxx@gmail.com">songxinxinxx@gmail.com</a>
+                        <a href="https://www.instagram.com/songxin.xin" target="_blank">@songxin.xin</a>
+                    </address>
+                </section>
             </div>
-
-        </div>
+            <div class="about-column">
+                <section>
+                    <h2>Education</h2>
+                    <p><strong>MA Computational Arts</strong><br>Goldsmiths, University of London
+                        <small>Sep. 2021 &ndash; Sep. 2022</small></p>
+                    <p><strong>Bachelor of Fine Arts in Product Design</strong><br>Beijing Institute of Fashion Technology
+                        <small>Sep. 2015 &ndash; Jun. 2019</small></p>
+                </section>
+                <section>
+                    <h2>Selected features</h2>
+                    <p><a href="https://www.coeval-magazine.com/coeval/song-xin" target="_blank">COEVAL Magazine</a><br>
+                        Feature article by <a href="https://sarahrevamohr.net/" target="_blank">Sarah Reva Mohr</a>
+                        <small>March 18, 2025</small></p>
+                    <p><a href="https://noexitsmag.com/Song-Xin-Agency-Recursivity-and-the-Body-s-Soft-Technology" target="_blank">Song Xin: Agency, Recursivity, and the Body&rsquo;s Soft Technology</a><br>
+                        Long-form interview by <a href="https://veronicagisondi.com/" target="_blank">Veronica Gisondi</a>
+                        in <a href="https://noexitsmag.com" target="_blank">No Exit Magazine</a></p>
+                </section>
+                <footer>
+                    <a class="cv-book about-cv" href="assets/cv/songxin%27s%20cv.pdf" aria-label="Read Song Xin’s CV">
+                      <svg viewBox="0 0 100 136" aria-hidden="true" focusable="false">
+                        <defs>
+                          <linearGradient id="cv-paper-tone" x2="0" y2="1" gradientUnits="objectBoundingBox">
+                            <stop offset="0" stop-color="#fff"/><stop offset=".63" stop-color="#fff"/>
+                            <stop offset="1" stop-color="#d9d8d9"/>
+                          </linearGradient>
+                        </defs>
+                        <path d="M1 1h74l24 23v111H1Z" fill="url(#cv-paper-tone)" stroke="#929094"/>
+                        <path d="M75 1v23h24Z" fill="#dfdce7" stroke="#9996a1" stroke-linejoin="round"/>
+                        <path d="M82 81q0 5-5 5 5 0 5 6 0-6 5-6-5 0-5-5Z" fill="#78747e"/>
+                        <text x="50" y="124" text-anchor="middle" fill="#373539" style="font: italic 44px Georgia, serif">CV</text>
+                      </svg>
+                    </a>
+                </footer>
+            </div>
+        </main>
     </div>
 
         <div id="loading">loading...</div>
@@ -201,17 +178,6 @@
         <!-- 3D 渲染 -->
     <script type="module" src="./js/about.js"></script>
 
-    <!-- Add this to your HTML body -->
-<div id="xin-message" style="cursor:pointer;">
-  hi, i’m xin!<br> Ask me to send you my portfolio ^0^ hire me!!
-</div>
-
-<script>
-  document.getElementById('xin-message').onclick = function() {
-    window.open('https://www.instagram.com/songxin.xin/', '_blank');
-  };
-</script>
-
   <!-- ASCII cursor (added) -->
   <style>
     .ascii-cursor { position: fixed; pointer-events: none; top: 0; left: 0; opacity: 0; white-space: pre; z-index: 9999; }
@@ -222,20 +188,7 @@
    ¤    </pre>
   <script src="js/ascii-cursor.js"></script>
 
-  <a class="cv-book about-cv" href="assets/cv/songxin%27s%20cv.pdf" aria-label="Read Song Xin’s CV">
-    <svg viewBox="0 0 100 136" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="cv-paper-tone" x2="0" y2="1" gradientUnits="objectBoundingBox">
-          <stop offset="0" stop-color="#fff"/><stop offset=".63" stop-color="#fff"/>
-          <stop offset="1" stop-color="#d9d8d9"/>
-        </linearGradient>
-      </defs>
-      <path d="M1 1h74l24 23v111H1Z" fill="url(#cv-paper-tone)" stroke="#929094"/>
-      <path d="M75 1v23h24Z" fill="#dfdce7" stroke="#9996a1" stroke-linejoin="round"/>
-      <path d="M82 81q0 5-5 5 5 0 5 6 0-6 5-6-5 0-5-5Z" fill="#78747e"/>
-      <text x="50" y="124" text-anchor="middle" fill="#373539" style="font: italic 44px Georgia, serif">CV</text>
-    </svg>
-  </a>
+
 </body>
 
 </html>

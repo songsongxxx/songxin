@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Others</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2016%2016%27/%3E">
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/navigation.css">
+    <style>
+        body { color: #35323b; cursor: auto; }
+        main { width: min(88%, 76rem); margin: 8vh auto; }
+        h1 { margin: 0; font-size: clamp(36px, 5vw, 78px); font-weight: normal; }
+        header p { font-size: clamp(16px, 1.4vw, 21px); line-height: 1.5; }
+        video { display: block; width: 100%; max-height: 78vh; background: #18171b; }
+        figure { margin: 2rem 0; }
+        figcaption { margin-top: .5em; }
+        .archive-cover figcaption { display: flex; justify-content: space-between; }
+        .archive-cover .project-cover { margin-bottom: 1rem; }
+        [data-album] {
+            --edge: 5px;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) repeat(2, var(--edge));
+            position: relative;
+            isolation: isolate;
+        }
+        [data-album] > a { grid-area: 1 / 1; }
+        [data-album] > a:first-child {
+            display: block;
+            position: relative;
+            z-index: 2;
+        }
+        [data-album] > .album-layer {
+            grid-column: 2;
+            position: relative;
+            margin-block: 4px;
+            overflow: hidden;
+            background: #38363b;
+            opacity: .65;
+        }
+        [data-album] > .album-layer:nth-child(3) { grid-column: 3; margin-block: 8px; opacity: .4; }
+        [data-album] > .album-layer img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        [data-album] figcaption { grid-area: 2 / 1 / 3 / -1; }
+        .archive-cover .project-panels { z-index: 3; }
+        .archive-cover img { display: block; width: 100%; max-height: 70vh; object-fit: contain; background: #18171b; }
+        .archive-cover a:first-child img { object-fit: cover; }
+        .archive-cover + .archive-cover { margin-top: clamp(2rem, 5vw, 4rem); }
+    </style>
+    <link rel="stylesheet" href="../../css/contribution-cover.css">
+    <link rel="stylesheet" href="../../css/mobile.css" media="(max-width: 760px)">
+    <link rel="stylesheet" href="../../css/image-viewer.css">
+    <link rel="stylesheet" href="../../css/scrollbars.css">
+    <link rel="stylesheet" href="../../css/cursor.css">
+    <script defer src="../../js/ascii-cursor.js"></script>
+    <script defer src="../../js/scroll-guide.js"></script>
+</head>
+<body class="mobile-contribution">
+    <div class="scroll-guide" aria-hidden="true">
+        <i></i>
+        <svg viewBox="0 0 20 36" focusable="false">
+            <path d="M10 0v13M4 9q6 6 12 0" fill="none" stroke="#738b9d"/>
+            <path d="M2 13l8 5 8-5-8 21Z" fill="#b7c8d4" stroke="#617c91" stroke-linejoin="round"/>
+            <path d="M10 18l6-3-6 16Z" fill="#f2f6f8"/>
+        </svg>
+    </div>
+    <nav class="page-nav" aria-label="Page navigation"><a class="nav-left" href="../../index.html">back home</a></nav>
+    <main id="body-content">
+        <header>
+            <div class="project-title-row">
+                <h1>Others</h1>
+                <a class="contributions-index" href="../../contributions.html">View all projects I’ve contributed to <span aria-hidden="true">&rarr;</span></a>
+            </div>
+            <p>2019&ndash;2023 &middot; Work archive</p>
+            <p>Selected work in set design, mask design and fashion accessories, 2019&ndash;2023.</p>
+        </header>
+        <section class="archive-cover">
+            <div class="project-cover">
+                <figure data-album>
+                    <a href="fold01.PNG"><img src="fold01.PNG" alt="Future Shock, image 1"></a>
+                    <a href="fold02.PNG" class="album-layer" tabindex="-1"><img src="fold02.PNG" loading="lazy" alt="Future Shock, image 2"></a>
+                    <a href="fold03.PNG" class="album-layer" tabindex="-1"><img src="fold03.PNG" loading="lazy" alt="Future Shock, image 3"></a>
+                    <a href="others01.01mask-sissymisfitt's performance-future shock on fold-30th November 2023.jpg" hidden><img src="others01.01mask-sissymisfitt's performance-future shock on fold-30th November 2023.jpg" loading="lazy" alt="Future Shock, image 4"></a>
+                    <a href="others01.02mask-sissymisfitt's performance-future shock on fold-30th November 2023.jpg" hidden><img src="others01.02mask-sissymisfitt's performance-future shock on fold-30th November 2023.jpg" loading="lazy" alt="Future Shock, image 5"></a>
+                    <figcaption>Set design and mask for Sissymisfitt's performance <small>5 images</small></figcaption>
+                </figure>
+                <div class="project-panels">
+                    <details open>
+                        <summary>Future Shock</summary>
+                        <div class="project-panel-body">
+                            <p>Set design and mask for Sissymisfitt's performance<br>30 November 2023 &middot; Fold London</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+        <section class="archive-cover">
+            <div class="project-cover">
+                <figure data-album>
+                    <a href="others02.01mask-malu's performance-31.8.2023-goldsmiths.jpg"><img src="others02.01mask-malu's performance-31.8.2023-goldsmiths.jpg" loading="lazy" alt="Simbiosys, image 1"></a>
+                    <a href="others02.02mask-malu's performance-31.8.2023-goldsmiths.jpg" class="album-layer" tabindex="-1"><img src="others02.02mask-malu's performance-31.8.2023-goldsmiths.jpg" loading="lazy" alt="Simbiosys, image 2"></a>
+                    <a href="others02.03mask-malu's performance-31.8.2023-goldsmiths.JPG" class="album-layer" tabindex="-1"><img src="others02.03mask-malu's performance-31.8.2023-goldsmiths.JPG" loading="lazy" alt="Simbiosys, image 3"></a>
+                    <figcaption>Mask design <small>3 images</small></figcaption>
+                </figure>
+                <div class="project-panels">
+                    <details open>
+                        <summary>Simbiosys</summary>
+                        <div class="project-panel-body">
+                            <p>Mask design<br>31 August 2023 &middot; Goldsmiths</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+        <section class="archive-cover">
+            <div class="project-cover">
+                <figure data-album>
+                    <a href="others03.01Texture apron and LED motion sensor ring in collaboration with Leonie.PNG"><img src="others03.01Texture apron and LED motion sensor ring in collaboration with Leonie.PNG" loading="lazy" alt="Texture apron and LED motion sensor ring, image 1"></a>
+                    <a href="others03.02Texture apron and LED motion sensor ring in collaboration with Leonie.PNG" class="album-layer" tabindex="-1"><img src="others03.02Texture apron and LED motion sensor ring in collaboration with Leonie.PNG" loading="lazy" alt="Texture apron and LED motion sensor ring, image 2"></a>
+                    <a href="others03.04Texture apron and LED motion sensor ring in collaboration with Leonie.jpg" class="album-layer" tabindex="-1"><img src="others03.04Texture apron and LED motion sensor ring in collaboration with Leonie.jpg" loading="lazy" alt="Texture apron and LED motion sensor ring, image 3"></a>
+                    <template data-album-video>
+                        <video src="others03.05Texture apron and LED motion sensor ring in collaboration with Leonie.mp4" controls playsinline autoplay muted loop aria-label="Texture apron and LED motion sensor ring"></video>
+                    </template>
+                    <figcaption>Fashion accessory in collaboration with Leonie <small>3 images · 1 video</small></figcaption>
+                </figure>
+                <div class="project-panels">
+                    <details open>
+                        <summary>Texture apron and LED motion sensor ring</summary>
+                        <div class="project-panel-body">
+                            <p>Fashion accessory in collaboration with Leonie<br>2022 &middot; CSM BA Fashion Show</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+        <section class="archive-cover">
+            <div class="project-cover">
+                <figure>
+                    <video src="others04.mp4" controls playsinline data-autoplay preload="none" muted loop aria-label="I'm listening"></video>
+                    <figcaption>Fashion accessory</figcaption>
+                </figure>
+                <div class="project-panels">
+                    <details open>
+                        <summary>I'm listening</summary>
+                        <div class="project-panel-body">
+                            <p>Fashion accessory<br>2019 &middot; Final degree show, BIFT</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+        <section class="archive-cover">
+            <div class="project-cover">
+                <figure>
+                    <video src="others05Cozy China international fashion accessories design competition _ sliver _ 2019.8.27.mp4" controls playsinline data-autoplay preload="none" muted loop aria-label="Cozy"></video>
+                    <figcaption>Fashion accessory</figcaption>
+                </figure>
+                <div class="project-panels">
+                    <details open>
+                        <summary>Cozy</summary>
+                        <div class="project-panel-body">
+                            <p>Fashion accessory<br>27 August 2019</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="../../js/gallery.js"></script>
+    <script src="../../js/page-reveal.js"></script>
+</body>
+</html>

@@ -32,7 +32,7 @@ html:has(.mobile-work), html:has(.mobile-about) {
 }
 .mobile-home .svg__container { inset: 0; width: 100%; height: auto; }
 
-body.mobile-about { margin: 0; height: auto; overflow: visible; background: #ebebeb; isolation: isolate; }
+body.mobile-about { margin: 0; height: auto; overflow: visible; background: var(--stage-tone); isolation: isolate; }
 .mobile-about .about-nav { position: relative; }
 .mobile-about #about-stage {
   mix-blend-mode: multiply;

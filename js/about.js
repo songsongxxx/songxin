@@ -2,8 +2,8 @@ let mixer;
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
-const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setClearColor(0xffffff, 1);
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setClearColor(0x000000, 0);
 const stage = document.getElementById('about-stage');
 stage.appendChild(renderer.domElement);
 function resizeScene() {
@@ -32,26 +32,15 @@ dracoLoader.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/
 const loader = new THREE.GLTFLoader();
 loader.setDRACOLoader(dracoLoader);
 
-const controls = new THREE.OrbitControls(camera, renderer.domElement);
+const controls = new THREE.OrbitControls(camera, stage);
 controls.enableDamping = true;
 controls.dampingFactor = 0.05;
 controls.enableZoom = true;
 controls.enablePan = true;
 controls.enableRotate = true;
 
+controls.minDistance = 0.11;
 controls.maxDistance = 100;
-
-// 红色坐标轴
-const axisLength = 100;
-const redMaterial = new THREE.LineBasicMaterial({ color: 0xff0000 });
-function createRedAxis(start, end) {
-    const points = [start, end];
-    const geometry = new THREE.BufferGeometry().setFromPoints(points);
-    return new THREE.Line(geometry, redMaterial);
-}
-scene.add(createRedAxis(new THREE.Vector3(0, 0, 0), new THREE.Vector3(axisLength, 0, 0)));
-scene.add(createRedAxis(new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, axisLength, 0)));
-scene.add(createRedAxis(new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 0, axisLength)));
 
 loader.load('3d/hurtmice.glb', function (gltf) {
     const model = gltf.scene;
@@ -95,6 +84,12 @@ loader.load('3d/hurtmice.glb', function (gltf) {
 
 const grid = new THREE.GridHelper(12, 24, 0xff2222, 0x888888);
 grid.position.y = -0.1;
+// The grid already draws X and Z. Anchor the vertical axis at their intersection.
+const verticalAxis = new THREE.BufferGeometry().setFromPoints([
+    new THREE.Vector3(0, 0, 0),
+    new THREE.Vector3(0, 100, 0),
+]);
+grid.add(new THREE.Line(verticalAxis, new THREE.LineBasicMaterial({ color: 0xff2222 })));
 scene.add(grid);
 
 camera.position.set(0, 0.1, 0.29); // 例如设置初始距离为2
@@ -116,7 +111,7 @@ function animate() {
     } else {
         ambientLight.color.set(0xffffff);
         directionalLight.color.set(0xffffff);
-        renderer.setClearColor(0xffffff, 1);
+        renderer.setClearAlpha(0);
         if (xinMsg) xinMsg.style.display = 'none';
         body.classList.remove('red-glow-all');
     }

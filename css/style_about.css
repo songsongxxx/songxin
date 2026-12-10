@@ -1,230 +1,110 @@
-html, body {
-    height: 100vh;
-    margin: 0;
-    overflow: auto;
-    background-color: #ebebeb;
-    font-family: 'HIDESerif', serif;
-    font-weight: bold;
-}
-
 @font-face {
-    font-family: 'HIDESerif';
-    src: url('../font/HIDESerif 0.9.4.otf') format('opentype');
-    font-weight: normal;
-    font-style: normal;
-}
-
-b {
-    font-weight: bold; /* Set the desired font weight for <b> element */
-}
-
-h1 {
-    font-size: 1.6rem;
-    font-style: italic;
-    margin: 0;
-    color: #333;
-    display: flex;
-    
-}
-
-h2{
-    font-size: 1.4vw;
-
-    color: rgb(191, 191, 191);
-    font-style: italic;
-    margin: 0;
-    font-family: 'HIDESerif', serif;
-    font-weight: 400;
-    font-style: normal;
-}
-
-h3{
-    margin: 0;
-}
-
-p{
-    font-family: 'HIDESerif', serif;
-    font-weight: 400;
-    font-style: normal;
+  font-family: HIDESerif;
+  src: url('../font/HIDESerif 0.9.4.otf') format('opentype');
+  font-display: swap;
 }
 
 body {
-    font-family: 'HIDESerif', serif;
-    font-weight: 400;
-    font-style: normal;
-    margin-top: 5px;
-    margin-bottom: 5px;
-    margin-left: 5%;
-    margin-right: 5%;
-    height: 100%;
-    position: relative;
+  --stage-tone: #cfced1;
+  --mist: 224 222 227;
+  font-family: HIDESerif, Georgia, serif;
+  color: #29272b;
 }
 
-/* 全局字体和字号统一 */
-body, button, a, tspan, * {
-    font-family: 'HIDESerif', serif !important;
-    font-weight: bold
+.about-layout {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: clamp(76px, 10vh, 104px) clamp(18px, 3vw, 64px) 48px;
+  pointer-events: none;
 }
 
-.navigation_container{
-    height: 4vh;
-    width: 100%;
-    justify-content: space-between;
-    z-index: 1000;
-    margin: auto;
-    display: flex;
-    position: fixed;
-    font-size: 1.1vw;
-
+.about-column {
+  position: relative;
+  z-index: 0;
+  box-sizing: border-box;
+  width: min(32%, 390px);
+  padding: clamp(16px, 1.5vw, 24px);
+  pointer-events: auto;
+  font: 400 .9375rem/1.5 system-ui, sans-serif;
+  overflow-wrap: anywhere;
 }
 
-.navigation_container a {
-  font-size: 2.2vw !important;
-  font-family: 'HIDESerif', serif !important;
-  color: #000000 !important;
-  font-weight: bold !important;
-  letter-spacing: 0.02em;
+.about-column:first-child { width: min(35%, 460px); }
+
+.about-column::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(145deg, rgb(var(--mist) / 92%), rgb(var(--mist) / 75%));
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 24px, black calc(100% - 24px), transparent), linear-gradient(to bottom, transparent, black 24px, black calc(100% - 24px), transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, black 24px, black calc(100% - 24px), transparent), linear-gradient(to bottom, transparent, black 24px, black calc(100% - 24px), transparent);
+  mask-composite: intersect;
 }
 
-@media only screen and (max-width: 600px){
-    .navigation_container a{
-        font-size: 1.8rem !important;
-    }
+.red-glow-all { --mist: 38 32 39; --stage-tone: #100c0e; }
+
+.red-glow-all .about-nav a {
+  color: #ffaba1 !important;
+  text-shadow: 0 0 3px rgb(255 64 48 / 40%) !important;
 }
 
-a{
-    text-decoration: none;
-    color: grey;
+.about-column section + section {
+  border-top: 1px solid rgb(63 57 69 / 24%);
+  margin-top: 24px;
+  padding-top: 16px;
+}
+
+.about-column h1, .about-column h2 {
+  margin: 0 0 12px;
+  font: 400 1.25rem/1.2 HIDESerif, Georgia, serif;
+}
+
+.about-column h1 { font-size: 1.875rem; }
+.about-column p { margin: 0; }
+.about-column p + p { margin-top: 16px; }
+.artist-bio { font: 400 1rem/1.55 Georgia, serif; }
+.artist-bio p + p { margin-top: .65em; }
+.about-column strong { font-weight: 600; }
+.about-column address { display: grid; justify-items: start; gap: 4px; font-style: normal; }
+.about-column a {
+  color: inherit;
+  text-underline-offset: .18em;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 32%, transparent);
+}
+.about-column a:is(:hover, :focus-visible) {
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+}
+.about-column small, .about-column footer { color: #59555a; font-size: 13px; }
+.about-column small { display: block; margin-top: 3px; }
+.about-column footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  border-top: 1px solid rgb(63 57 69 / 24%);
+  margin-top: 24px;
+  padding-top: 16px;
+}
+.mobile-about .about-column .cv-book.about-cv {
+  position: static;
+  flex: 0 0 38px;
+  width: 38px;
+}
+
+@media (max-width: 760px) {
+  .about-layout { display: grid; gap: 18px; padding: 16px 18px 32px; }
+  .about-column, .about-column:first-child {
+    width: 100%; max-width: 60ch; margin: auto; padding: 16px;
   }
-
-.navigation_container a:hover {
-    font-style: italic;
 }
 
-.image_container{
-    position: relative;
-    display: flex;
-    justify-content: center;
-}
-
-img {
-    width: 60%;
-    height: auto; /* Maintain aspect ratio */
-    /* Add any additional styles as needed */
-}
-
-.text_grid {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 99%;
-    height: 100%;
-    font-size: 1vw;
-    line-height: 160%;
-}
-.row1{
-    display: flex;
-    position: relative;
-    height: 32.3%;
-    width: 100%; 
-    margin-bottom: 8%;
-}
-.column1{
-
-    position: relative;
-    width: 33.9%;
-    height: 100%;
-    margin-right: 18.7%;
-    margin-top: 5%;
-}
-
-@media only screen and (max-width: 600px){
-    .column1{
-        font-size: 2vw;
-    }
-}
-
-.column2{
-    position: relative;
-    width: 15.9%;
-    height: 65%;
-    padding-top: 23%;
-}
-
-@media only screen and (max-width: 600px){
-    .column2{
-        font-size: 2vw;
-    }
-}
-
-
-.row2{
-    position: relative;
-    display: flex;
-    height: 17.5%;
-    width: 100%;
-    margin-bottom: 17%;
-}
-
-.column5{
-
-    position: relative;
-    width: 33.9%;
-    height: 100%;
-    margin-right: 18.7%;
-}
-
-@media only screen and (max-width: 600px){
-    .column5{
-        font-size: 2vw;
-    }
-}
-
-
-.column6{
- 
-    position: relative;
-    height: 100%;
-    width: 14.8%;
-
-}
-
-.row3{
-
-    position: relative;
-    height: 17%;
-    width: 100%;
-    margin-bottom: 31%;
-}
-
-.column9{
- position: relative;
- width: 27.5%;
- margin-left: auto;
- height: auto;
-}
-@media only screen and (max-width: 600px){
-    .column9{
-        font-size: 2vw;
-    }
-}
-
-
-.row4{
-    position: relative;
-    height: 1.5%;
-    width: 33.9%;
-}
-
-/* 普通黑色粗体 */
-body, * {
-    font-weight: bold !important;
-    color: #333 !important;
-    text-shadow: none !important;
-}
-
-/* 红色字体和红色外发光 */
 .red-glow-all * {
     color: #e70000 !important;
     text-shadow:
@@ -233,6 +113,7 @@ body, * {
 
 /* 一定要把 #xin-message 放在最后，并加 !important */
 #xin-message {
+  text-decoration: none;
   position: fixed;
   top: 50%;
   left: 50%;
@@ -248,10 +129,7 @@ body, * {
   text-align: center;
   background: none;
   max-width: 260px;
-  word-break: break-word;body {
-    font-family: "prestige-elite-std", monospace;
-
-}
+  word-break: break-word;
   text-shadow:
       0 0 212px #ff2222,
       0 0 0px #ff2222,
@@ -273,4 +151,4 @@ body, * {
   overflow: hidden;
 }
 #about-stage canvas { display: block; width: 100%; height: 100%; }
-.mobile-about #body-content { position: relative; }
+.mobile-about #body-content { position: relative; pointer-events: none; }
