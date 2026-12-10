@@ -29,12 +29,18 @@
   }
 }
 @media (any-hover: hover) and (any-pointer: fine) {
+  :root {
+    --link-cursor: var(--arrow-lilac, url("../assets/cursor-lilac.svg") 26 6, pointer);
+  }
+  .mobile-home {
+    --link-cursor: var(--arrow-steel, url("../assets/cursor-steel.svg") 26 6, pointer);
+  }
   html.mouse-active, html.mouse-active body { cursor: none; }
   .mouse-active #ascii-cursor { display: block; }
-  :root {
+  .cursor-blue {
     --link-cursor: var(--arrow-dark, url("../assets/cursor-star-dark.svg") 26 6, pointer);
   }
-  .image-viewer, .mobile-contributions .project, .red-glow-all {
+  :is(.mobile-home, .cursor-blue) :is(.image-viewer, .red-glow-all) {
     --link-cursor: var(--arrow-light, url("../assets/cursor-star-light.svg") 26 6, pointer);
   }
   .image-viewer, .image-viewer .viewer-stage img,

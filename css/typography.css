@@ -29,9 +29,39 @@
   }
 
   /* Legacy project pages scale the root font with viewport width. */
-  .mobile-work .scroll_container {
-    --type-body: clamp(16px, calc(15.36px + .18vw), 18px);
+  .mobile-work {
+    --type-title: clamp(20px, 1.6vw, 26px);
+    --type-subheading: 16px;
+    --type-body: 16px;
     --type-note: 14px;
+    --type-note-small: 12px;
+  }
+
+  .mobile-work .title_container h1 { font-size: var(--type-title) !important; }
+  .mobile-work .title_container h2 { font-size: var(--type-subheading) !important; }
+  .mobile-work .title_container :is(h1, h2) * { font-size: inherit !important; }
+
+  /* Legacy gallery captions use heading and span markup throughout. */
+  .mobile-work :is(.others_text, .credit_container) {
+    font-size: var(--type-note) !important;
+    font-weight: 400 !important;
+    line-height: 1.45 !important;
+  }
+  .mobile-work .others_text *,
+  .mobile-work .credit_container :where(h2, h3, span, tspan, p, a, em, br) {
+    font-size: inherit !important;
+    font-weight: inherit !important;
+    line-height: inherit !important;
+  }
+  .mobile-work .others_text [style*="color:grey"],
+  .mobile-work .others_text small {
+    font-size: var(--type-note-small) !important;
+  }
+  .mobile-work .exhibition-collection .others_text :is([style*="color:grey"], [style*="color: grey"]) {
+    font-size: 11px !important;
+  }
+
+  .mobile-work .scroll_container {
     font-size: var(--type-body) !important;
     font-weight: 400 !important;
     line-height: 1.5 !important;
@@ -48,13 +78,27 @@
   }
 
   .mobile-work .credit_container [style*="smaller"] {
-    font-size: 14px !important;
+    font-size: var(--type-note) !important;
+  }
+
+  .mobile-work .exhibition-credits h2 {
+    display: grid;
+    row-gap: 2px;
+    line-height: 1.3 !important;
+  }
+  .exhibition-credits h2 > br { display: none; }
+  .exhibition-credits h2 > br + br + tspan { margin-block-start: 10px; }
+  .mobile-work .credit_container.exhibition-credits [style*="smaller"] {
+    font-size: var(--type-note-small) !important;
   }
 
   .mobile-work :is(.scroll_container, .credit_container, .others_text),
   .mobile-work :is(.scroll_container, .credit_container, .others_text) * {
     font-family: var(--reading-face) !important;
   }
+
+  .mobile-contribution { --type-title: clamp(1.5rem, 2.6vw, 2rem); }
+  .mobile-contribution figcaption small { font-size: var(--type-note-small) !important; }
 
   @scope (body:not(.mobile-work)) {
     body, .about-column, .artist-bio, p, address, .scroll_container,

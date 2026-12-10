@@ -1,9 +1,14 @@
 document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('body-content').classList.add('show-content');
-  const introduction = document.querySelector('.poem-half')?.closest('.scroll_container');
-  if (introduction) {
-    const updateEdge = () => introduction.classList.toggle('soft-top-edge', introduction.scrollTop > 0);
+  for (const introduction of document.querySelectorAll('.mobile-work .description_container .scroll_container')) {
+    const updateEdge = () => {
+      introduction.classList.toggle('soft-top-edge', introduction.scrollTop > 0);
+      const remaining = introduction.scrollHeight - introduction.clientHeight - introduction.scrollTop;
+      introduction.classList.toggle('soft-bottom-edge', remaining > 2);
+    };
     introduction.addEventListener('scroll', updateEdge, { passive: true });
+    new ResizeObserver(updateEdge).observe(introduction);
+    document.fonts.ready.then(updateEdge);
     updateEdge();
   }
   const videos = document.querySelectorAll('video[data-autoplay]');

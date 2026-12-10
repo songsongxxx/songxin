@@ -30,7 +30,9 @@
   function prepareArrows() {
     if (preparing || reducedMotion.matches) return;
     preparing = true;
-    for (const tone of ['dark', 'light']) {
+    const tones = document.body.matches('.mobile-home') ? ['steel', 'light']
+      : document.body.matches('.cursor-blue') ? ['dark', 'light'] : ['lilac'];
+    for (const tone of tones) {
       const img = new Image();
       img.onload = () => {
         const canvas = document.createElement('canvas');
@@ -55,7 +57,8 @@
         arrows.set(tone, rotations);
         if (direction !== -1) document.documentElement.style.setProperty('--arrow-' + tone, rotations[direction]);
       };
-      img.src = new URL('cursor-star-' + tone + '.svg', assetRoot).href;
+      const prefix = tone === 'dark' || tone === 'light' ? 'cursor-star-' : 'cursor-';
+      img.src = new URL(prefix + tone + '.svg', assetRoot).href;
     }
   }
   function turn(step) {
@@ -121,7 +124,7 @@
         restTimer = setTimeout(rest, 480);
       } else rest();
       cursor.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
-      cursor.style.opacity = '1';
+      cursor.style.opacity = '.8';
     });
   });
   document.addEventListener('mouseleave', hide);

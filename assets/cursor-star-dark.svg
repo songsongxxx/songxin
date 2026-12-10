@@ -5,7 +5,7 @@
       <feGaussianBlur stdDeviation="1.15"/>
     </filter>
   </defs>
-  <g opacity=".7" transform="rotate(-135 16 16)" stroke-linejoin="round" stroke-linecap="round">
+  <g opacity=".8" transform="rotate(-135 16 16)" stroke-linejoin="round" stroke-linecap="round">
     <use href="#point" fill="none" stroke="#a4c3d8" stroke-width="2.6" opacity=".65" filter="url(#halo)"/>
     <path d="M16 1v8 M10.5 7.5 16 11 21.5 7.5" fill="none" stroke="#526f87" stroke-width="1.1"/>
     <use href="#point" fill="#b5c7d5" stroke="#526f87" stroke-width="1.25"/>

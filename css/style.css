@@ -3,7 +3,7 @@
   src: url('../font/HIDESerif 0.9.4.otf') format('opentype'); /* fix: correct relative path from css/ to font/ */
   font-weight: normal;
   font-style: normal;
-  font-display: swap; /* ensure text shows quickly with fallback, then swaps */
+  font-display: block;
 }
 
 /* use HIDESerif as the site default */
@@ -47,18 +47,18 @@ body {
     font-size: 1.5vw;
 }
 
-.h-container2 {
-    width: 33.33%;
-    -webkit-box-align: center;
-    -ms-flex-align: center;
-    align-items: center;
-    position:relative;
-    text-align: center;
+.home-signature {
+    position: fixed;
+    right: calc(max(2rem, 5vw) + env(safe-area-inset-right));
+    bottom: calc(max(2rem, 8vh) + env(safe-area-inset-bottom));
+    z-index: 5;
+    pointer-events: none;
     font-size: 1.5vw;
 
 }
 
 .h-container3 {
+    margin-left: auto;
     width: 33.33%;
     -webkit-box-align: right;
     -ms-flex-align: right;
@@ -141,45 +141,6 @@ img{
     stroke-width: 1;
     vector-effect: non-scaling-stroke;
 }
-.scroll-guide {
-    position: fixed;
-    z-index: 2;
-    left: max(1.6vw, env(safe-area-inset-left));
-    top: 15%;
-    bottom: max(5%, calc(env(safe-area-inset-bottom) + 36px));
-    width: 1px;
-    pointer-events: none;
-    background: linear-gradient(transparent, #7894a6a6 16%, #647f94c9 90%);
-    opacity: 0;
-    transition: opacity .25s;
-}
-.scroll-guide.visible { opacity: 1; }
-.preview-open .scroll-guide { opacity: 0; }
-.scroll-guide svg {
-    position: absolute;
-    top: calc(100% - 8px);
-    left: 50%;
-    width: 20px;
-    height: 36px;
-    transform: translateX(-50%);
-}
-.scroll-guide i {
-    position: absolute;
-    top: var(--position, 0%);
-    height: 24px;
-    width: 1px;
-    transform: translateY(calc(-1 * var(--position, 0%)));
-    background: linear-gradient(transparent, #69869d);
-}
-@media (prefers-reduced-motion: no-preference) {
-    .scroll-guide svg { animation: guide-down 2.6s ease-in-out infinite; }
-    @keyframes guide-down { 50% { transform: translate(-50%, 4px); } }
-}
-@media (max-width: 760px) {
-    .scroll-guide { left: calc(env(safe-area-inset-left) + 10px); top: 22%; bottom: max(7%, calc(env(safe-area-inset-bottom) + 27px)); }
-    .scroll-guide svg { width: 16px; height: 29px; }
-}
-
 .artwork-index-title {
   font-size: 6px;
   font-weight: bold;
@@ -258,6 +219,10 @@ a:hover text {
   font-family: var(--font-body); /* remove fallback */
 }
 
+.mobile-home .subtitle {
+  display: inline-block;
+  position: relative;
+}
 .ascii-cursor {
   position: fixed;
   left: 0;

@@ -62,7 +62,9 @@ body.mobile-about { margin: 0; height: auto; overflow: visible; background: var(
 .mobile-about .column8, .mobile-about .column10, .mobile-about .column11 { display: none; }
 
 body.mobile-work { height: auto; overflow: visible; padding: 0; }
-.mobile-work #body-content { height: auto; margin: 0 16px; transform: none; }
+.mobile-work #body-content { height: auto; margin: 8px max(22px, 5vw); transform: none; }
+.mobile-work .top_container { min-height: 0; }
+.mobile-work .top_container .page-nav { margin-bottom: 24px; }
 .mobile-work .top_container, .mobile-work .text_container,
 .mobile-work .description_container, .mobile-work .title_container,
 .mobile-work .scroll_container, .mobile-work .credit_container {
@@ -89,11 +91,7 @@ body.mobile-work { height: auto; overflow: visible; padding: 0; }
 .mobile-work .image_container img:hover { transform: none; }
 .mobile-work .others_text { line-height: 1.5; overflow-wrap: anywhere; }
 
-.mobile-contributions main, .mobile-contribution main { margin-block: 32px; }
-.mobile-contributions .projects { grid-template-columns: 1fr; width: calc(100% - 32px); gap: 20px; }
-.mobile-contributions .intro { padding-inline: 16px; }
-.mobile-contributions .caption { opacity: 1; }
-.mobile-contribution main { width: calc(100% - 32px); overflow-wrap: anywhere; }
+.mobile-contribution main { margin-block: 40px; width: calc(100% - max(44px, 10vw)); overflow-wrap: anywhere; }
 .mobile-contribution video { width: 100%; height: auto; }
 .mobile-contribution .stills { grid-template-columns: 1fr; }
 
@@ -126,5 +124,4 @@ body.mobile-work { height: auto; overflow: visible; padding: 0; }
 .mobile-contribution .project-panels summary { min-height: 44px; box-sizing: border-box; }
 @media (max-width: 380px) {
   .mobile-home .header { grid-template-columns: 1fr auto; }
-  .mobile-home .h-container2 { grid-column: 1 / -1; grid-row: 1; }
 }

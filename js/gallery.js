@@ -20,9 +20,9 @@
   let index = 0;
 
   function display(i) {
-    if (i < 0 || i >= group.length) return;
-    index = i;
-    const thumb = group[i];
+    if (!group.length) return;
+    index = (i + group.length) % group.length;
+    const thumb = group[index];
     stage.querySelector('video')?.pause();
     if (thumb.matches('template[data-album-video]')) {
       stage.replaceChildren(thumb.content.cloneNode(true));
@@ -33,8 +33,6 @@
       photo.src = thumb.closest('a')?.href || thumb.currentSrc || thumb.src;
       photo.alt = thumb.alt;
     }
-    prev.disabled = i === 0;
-    next.disabled = i === group.length - 1;
     prev.hidden = next.hidden = group.length === 1;
   }
 

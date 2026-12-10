@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+    <link rel="preload" href="../../font/HIDESerif%200.9.4.otf" as="font" type="font/otf" crossorigin>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Somna Spores</title>
@@ -9,7 +10,7 @@
     <link rel="stylesheet" href="../../css/navigation.css">
     <style>
         body { color: #35323b; cursor: auto; }
-        main { width: min(88%, 76rem); margin: 8vh auto; }
+        main { width: min(83%, 72rem); margin: 10vh auto 8vh; }
         h1 { margin: 0; font-size: clamp(36px, 5vw, 78px); font-weight: normal; }
         header p, article { font-size: clamp(16px, 1.4vw, 21px); line-height: 1.5; }
         article { max-width: 52rem; margin: 3rem auto; }
@@ -26,6 +27,8 @@
     <link rel="stylesheet" href="../../css/cursor.css">
     <script defer src="../../js/ascii-cursor.js"></script>
     <link rel="stylesheet" href="../../css/typography.css">
+    <link rel="stylesheet" href="../../css/scroll-guide.css">
+    <script defer src="../../js/scroll-guide.js"></script>
 </head>
 <body class="mobile-contribution">
     <nav class="page-nav" aria-label="Page navigation"><a class="nav-left" href="../../index.html">back home</a></nav>
@@ -62,8 +65,8 @@
         <div class="albums">
             <figure data-album>
                 <a href="somna_spores_still_06.png"><img src="somna_spores_still_06.png" loading="lazy" alt="Village scene within the project interface"></a>
-                <a href="somna_spores_still_01.png" hidden><img src="somna_spores_still_01.png" loading="lazy" alt="Dream interface with a central text field"></a>
-                <a href="somna_spores_still_02.png" hidden><img src="somna_spores_still_02.png" loading="lazy" alt="Text floating over a pale landscape"></a>
+                <a href="somna_spores_still_01.png" class="album-layer" tabindex="-1"><img src="somna_spores_still_01.png" loading="lazy" alt="Dream interface with a central text field"></a>
+                <a href="somna_spores_still_02.png" class="album-layer" tabindex="-1"><img src="somna_spores_still_02.png" loading="lazy" alt="Text floating over a pale landscape"></a>
                 <a href="somna_spores_still_04.png" hidden><img src="somna_spores_still_04.png" loading="lazy" alt="Three spore-like forms"></a>
                 <a href="somna_spores_still_05.png" hidden><img src="somna_spores_still_05.png" loading="lazy" alt="Figure beside a seed amid branching lines"></a>
                 <figcaption>Project Stills<small>5 images</small></figcaption>

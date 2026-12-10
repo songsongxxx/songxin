@@ -19,7 +19,8 @@ dialog.image-viewer {
 .image-viewer::backdrop { background: rgb(12 12 14 / 88%); }
 .image-viewer[open] {
   display: grid;
-  grid-template: " . . close" 44px "prev photo next" minmax(0, 1fr) ". . ." 44px / 48px minmax(0, 1fr) 48px;
+  --side-target: clamp(64px, 8vw, 144px);
+  grid-template: " . . close" 44px "prev photo next" minmax(0, 1fr) ". . ." 44px / var(--side-target) minmax(0, 1fr) var(--side-target);
   gap: 4px;
 }
 .viewer-stage {
@@ -47,7 +48,7 @@ dialog.image-viewer {
   padding: 0;
   background: transparent;
   border: none;
-  color: inherit;
+  color: #fff !important;
   font: 26px/1 sans-serif;
   cursor: pointer;
 }
@@ -57,7 +58,22 @@ dialog.image-viewer {
   max-height: 100%;
   object-fit: contain;
 }
-.image-viewer button:disabled { opacity: .25; cursor: default; }
+.image-viewer :is(.viewer-prev, .viewer-next) {
+  place-self: stretch;
+  width: 100%;
+  height: 100%;
+  touch-action: manipulation;
+  font: 32px/1 sans-serif !important;
+  text-shadow: 0 1px 4px #000;
+}
+.image-viewer :is(.viewer-prev, .viewer-next, .viewer-close) {
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.image-viewer :is(.viewer-prev, .viewer-next, .viewer-close):enabled:is(:hover, :focus-visible, :active) {
+  color: #d5b4ff !important;
+}
+.image-viewer button:disabled { opacity: .45; cursor: default; }
 .viewer-stage:has(.scene-frame) { container-type: size; }
 .image-viewer .viewer-stage .scene-frame {
   width: min(100cqw, 200cqh);
@@ -76,6 +92,7 @@ dialog.image-viewer {
     touch-action: manipulation;
   }
   .image-viewer[open] {
-    grid-template: ". . close" 44px "photo photo photo" minmax(0, 1fr) "prev . next" 44px / 44px 1fr 44px;
+    grid-template: ". close" 44px "photo photo" minmax(0, 1fr) "prev next" 56px / 1fr 1fr;
   }
+  .image-viewer .viewer-close { justify-self: end; }
 }

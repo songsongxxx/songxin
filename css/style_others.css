@@ -13,6 +13,7 @@
 @font-face {
     font-family: 'HIDESerif';
     src: url('../font/HIDESerif 0.9.4.otf') format('opentype');
+    font-display: block;
     font-weight: normal;
     font-style: normal;
 }
