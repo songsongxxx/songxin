@@ -76,6 +76,7 @@ nav.header .contributions-link {
     font-size: clamp(18px, 1.9vw, 34px) !important;
 }
 
+#contributions-note .note-short { display: none; }
 #contributions-note {
     display: block;
     white-space: normal;

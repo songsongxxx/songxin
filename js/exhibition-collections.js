@@ -125,7 +125,17 @@
         if (tail.toString().trim()) break;
         br.remove();
       }
-      caption.prepend(next);
+      if (document.body.hasAttribute('data-wide-captions')) {
+        const mobile = window.matchMedia('(max-width: 760px)');
+        const placeDescription = () => {
+          if (mobile.matches) row.append(next);
+          else caption.prepend(next);
+        };
+        placeDescription();
+        mobile.addEventListener('change', placeDescription);
+      } else {
+        caption.prepend(next);
+      }
     }
     blocks.forEach(block => block.remove());
   }

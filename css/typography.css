@@ -57,7 +57,7 @@
   .mobile-work .others_text small {
     font-size: var(--type-note-small) !important;
   }
-  .mobile-work .exhibition-collection .others_text :is([style*="color:grey"], [style*="color: grey"]) {
+  .mobile-work .exhibition-collections .others_text :is([style*="color:grey"], [style*="color: grey"]) {
     font-size: var(--collection-credit-size, 11px) !important;
   }
 

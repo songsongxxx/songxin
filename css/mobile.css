@@ -19,7 +19,10 @@ html:has(.mobile-work), html:has(.mobile-about) {
 .mobile-home .header > div { width: auto; margin: 0 !important; padding: 0; }
 .mobile-home .h-container3 { display: contents; }
 .mobile-home .contributions-link { justify-self: end; }
+.mobile-home #contributions-note .note-full { display: none; }
+.mobile-home #contributions-note .note-short { display: inline; }
 .mobile-home #contributions-note {
+  max-width: 100%;
   grid-column: 1 / -1;
   text-align: right;
   margin-top: 0;
@@ -29,6 +32,7 @@ html:has(.mobile-work), html:has(.mobile-about) {
 .mobile-home .subtitle { font-size: clamp(10px, 3vw, 17px); }
 .mobile-home .tilt__container {
   width: min(100%, 540px);
+  transform: none;
 }
 .mobile-home .svg__container { inset: 0; width: 100%; height: auto; }
 
@@ -141,6 +145,13 @@ body.mobile-work {
   gap: var(--project-gap);
 }
 .mobile-work .exhibition-collections > figure { width: 100%; }
+.mobile-work .exhibition-collections > .others_text {
+  --type-note: 10px;
+  --type-note-small: var(--type-note);
+  --collection-credit-size: var(--type-note);
+  grid-column: 1 / -1;
+  min-width: 0;
+}
 .mobile-work .video_container, .mobile-work .image_container {
   width: 100%; height: auto; box-sizing: border-box; display: flex; align-items: center;
   overflow-x: auto; gap: 8px; margin: 16px 0; padding: 0; scroll-snap-type: x proximity;
