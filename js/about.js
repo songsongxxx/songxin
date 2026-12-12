@@ -5,6 +5,7 @@ const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerH
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 renderer.setClearColor(0x000000, 0);
 const stage = document.getElementById('about-stage');
+const mobileLayout = window.matchMedia('(max-width: 760px)');
 stage.appendChild(renderer.domElement);
 function resizeScene() {
     const width = stage.clientWidth;
@@ -12,6 +13,14 @@ function resizeScene() {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height, false);
     camera.aspect = width / Math.max(1, height);
+    if (mobileLayout.matches && width && height) {
+        // Fit the mouse across the phone and leave room below for the floating bio.
+        camera.zoom = Math.min(camera.aspect / 1.5, 0.52);
+        camera.setViewOffset(width, height, 0, height * 0.17, width, height);
+    } else {
+        camera.zoom = 1;
+        camera.clearViewOffset();
+    }
     camera.updateProjectionMatrix();
 }
 resizeScene();
@@ -151,3 +160,4 @@ function animate() {
 }
 
 new ResizeObserver(resizeScene).observe(stage);
+mobileLayout.addEventListener('change', resizeScene);

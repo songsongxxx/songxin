@@ -32,31 +32,29 @@ html:has(.mobile-work), html:has(.mobile-about) {
 }
 .mobile-home .svg__container { inset: 0; width: 100%; height: auto; }
 
-body.mobile-about { margin: 0; height: auto; overflow: visible; background: var(--stage-tone); isolation: isolate; }
 body.mobile-about {
+  margin: 0;
+  height: auto;
   min-height: 100svh;
-  background-image: radial-gradient(ellipse at 50% 22%, rgb(var(--mist) / 48%), transparent 72%);
+  overflow: visible;
+  background: var(--stage-tone);
+  isolation: isolate;
 }
 .mobile-about .about-column::before {
-  background: radial-gradient(ellipse closest-side, rgb(var(--mist) / 64%) 50%,
-    rgb(159 133 182 / 19%) 83%, transparent);
+  background: radial-gradient(ellipse closest-side, rgb(228 218 237 / 96%) 60%,
+    rgb(210 192 225 / 88%) 84%, rgb(174 146 196 / 42%) 94%, transparent);
   box-shadow: none;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
-.mobile-about { --scene-height: min(74vw, 55svh); }
 .mobile-about .about-nav { position: relative; height: 52px; }
 .mobile-about #about-stage {
-  position: absolute;
-  inset: 52px 0 auto;
-  height: var(--scene-height);
-  touch-action: pan-y;
+  position: fixed;
+  inset: 0;
+  /* Keep vertical page scrolling available on the OrbitControls surface. */
+  touch-action: pan-y !important;
 }
 .mobile-about #body-content { z-index: 1; }
-.mobile-about #about-stage canvas {
-  mask-image: linear-gradient(black 82%, transparent);
-  -webkit-mask-image: linear-gradient(black 82%, transparent);
-}
 .mobile-about #loading { inset: 60px auto auto 16px; pointer-events: none; }
 .mobile-about #controls { display: none; }
 .mobile-about .cv-book.about-cv { position: absolute; top: 68px; right: 20px; bottom: auto; }
@@ -76,40 +74,71 @@ body.mobile-about {
 .mobile-about .column2, .mobile-about .column6, .mobile-about .column7,
 .mobile-about .column8, .mobile-about .column10, .mobile-about .column11 { display: none; }
 
-body.mobile-work { height: auto; overflow: visible; padding: 0; }
-.mobile-work #body-content { height: auto; margin: 8px max(22px, 5vw); transform: none; }
-.mobile-work .top_container { min-height: 0; }
-.mobile-work .top_container .page-nav { margin-bottom: 12px; }
-.mobile-work .top_container, .mobile-work .text_container,
-.mobile-work .description_container, .mobile-work .title_container,
-.mobile-work .scroll_container, .mobile-work .credit_container {
-  display: block; box-sizing: border-box; width: 100%; height: auto; overflow: visible; padding: 0;
+body.mobile-work {
+  height: auto;
+  overflow: visible;
+  --project-gap: clamp(12px, 2.4vw, 18px);
+  --project-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  --type-body: clamp(15px, 3vw, 16px);
+  --type-note: clamp(13px, 2.6vw, 14px);
 }
-.mobile-work .top_container .title_container,
-.mobile-work .top_container .scroll_container { height: auto; margin: 0; }
-.mobile-work .text_container { margin: 10px 0 16px; line-height: 1.5; overflow-wrap: anywhere; }
-.mobile-work .text_container *, .mobile-work .others_text, .mobile-work .others_text * {
-  font-size: 16px !important;
+.mobile-work #body-content { height: auto; margin: 8px max(18px, 6vw); transform: none; }
+.mobile-work .top_container { height: auto; min-height: 0; }
+.mobile-work .top_container .page-nav { padding-inline: 0; margin-bottom: clamp(16px, 3svh, 32px); }
+@media (min-width: 375px) and (max-width: 420px) {
+  .mobile-work .page-nav .nav-left::before { content: "<::}] "; font-size: .8em; }
+  .mobile-work .page-nav .nav-right::after { content: " [{::>"; font-size: .8em; }
 }
-.mobile-work .title_container h1, .mobile-work .title_container h1 * { font-size: 26px !important; }
-.mobile-work .text_container:has(> .credit_container) {
+.mobile-work .text_container {
   display: grid;
-  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
-  align-items: start;
-  gap: 10px clamp(10px, 3vw, 20px);
+  grid-template-columns: var(--project-columns);
+  gap: var(--project-gap);
+  height: auto;
+  margin: 0 0 clamp(16px, 2.5svh, 24px);
+  overflow-wrap: anywhere;
 }
-.mobile-work .text_container:has(> .credit_container) > .description_container { display: contents; }
-.mobile-work .text_container .title_container { grid-column: 1 / -1; }
-.mobile-work .text_container .scroll_container,
-.mobile-work .text_container .credit_container {
-  max-height: clamp(9rem, 34svh, 18rem);
+.mobile-work .description_container {
+  display: grid;
+  grid-template-rows: auto clamp(9rem, 30svh, 17rem);
+  align-content: start;
+  gap: clamp(12px, 2svh, 20px);
+  width: auto;
+}
+.mobile-work .top_container .title_container { height: auto; margin: 0; }
+.mobile-work .top_container .scroll_container {
+  box-sizing: border-box;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0 3px 0 0;
   overflow-y: auto;
 }
-.mobile-work .text_container .credit_container { grid-column: 2; margin: 0; }
-.mobile-work .exhibition-collections:has(> figure + figure) {
+.mobile-work .scroll_container.soft-bottom-edge {
+  mask-image: linear-gradient(black calc(100% - 1.5em), transparent);
+}
+.mobile-work .scroll_container.soft-top-edge {
+  mask-image: linear-gradient(transparent, black 1em);
+}
+.mobile-work .scroll_container.soft-top-edge.soft-bottom-edge {
+  mask-image: linear-gradient(transparent, black 1em, black calc(100% - 1.5em), transparent);
+}
+.mobile-work .credit_container {
+  --type-note-small: 10px;
+  --type-note: var(--type-note-small);
+  width: auto;
+  max-height: clamp(16rem, 43svh, 24rem);
+  padding: 0;
+  overflow-y: auto;
+}
+.mobile-work .transmedia-credits {
+  --type-note: 12px;
+  --type-note-small: 10px;
+  --collection-credit-size: var(--type-note-small);
+}
+.mobile-work .exhibition-collections {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: var(--project-columns);
+  gap: var(--project-gap);
 }
 .mobile-work .exhibition-collections > figure { width: 100%; }
 .mobile-work .video_container, .mobile-work .image_container {
@@ -128,7 +157,6 @@ body.mobile-work { height: auto; overflow: visible; padding: 0; }
 .mobile-contribution video { width: 100%; height: auto; }
 .mobile-contribution .stills { grid-template-columns: 1fr; }
 
-.mobile-about .about-layout { padding-top: calc(var(--scene-height) + 12px); }
 .mobile-about .about-column { min-width: 0; }
 .mobile-about .about-column summary,
 .mobile-about .about-column address a { min-height: 44px; align-content: center; }

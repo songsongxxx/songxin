@@ -58,7 +58,7 @@
     font-size: var(--type-note-small) !important;
   }
   .mobile-work .exhibition-collection .others_text :is([style*="color:grey"], [style*="color: grey"]) {
-    font-size: 11px !important;
+    font-size: var(--collection-credit-size, 11px) !important;
   }
 
   .mobile-work .scroll_container {
@@ -137,7 +137,12 @@
 
     #contributions-note { font-size: 1rem !important; line-height: 1.4 !important; }
     @media (max-width: 760px) {
-      #contributions-note { font-size: .875rem !important; }
+      #contributions-note { font-size: .8125rem !important; }
+      .mobile-contributions .caption > span {
+        font-family: var(--reading-face) !important;
+        font-size: 10px !important;
+        line-height: 1.45 !important;
+      }
     }
 
     .header .subtitle {

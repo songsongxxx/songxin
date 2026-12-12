@@ -96,6 +96,10 @@ p {
     height: 28vh;
 }
 
+@media (min-width: 761px) {
+    .bottom_container { transform: translateY(6%); }
+}
+
 
 
 .navigation_container {

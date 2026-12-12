@@ -135,7 +135,6 @@ body {
 @media (max-width: 760px) {
   .about-layout { grid-template-columns: 1fr; gap: 18px; padding: 16px 18px 32px; }
   .about-column { grid-area: auto; }
-  .about-layout { padding-top: 42vh; }
   .about-column {
     --type-subheading: 1rem;
     width: 100%; max-width: 27rem; margin: auto; padding: 4rem clamp(26px, 9vw, 54px) 2.5rem;
