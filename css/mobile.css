@@ -60,6 +60,7 @@ body.mobile-about {
   touch-action: pan-y !important;
 }
 .mobile-about #body-content { z-index: 1; }
+.mobile-about .about-column { touch-action: pan-y; }
 .mobile-about #loading { inset: 60px auto auto 16px; pointer-events: none; }
 .mobile-about #controls { display: none; }
 .mobile-about .cv-book.about-cv { position: absolute; top: 68px; right: 20px; bottom: auto; }

@@ -1,11 +1,18 @@
 let mixer;
 
 const scene = new THREE.Scene();
+const mousePivot = new THREE.Group();
+scene.add(mousePivot);
+const spinClock = new THREE.Clock();
 const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 renderer.setClearColor(0x000000, 0);
 const stage = document.getElementById('about-stage');
 const mobileLayout = window.matchMedia('(max-width: 760px)');
+let pinchScale = 1;
+function mobileZoom() {
+    return 2 * Math.min(camera.aspect / 1.5, 0.52) * pinchScale;
+}
 stage.appendChild(renderer.domElement);
 function resizeScene() {
     const width = stage.clientWidth;
@@ -14,10 +21,11 @@ function resizeScene() {
     renderer.setSize(width, height, false);
     camera.aspect = width / Math.max(1, height);
     if (mobileLayout.matches && width && height) {
-        // Fit the mouse across the phone and leave room below for the floating bio.
-        camera.zoom = Math.min(camera.aspect / 1.5, 0.52);
+        camera.zoom = mobileZoom();
         camera.setViewOffset(width, height, 0, height * 0.17, width, height);
     } else {
+        mousePivot.rotation.y = 0;
+        pinchScale = 1;
         camera.zoom = 1;
         camera.clearViewOffset();
     }
@@ -39,6 +47,7 @@ scene.add(directionalLight);
 
 const dracoLoader = new THREE.DRACOLoader();
 dracoLoader.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/draco/');
+dracoLoader.preload();
 const loader = new THREE.GLTFLoader();
 loader.setDRACOLoader(dracoLoader);
 
@@ -52,7 +61,26 @@ controls.enableRotate = true;
 controls.minDistance = 0.11;
 controls.maxDistance = 100;
 
-loader.load('3d/hurtmice.glb', function (gltf) {
+// The bio overlays the canvas. Keep one-finger scrolling native on the text.
+const bio = document.querySelector('.about-column');
+let pinchStart = 0;
+function fingerDistance([first, second]) {
+    return Math.hypot(first.clientX - second.clientX, first.clientY - second.clientY);
+}
+bio.addEventListener('touchstart', event => {
+    if (mobileLayout.matches && event.touches.length === 2) {
+        pinchStart = fingerDistance(event.touches) / pinchScale;
+    }
+}, { passive: true });
+bio.addEventListener('touchmove', event => {
+    if (!mobileLayout.matches || event.touches.length !== 2 || !pinchStart) return;
+    pinchScale = THREE.MathUtils.clamp(fingerDistance(event.touches) / pinchStart, 0.5, 3);
+    camera.zoom = mobileZoom();
+    camera.updateProjectionMatrix();
+}, { passive: true });
+
+loader.load('3d/hurtmice-web.glb', function (gltf) {
+    dracoLoader.dispose();
     const model = gltf.scene;
     model.traverse((child) => {
         if (child.isMesh) {
@@ -68,18 +96,13 @@ loader.load('3d/hurtmice.glb', function (gltf) {
             }
         }
     });
-    const box = new THREE.Box3().setFromObject(model);
-    const center = new THREE.Vector3();
-    box.getCenter(center);
-    model.position.sub(center);
-
     const pointLight = new THREE.PointLight(0xffffff, 10);
     pointLight.position.set(0, 5, 0);
     scene.add(pointLight);
 
     model.position.set(0, 0, 0);
     model.scale.set(0.03, 0.03, 0.03);
-    scene.add(model);
+    mousePivot.add(model);
 
     mixer = new THREE.AnimationMixer(model);
     gltf.animations.forEach((clip) => {
@@ -133,28 +156,28 @@ grid.add(floorTitle);
 camera.position.set(0, 0.16, 0.464);
 controls.update();
 
+const xinMsg = document.getElementById('xin-message');
+let closeUp;
 function animate() {
     requestAnimationFrame(animate);
     controls.update();
 
-    let distance = camera.position.length();
-    const xinMsg = document.getElementById('xin-message');
-    const body = document.body;
-    if (distance < 0.15) { // 距离更近才触发
-        ambientLight.color.set(0xff2222);
-        directionalLight.color.set(0xff2222);
-        renderer.setClearColor(0x000000, 1);
-        if (xinMsg) xinMsg.style.display = 'block';
-        body.classList.add('red-glow-all');
-    } else {
-        ambientLight.color.set(0xffffff);
-        directionalLight.color.set(0xffffff);
-        renderer.setClearAlpha(0);
-        if (xinMsg) xinMsg.style.display = 'none';
-        body.classList.remove('red-glow-all');
+    const near = camera.position.length() < 0.15;
+    if (near !== closeUp) {
+        closeUp = near;
+        const color = near ? 0xff2222 : 0xffffff;
+        ambientLight.color.set(color);
+        directionalLight.color.set(color);
+        renderer.setClearColor(0x000000, near ? 1 : 0);
+        if (xinMsg) xinMsg.style.display = near ? 'block' : 'none';
+        document.body.classList.toggle('red-glow-all', near);
     }
 
-    if (mixer) mixer.update(0.016);
+    const elapsed = Math.min(spinClock.getDelta(), 0.1);
+    if (mobileLayout.matches) {
+        mousePivot.rotation.y += elapsed * (2 * Math.PI / 60);
+    }
+    mixer.update(0.016);
 
     renderer.render(scene, camera);
 }

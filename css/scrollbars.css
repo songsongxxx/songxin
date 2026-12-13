@@ -1,5 +1,46 @@
 :root { --scroll-thumb: #434146; }
 
+.description_container:has(> .intro-slider) { position: relative; }
+.mobile-work .top_container .scroll_container:has(+ .intro-slider) {
+  box-sizing: border-box;
+  padding-right: 9px;
+  scrollbar-width: none;
+}
+.scroll_container:has(+ .intro-slider)::-webkit-scrollbar { display: none; }
+
+.intro-slider {
+  position: absolute;
+  right: -7px;
+  width: 16px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  appearance: none;
+  writing-mode: vertical-lr;
+  direction: ltr;
+  background: linear-gradient(transparent, #899caf55 10% 90%, transparent) center / 1px 100% no-repeat;
+  cursor: ns-resize;
+  touch-action: none;
+  --handle: #8294a9;
+}
+.intro-slider:is(:hover, :active, :focus-visible) { --handle: #5d7894; }
+.intro-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 3px;
+  height: 22px;
+  border-radius: 3px;
+  background: var(--handle);
+  box-shadow: 0 0 4px #96abc266;
+}
+.intro-slider::-moz-range-thumb {
+  width: 3px;
+  height: 22px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--handle);
+  box-shadow: 0 0 4px #96abc266;
+}
+
 ::-webkit-scrollbar {
   width: 1px;
   height: 1px;

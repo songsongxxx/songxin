@@ -121,20 +121,33 @@
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x proximity;
-  padding-bottom: 1rem;
+  scrollbar-width: none;
 }
-.projects::-webkit-scrollbar { height: 7px; }
-.projects::-webkit-scrollbar-track {
-  background: linear-gradient(transparent, #e6dfe8 42% 58%, transparent);
-  border-radius: 6px;
+.projects::-webkit-scrollbar { display: none; }
+.floor-scene:has(.project-guide input:is(:active, :focus-visible)) .projects { scroll-snap-type: none; }
+.project-guide {
+  position: relative;
+  container-type: inline-size;
+  height: 44px;
 }
-.projects::-webkit-scrollbar-thumb {
-  background: linear-gradient(transparent, #cbb4da80 16%, #947aa6 36%, #796681 48% 52%, #947aa6 64%, #cbb4da80 84%, transparent);
-  border-radius: 6px;
+.project-guide .scroll-guide {
+  position: absolute;
+  inset: 50% auto auto 0;
+  height: calc(100cqw - 32px);
+  transform-origin: top left;
+  transform: rotate(-90deg);
+  filter: hue-rotate(65deg);
+  opacity: 1;
 }
-.projects::-webkit-scrollbar-thumb:hover { box-shadow: inset 0 0 3px #aa89ba99; }
-@supports not selector(::-webkit-scrollbar) {
-  .projects { scrollbar-color: #796681 #e6dfe8; }
+.project-guide input {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.project-guide:has(input:focus-visible) {
+  outline: 1px solid #796681;
 }
 .floor-scene::before {
   content: "";

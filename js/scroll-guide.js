@@ -1,5 +1,6 @@
 (() => {
-    document.body.insertAdjacentHTML('afterbegin', `<div class="scroll-guide" aria-hidden="true">
+    const projectGuide = document.querySelector('.project-guide');
+    (projectGuide || document.body).insertAdjacentHTML('afterbegin', `<div class="scroll-guide" aria-hidden="true">
         <i></i>
         <svg viewBox="0 0 20 36" focusable="false">
             <ellipse cx="10" cy="12" rx="8" ry="2.7" transform="rotate(-12 10 12)" fill="none" stroke="#97b2c8" opacity=".65"/>
@@ -7,6 +8,8 @@
             <path d="M10 19l5-2-5 14Z" fill="#d2e2ed"/>
         </svg>
     </div>`);
+    // The contributions carousel drives its own horizontal progress.
+    if (projectGuide) return;
     const guide = document.querySelector('.scroll-guide');
     const title = document.querySelector('.mobile-work h1, .mobile-contribution h1');
     if (title) {

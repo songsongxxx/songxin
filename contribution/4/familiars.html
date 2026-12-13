@@ -12,7 +12,34 @@
         body { color: #35323b; cursor: auto; }
         main { width: min(83%, 72rem); margin: 10vh auto 8vh; }
         h1 { margin: 0; font-size: clamp(36px, 5vw, 78px); font-weight: normal; }
-        .project-cover iframe { display: block; width: 100%; aspect-ratio: 16/9; border: 0; }
+        .film { position: relative; aspect-ratio: 16/9; }
+        .film iframe, .film img { display: block; width: 100%; height: 100%; border: 0; object-fit: cover; }
+        .film-cover { position: absolute; inset: 0; display: grid; place-items: center; text-decoration: none; }
+        .film-cover img { position: absolute; inset: 0; z-index: auto; }
+        .film-cover, .film-fallback {
+            color: #614473;
+            -webkit-tap-highlight-color: rgb(118 83 132 / 14%);
+        }
+        .film-cover:focus-visible, .film-fallback:focus-visible, .film iframe:focus-visible {
+            outline: 1px solid #765384;
+            outline-offset: 3px;
+        }
+        .film-cover span {
+            position: relative;
+            padding: .8em 1.3em;
+            border-radius: 6px;
+            background: rgb(242 240 246 / 88%);
+            backdrop-filter: blur(10px);
+            color: #51355f;
+        }
+        .film-cover:is(:hover, :focus-visible) span { background: #f2f0f6; }
+        .film-fallback {
+            display: inline-block;
+            margin-top: .5em;
+            text-decoration-color: #9473a380;
+            text-underline-offset: .18em;
+        }
+        .film-fallback:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
         .project-cover .project-panels { position: static; }
     </style>
     <link rel="stylesheet" href="../../css/mobile.css" media="(max-width: 760px)">
@@ -28,7 +55,38 @@
             <a class="contributions-index" href="../../contributions.html">View all projects I’ve contributed to &rarr;</a>
         </header>
         <div class="project-cover">
-            <iframe src="https://www.youtube.com/embed/qaT8RyUC2Y4" title="Familiars (2024) on YouTube" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; gyroscope; accelerometer; picture-in-picture; fullscreen" allowfullscreen></iframe>
+            <div class="film">
+                <a class="film-cover" href="https://www.youtube.com/watch?v=qaT8RyUC2Y4" aria-label="Play Familiars (2024)">
+                    <img src="familiars-cover.png.preview.jpg" fetchpriority="high" alt="">
+                    <span aria-live="polite">▶ Play</span>
+                </a>
+            </div>
+            <script>
+                const cover = document.querySelector('.film-cover');
+                cover.addEventListener('click', function loadFilm(event) {
+                    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                    event.preventDefault();
+                    cover.removeEventListener('click', loadFilm);
+                    const player = document.createElement('iframe');
+                    player.title = 'Familiars (2024) on YouTube';
+                    player.allow = 'autoplay; encrypted-media; gyroscope; accelerometer; picture-in-picture; fullscreen';
+                    player.allowFullscreen = true;
+                    player.referrerPolicy = 'strict-origin-when-cross-origin';
+                    player.src = 'https://www.youtube.com/embed/qaT8RyUC2Y4?autoplay=1&playsinline=1';
+                    cover.querySelector('span').textContent = 'Loading…';
+                    cover.setAttribute('aria-label', 'Loading Familiars. Open on YouTube');
+                    const fallback = document.createElement('a');
+                    fallback.className = 'film-fallback';
+                    fallback.href = cover.href;
+                    fallback.textContent = 'Watch on YouTube ↗';
+                    cover.parentElement.after(fallback);
+                    player.addEventListener('load', () => {
+                        if (document.activeElement === cover) player.focus();
+                        cover.remove();
+                    }, { once: true });
+                    cover.before(player);
+                });
+            </script>
             <div class="project-panels">
                 <details>
                     <summary>Project Credit</summary>

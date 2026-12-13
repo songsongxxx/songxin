@@ -14,7 +14,9 @@
       items[active].hidden = true;
       if (items[active] instanceof HTMLVideoElement) items[active].pause();
       active = index;
-      items[active].hidden = false;
+      const item = items[active];
+      if (!item.src) item.src = item.dataset.src || item.dataset.full;
+      item.hidden = false;
       total.setAttribute('aria-label', unit + ' ' + (index + 1) + ' of ' + items.length);
     }
 
@@ -94,7 +96,8 @@
     if (label === 'Photo' && items.length > 1) {
       figure.classList.add('stacked-album');
       const nextPhoto = items[(cover + 1) % items.length];
-      figure.style.setProperty('--next-photo', 'url(' + JSON.stringify(nextPhoto.src) + ')');
+      const backdrop = nextPhoto.src || nextPhoto.dataset.full;
+      figure.style.setProperty('--next-photo', 'url(' + JSON.stringify(backdrop) + ')');
     }
     return figure;
   }

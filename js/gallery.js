@@ -30,7 +30,7 @@
       if (!stage.contains(photo)) stage.replaceChildren(photo);
       photo.classList.toggle('scene-frame', thumb.closest('[data-album]')?.id === 'scenes');
       photo.toggleAttribute('data-zoom', thumb.hasAttribute('data-zoom'));
-      photo.src = thumb.closest('a')?.href || thumb.currentSrc || thumb.src;
+      photo.src = thumb.closest('a')?.href || thumb.dataset.full || thumb.currentSrc || thumb.src;
       photo.alt = thumb.alt;
     }
     prev.hidden = next.hidden = group.length === 1;
@@ -97,6 +97,7 @@
   });
   viewer.addEventListener('close', () => {
     stage.querySelector('video')?.pause();
+    photo.removeAttribute('src');
     stage.replaceChildren(photo);
     document.documentElement.classList.remove('viewing-images');
   });

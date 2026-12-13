@@ -1,11 +1,20 @@
 const track = document.querySelector('.projects');
 const floor = track.closest('.floor-scene');
 const orbit = document.querySelector('.title-orbit');
+const guide = document.querySelector('.project-guide');
+const slider = guide.querySelector('input');
+
+slider.addEventListener('input', () => {
+  track.scrollLeft = (track.scrollWidth - track.clientWidth) * slider.valueAsNumber / 100;
+});
 
 function updateScene() {
   const range = track.scrollWidth - track.clientWidth;
   const progress = range > 0 ? Math.max(0, Math.min(1, track.scrollLeft / range)) : 0;
   const angle = Math.PI * (1 + progress);
+  guide.hidden = range <= 1;
+  slider.value = progress * 100;
+  guide.style.setProperty('--position', progress * 100 + '%');
   orbit.style.setProperty('--orbit-x', (50 + 50 * Math.cos(angle)) + '%');
   orbit.style.setProperty('--orbit-y', (50 + 50 * Math.sin(angle)) + '%');
 
@@ -22,8 +31,18 @@ function updateScene() {
   }
 }
 
+let framePending = false;
+function queueScene() {
+  if (framePending) return;
+  framePending = true;
+  requestAnimationFrame(() => {
+    framePending = false;
+    updateScene();
+  });
+}
+
 for (const event of ['pointerover', 'pointerleave', 'focusin', 'focusout', 'scroll']) {
-  track.addEventListener(event, () => requestAnimationFrame(updateScene), { passive: true });
+  track.addEventListener(event, queueScene, { passive: true });
 }
 new ResizeObserver(updateScene).observe(track);
 updateScene();
