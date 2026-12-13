@@ -139,6 +139,10 @@
   filter: hue-rotate(65deg);
   opacity: 1;
 }
+.project-guide .scroll-guide svg {
+  width: 16px;
+  height: 29px;
+}
 .project-guide input {
   width: 100%;
   height: 100%;

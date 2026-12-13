@@ -29,7 +29,15 @@ html:has(.mobile-work), html:has(.mobile-about) {
 }
 .mobile-home .header .ascii, .mobile-home .header br { display: none; }
 .mobile-home .header a { display: inline-flex; min-height: 44px; align-items: center; }
-.mobile-home .subtitle { font-size: clamp(10px, 3vw, 17px); }
+.mobile-home .home-signature {
+  position: fixed;
+  /* Below the 44px About link and the header's 8px top padding. */
+  inset: 56px auto auto 18px;
+  line-height: 1;
+}
+.mobile-home .home-signature .subtitle { --type-body: 9px; }
+.mobile-home .home-signature .name-orbit { filter: blur(1px); }
+.mobile-home .home-signature .name-orbit::after { width: 3px; }
 .mobile-home .tilt__container {
   width: min(88%, 475px);
   /* Center the visible sword within the PNG's uneven transparent margins. */
