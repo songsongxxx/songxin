@@ -1,9 +1,11 @@
+import * as THREE from './vendor/scene.js';
+
 let mixer;
 
 const scene = new THREE.Scene();
 const mousePivot = new THREE.Group();
 scene.add(mousePivot);
-const spinClock = new THREE.Clock();
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 renderer.setClearColor(0x000000, 0);
@@ -17,7 +19,7 @@ stage.appendChild(renderer.domElement);
 function resizeScene() {
     const width = stage.clientWidth;
     const height = stage.clientHeight;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobileLayout.matches ? 1.5 : 2));
     renderer.setSize(width, height, false);
     camera.aspect = width / Math.max(1, height);
     if (mobileLayout.matches && width && height) {
@@ -32,12 +34,9 @@ function resizeScene() {
     camera.updateProjectionMatrix();
 }
 resizeScene();
-renderer.physicallyCorrectLights = true;
-renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.2;
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
 const ambientLight = new THREE.AmbientLight(0xffffff, 1);
 scene.add(ambientLight);
@@ -46,8 +45,11 @@ directionalLight.position.set(5, 10, 7);
 scene.add(directionalLight);
 
 const dracoLoader = new THREE.DRACOLoader();
-dracoLoader.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/draco/');
-dracoLoader.preload();
+dracoLoader.setDecoderPath({
+    js: 'js/vendor/draco/draco_wasm_wrapper.js',
+    wasm: 'js/vendor/draco/draco_decoder.wasm'
+});
+dracoLoader.setWorkerLimit(2);
 const loader = new THREE.GLTFLoader();
 loader.setDRACOLoader(dracoLoader);
 
@@ -77,6 +79,7 @@ bio.addEventListener('touchmove', event => {
     pinchScale = THREE.MathUtils.clamp(fingerDistance(event.touches) / pinchStart, 0.5, 3);
     camera.zoom = mobileZoom();
     camera.updateProjectionMatrix();
+    scheduleFrame();
 }, { passive: true });
 
 loader.load('3d/hurtmice-web.glb', function (gltf) {
@@ -86,8 +89,6 @@ loader.load('3d/hurtmice-web.glb', function (gltf) {
         if (child.isMesh) {
             child.material.transparent = false;
             child.material.opacity = 1;
-            child.castShadow = true;
-            child.receiveShadow = true;
             if (child.material.map) {
                 child.material.map.minFilter = THREE.NearestFilter;
                 child.material.map.magFilter = THREE.NearestFilter;
@@ -109,12 +110,13 @@ loader.load('3d/hurtmice-web.glb', function (gltf) {
         mixer.clipAction(clip).play();
     });
 
-    document.getElementById('loading').style.display = 'none';
+    document.getElementById('loading').hidden = true;
     document.body.classList.add('scene-ready');
-    animate();
+    scheduleFrame();
 }, undefined, function (error) {
-    document.getElementById('loading').style.display = 'none';
-    console.error("❌ GLB 加载失败:", error);
+    dracoLoader.dispose();
+    document.getElementById('loading').hidden = true;
+    console.warn('Could not load the 3D model', error);
 });
 
 const grid = new THREE.GridHelper(12, 24, 0xff2222, 0x888888);
@@ -158,9 +160,21 @@ controls.update();
 
 const xinMsg = document.getElementById('xin-message');
 let closeUp;
-function animate() {
-    requestAnimationFrame(animate);
-    controls.update();
+let frame = 0;
+let previousTime;
+function scheduleFrame() {
+    if (mixer && !document.hidden && !frame) frame = requestAnimationFrame(animate);
+}
+function animate(time) {
+    frame = 0;
+    const elapsed = previousTime === undefined ? 0 : Math.min((time - previousTime) / 1000, 0.1);
+    const interval = 1000 / (mobileLayout.matches ? 30 : 60);
+    if (!reducedMotion.matches && previousTime !== undefined && time - previousTime < interval - 1) {
+        scheduleFrame();
+        return;
+    }
+    previousTime = time;
+    controls.update(elapsed);
 
     const near = camera.position.length() < 0.15;
     if (near !== closeUp) {
@@ -173,14 +187,24 @@ function animate() {
         document.body.classList.toggle('red-glow-all', near);
     }
 
-    const elapsed = Math.min(spinClock.getDelta(), 0.1);
-    if (mobileLayout.matches) {
+    if (!reducedMotion.matches && mobileLayout.matches) {
         mousePivot.rotation.y += elapsed * (2 * Math.PI / 60);
     }
-    mixer.update(0.016);
+    if (!reducedMotion.matches) mixer.update(elapsed);
 
     renderer.render(scene, camera);
+    if (!reducedMotion.matches) scheduleFrame();
 }
 
-new ResizeObserver(resizeScene).observe(stage);
+controls.addEventListener('change', scheduleFrame);
+document.fonts.ready.then(scheduleFrame);
+reducedMotion.addEventListener('change', scheduleFrame);
+document.addEventListener('visibilitychange', () => {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    previousTime = undefined;
+    scheduleFrame();
+});
+
+new ResizeObserver(() => { resizeScene(); scheduleFrame(); }).observe(stage);
 mobileLayout.addEventListener('change', resizeScene);

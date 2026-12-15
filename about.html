@@ -2,35 +2,26 @@
 <html lang="en">
 
 <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' blob: data:; frame-src 'none'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>About · Song Xin</title>
+    <meta name="description" content="Read Song Xin’s biography, browse the artist’s CV and find contact details for collaborations and exhibitions.">
+    <link rel="canonical" href="https://songxin.site/about.html">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="preload" href="font/HIDESerif%200.9.4.otf" as="font" type="font/otf" crossorigin>
-    <meta charset="UTF-8">
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="preload" href="3d/hurtmice-web.glb" as="fetch" crossorigin>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>ABOUT</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2016%2016%27/%3E">
     <link rel="stylesheet" href="css/style_about.css">
-    <link rel="stylesheet" href="https://use.typekit.net/iip6ucd.css">
+
     <script defer src="js/page-reveal.js"></script>
     <script defer src="js/about-layout.js"></script>
-
-
     <link rel="stylesheet" href="css/addon.css" />
     <link rel="stylesheet" href="css/cv-reader.css">
     <script defer src="js/cv-reader.js"></script>
-
-    <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-
-
     <link rel="stylesheet" href="css/navigation.css">
 <link rel="stylesheet" href="css/mobile.css" media="(max-width: 760px)">
-    <link rel="stylesheet" href="css/scrollbars.css">
-    <link rel="stylesheet" href="css/cursor.css">
-    <link rel="stylesheet" href="css/typography.css">
+    <link rel="stylesheet" href="css/shared.css">
   <style>
     /* --- 布局与舞台样式 --- */
     html, body { height: 100%; }
@@ -73,7 +64,8 @@
     }
 
     /* Loading 覆盖层 */
-    #loading {
+    #loading:not([hidden]) {
+      pointer-events: none;
       position: absolute;
       inset: 0;
       display: flex;
@@ -98,8 +90,8 @@
       user-select: none;
     }
 
-
   </style>
+    <link rel="modulepreload" href="js/vendor/scene.js">
 </head>
 <body class="mobile-about">
     <div id="about-stage">
@@ -168,14 +160,14 @@
         </main>
     </div>
 
-        <div id="loading">loading...</div>
+        <div id="loading" role="status" hidden>Loading…</div>
 
     <!-- 🌟 控制面板 -->
     <div id="controls">
         <span></span>
     </div>
         <!-- 3D 渲染 -->
-    <script type="module" src="./js/about.js"></script>
+    <script type="module" src="js/scene-loader.js"></script>
 
   <!-- ASCII cursor (added) -->
   <style>
@@ -186,7 +178,6 @@
   \ /
    ¤    </pre>
   <script src="js/ascii-cursor.js"></script>
-
 
 </body>
 

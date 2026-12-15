@@ -1,10 +1,15 @@
 <!doctype html>
 <html lang="en">
 <head>
-    <link rel="preload" href="../../font/HIDESerif%200.9.4.otf" as="font" type="font/otf" crossorigin>
     <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src https://www.youtube.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Familiars (2024) · Song Xin</title>
+    <meta name="description" content="Watch Familiars (2024) and read about Song Xin’s contribution to the film.">
+    <link rel="canonical" href="https://songxin.site/contribution/4/familiars.html">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="preload" href="../../font/HIDESerif%200.9.4.otf" as="font" type="font/otf" crossorigin>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Familiars (2024)</title>
     <link rel="stylesheet" href="../../css/style.css">
     <link rel="stylesheet" href="../../css/navigation.css">
     <link rel="stylesheet" href="../../css/contribution-cover.css">
@@ -61,32 +66,7 @@
                     <span aria-live="polite">▶ Play</span>
                 </a>
             </div>
-            <script>
-                const cover = document.querySelector('.film-cover');
-                cover.addEventListener('click', function loadFilm(event) {
-                    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-                    event.preventDefault();
-                    cover.removeEventListener('click', loadFilm);
-                    const player = document.createElement('iframe');
-                    player.title = 'Familiars (2024) on YouTube';
-                    player.allow = 'autoplay; encrypted-media; gyroscope; accelerometer; picture-in-picture; fullscreen';
-                    player.allowFullscreen = true;
-                    player.referrerPolicy = 'strict-origin-when-cross-origin';
-                    player.src = 'https://www.youtube.com/embed/qaT8RyUC2Y4?autoplay=1&playsinline=1';
-                    cover.querySelector('span').textContent = 'Loading…';
-                    cover.setAttribute('aria-label', 'Loading Familiars. Open on YouTube');
-                    const fallback = document.createElement('a');
-                    fallback.className = 'film-fallback';
-                    fallback.href = cover.href;
-                    fallback.textContent = 'Watch on YouTube ↗';
-                    cover.parentElement.after(fallback);
-                    player.addEventListener('load', () => {
-                        if (document.activeElement === cover) player.focus();
-                        cover.remove();
-                    }, { once: true });
-                    cover.before(player);
-                });
-            </script>
+            <script src="../../js/familiars.js"></script>
             <div class="project-panels">
                 <details>
                     <summary>Project Credit</summary>

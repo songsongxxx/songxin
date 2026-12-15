@@ -137,7 +137,8 @@ body.mobile-work {
   mask-image: linear-gradient(transparent, black 1em, black calc(100% - 1.5em), transparent);
 }
 .mobile-work .credit_container {
-  --type-note-small: 10px;
+  --type-note-small: 13px;
+  overflow-wrap: anywhere;
   --type-note: var(--type-note-small);
   width: auto;
   max-height: clamp(16rem, 43svh, 24rem);

@@ -13,7 +13,7 @@ html, body {
 @font-face {
     font-family: 'HIDESerif';
     src: url('../font/HIDESerif 0.9.4.otf') format('opentype');
-    font-display: block;
+    font-display: swap;
     font-weight: normal;
     font-style: normal;
 }
@@ -82,15 +82,15 @@ p {
     margin-left: 5%;
     margin-right: 5%;
     height: 100%;
-    opacity: 0; /* Initially set the content to be invisible */
-    transform: translateY(-20px); /* Move the content up by a small amount */
-    transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
 }
 
-    #body-content.show-content {
-        opacity: 1; /* When the show-content class is added, make the content visible */
-        transform: translateY(0);
+@media (prefers-reduced-motion: no-preference) {
+    #body-content { animation: reveal-project .5s ease-in-out; }
+    @keyframes reveal-project {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: none; }
     }
+}
 
 .top_container {
     height: 28vh;
@@ -216,6 +216,6 @@ video {
   color: #838383 !important; /* 或你喜欢的浅灰色 */
 }
 
-.description_container .title_container h2 tspan {
+.description_container .title_container h2 span {
   color: #bbbbbb !important; /* 你想要的浅灰色 */
 }

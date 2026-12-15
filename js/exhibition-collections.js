@@ -1,4 +1,18 @@
 (() => {
+  // CSS backgrounds bypass native image lazy loading.
+  const backdrops = new WeakMap();
+  function paintBackdrop(figure) {
+    figure.style.setProperty('--next-photo', 'url(' + JSON.stringify(backdrops.get(figure)) + ')');
+    backdrops.delete(figure);
+  }
+  const observer = 'IntersectionObserver' in window && new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      observer.unobserve(entry.target);
+      paintBackdrop(entry.target);
+    }
+  }, { rootMargin: '400px' });
+
   function collection(items, label) {
     const figure = document.createElement('figure');
     figure.className = 'exhibition-collection';
@@ -97,8 +111,10 @@
     if (label === 'Photo' && items.length > 1) {
       figure.classList.add('stacked-album');
       const nextPhoto = items[(cover + 1) % items.length];
-      const backdrop = nextPhoto.src || nextPhoto.dataset.full;
-      figure.style.setProperty('--next-photo', 'url(' + JSON.stringify(backdrop) + ')');
+      const backdrop = nextPhoto.src || nextPhoto.dataset.src || nextPhoto.dataset.full;
+      backdrops.set(figure, backdrop);
+      if (observer) observer.observe(figure);
+      else paintBackdrop(figure);
     }
     return figure;
   }

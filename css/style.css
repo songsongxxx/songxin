@@ -3,7 +3,7 @@
   src: url('../font/HIDESerif 0.9.4.otf') format('opentype'); /* fix: correct relative path from css/ to font/ */
   font-weight: normal;
   font-style: normal;
-  font-display: block;
+  font-display: swap;
 }
 
 /* use HIDESerif as the site default */
@@ -21,7 +21,7 @@ body {
   font-style: normal;
   margin: 0;
   background-color: rgb(235, 235, 235);
-  cursor: none;
+  cursor: auto;
 }
 
 .header {
@@ -115,7 +115,7 @@ nav.header .contributions-link {
 }
 
 .tilt__container:hover .tilt__content {
-    transform: rotateX(var(--tiltX, 0deg)) rotateY(var(--tiltY, 0deg)) scale(1.000000000000000000000000000000000000000001);
+    transform: rotateX(var(--tiltX, 0deg)) rotateY(var(--tiltY, 0deg));
   }
 
 img{
@@ -307,3 +307,12 @@ a:hover text {
 
 /* Optional helper to style normal letters as superscripts (no Unicode needed):
 .sup-sim { font-variant-position: super; font-size: 0.8em; } */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

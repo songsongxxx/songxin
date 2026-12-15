@@ -37,9 +37,13 @@
     --type-note-small: 12px;
   }
 
-  .mobile-work .title_container h1 { font-size: var(--type-title) !important; }
-  .mobile-work .title_container h2 { font-size: var(--type-subheading) !important; }
+  .mobile-work .title_container :is(h1, .work-title) { font-size: var(--type-title) !important; }
+  .mobile-work .title_container h2:not(.work-title) { font-size: var(--type-subheading) !important; }
   .mobile-work .title_container :is(h1, h2) * { font-size: inherit !important; }
+  .mobile-work .title_container :is(h1, h2),
+  .mobile-work .title_container :is(h1, h2) > span:not([lang]) {
+    color: #64636b !important;
+  }
 
   /* Exhibition credits in the project introduction. */
   .mobile-work .credit_container {
@@ -60,8 +64,8 @@
   }
   @media (max-width: 760px) {
     :is(.mobile-work .others_text, .mobile-contribution figcaption) {
-      --caption-title: 12px;
-      --caption-copy: 10px;
+      --caption-title: 14px;
+      --caption-copy: 13px;
       --caption-leading: 17.4px;
     }
   }
@@ -72,12 +76,29 @@
     font-weight: 400 !important;
     font-style: normal !important;
     line-height: var(--caption-leading) !important;
-    color: #838383 !important;
+    color: #626262 !important;
   }
+  /* Tool lists and technical notes in introductions and gallery captions. */
+  .mobile-work :is(.scroll_container, .others_text) :is(.tech-credit, .tech-note) {
+    display: block;
+    margin-block: .65em;
+    font: 400 10.5px/1.5 var(--reading-face) !important;
+    color: #64636b !important;
+    white-space: normal;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+  }
+  .mobile-work .tech-credit + .tech-note { margin-top: 0; }
+  @media (max-width: 760px) {
+    .mobile-work :is(.scroll_container, .others_text) :is(.tech-credit, .tech-note) {
+      font-size: 11.5px !important;
+    }
+  }
+
   /* Older headings contain the date and credits after the first span. */
   .mobile-work .others_text > h2,
   .mobile-work .others_text > h2 > :is(tspan, span):first-child,
-  .mobile-work .others_text > h2 > tspan:first-child > tspan,
+  .mobile-work .others_text > h2 > span:first-child > span,
   body.mobile-contribution figcaption {
     font-size: var(--caption-title) !important;
   }
@@ -169,7 +190,7 @@
       #contributions-note { font-size: .8125rem !important; }
       .mobile-contributions .caption > span {
         font-family: var(--reading-face) !important;
-        font-size: 10px !important;
+        font-size: 13px !important;
         line-height: 1.45 !important;
       }
     }
@@ -180,7 +201,7 @@
 
     :is(h1, h2, h3, p, address, .credit_container, .scroll_container,
         .others_text, .project-panel-body) :is(span, tspan, a, em, i, b, strong, dt, dd, dl),
-    .scroll_container > tspan {
+    .scroll_container > span {
       font-size: inherit !important;
       font-weight: inherit !important;
     }

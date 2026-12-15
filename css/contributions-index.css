@@ -1,3 +1,5 @@
+/* Contain the perspective grid without clipping the project carousel. */
+html:has(.mobile-contributions) { overflow-x: clip; }
 .mobile-contributions {
   color: #322e38;
   cursor: auto;
@@ -80,14 +82,14 @@
   filter: blur(7px);
 }
 .intro p {
-  --type-body: min(.8125rem, calc((100vw - 3.5rem) / 42));
+  --type-body: .875rem;
   margin: 0;
   padding-inline-start: .85rem;
   border-inline-start: 1px solid #947d9e;
   color: #504755;
   font-size: var(--type-body);
   line-height: 1.45;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .floor-scene {

@@ -1,34 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src 'none'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Scars · Song Xin</title>
+    <meta name="description" content="View Scars, an installation by Song Xin combining a sculptural torso, electronic components and moving images.">
+    <link rel="canonical" href="https://songxin.site/scar.html">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="preload" href="font/HIDESerif%200.9.4.otf" as="font" type="font/otf" crossorigin>
-    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>SCAR</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2016%2016%27/%3E">
     <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/style__projects.css">
+    <link rel="stylesheet" href="css/project.css">
     <script defer src="js/project-trail.js"></script>
     <script defer src="js/page-reveal.js"></script>
-
-
-    <link rel="stylesheet" href="css/addon.css" />
-
-    <link rel="stylesheet" href="css/navigation.css">
-<link rel="stylesheet" href="css/mobile.css" media="(max-width: 760px)">
-    <link rel="stylesheet" href="css/image-viewer.css">
-    <link rel="stylesheet" href="css/scrollbars.css">
-    <link rel="stylesheet" href="css/cursor.css">
-    <link rel="stylesheet" href="css/typography.css">
+    <link rel="stylesheet" href="css/shared.css">
     <script defer src="js/scroll-guide.js"></script>
     <link rel="stylesheet" href="css/scroll-guide.css">
 </head>
 <body class="mobile-work cursor-blue">
-
-
-
-    
 
     <div id="body-content" class="page-hypersensitivity">
 
@@ -42,27 +32,25 @@
             <div class="text_container">
                 <div class="description_container">
                     <div class="title_container">
-                        <h1 style="font-family: HIDESerif;"><tspan style="font-size: smaller;">SCARS</tspan></h1>
-                        <h2>ℐ𝓃𝓈𝓉𝒶𝓁𝓁𝒶𝓉𝒾𝑜𝓃</h2>
+                        <h1 style="font-family: HIDESerif;"><span style="font-size: smaller;">SCARS</span></h1>
+                        <h2 aria-label="Installation">ℐ𝓃𝓈𝓉𝒶𝓁𝓁𝒶𝓉𝒾𝑜𝓃</h2>
                     </div>
                     <div class="scroll_container">
-                        <tspan style="color: #888;">
+                        <span style="color: #888;">
                             Interface criticism, as articulated by Christian Ulrik Andersen and Soren Bro Pold, explores the impact of ubiquitous screens on our daily lives, influencing perceptions and relationships with society. The senses play a pivotal role in shaping the logic and approach to human thinking, and in the contemporary 'post' era, our senses undergo unconscious modifications. As the current state of affairs continues to evolve, the thought patterns influenced by these changes create a perceptible divergence from past experiences, introducing a delayed yet palpable shift.<br /><br />
                             The physical presence of scars acts as a perceptual bookmark, reminiscent of the familiarity we develop with scars on the body, continually transformed by the passage of time. These scars become touchpoints that we engage with repeatedly over time.<br /><br />
                             The MPR121 interfaces with five pins intricately connected to the scar patterns in the finished work, crafted through crocheting and sewing with conductive thread. These patterns function as "switches" – when a viewer touches the scars, the circuit connects, and upon withdrawing the hand, the circuit disconnects. Simultaneously, when the circuit is connected, the corresponding pin communicates with Processing, translating the message into a visually narrated video for the viewer. Furthermore, the water pump component responds to prolonged contact with the scars, with each pin signaling the pump to activate, symbolizing the flow of water throughout the object's entire form as a representation of its life force.<br /><br />
                             The scar patterns, representing burns, scalds, and surgical scars, are meticulously sewn onto white canvas and leather. The choice of leather, with its spray-painted surface that leaves an irreversible pattern when folded, twisted, or scratched, adds a unique dimension. Additionally, the inherent texture of the leather mimics that of the skin, while the canvas provides a more accommodating surface for sewing. These deliberate fabric choices amplify the tactile and visual elements of the installation.<br /><br />
-                            In essence, the scar patterns are derived from real scars on five different skins, each bearing distinctive marks of injury, such as burns, scalds, and surgical incisions. Through touch, these scars quietly leave traces on the skin over time, creating a profound and nuanced sensory experience for the viewer.<br /><br />
+                            In essence, the scar patterns are derived from real scars on five different skins, each bearing distinctive marks of injury, such as burns, scalds, and surgical incisions. Through touch, these scars quietly leave traces on the skin over time, creating a profound and nuanced sensory experience for the viewer.
 
-                            *Arduino<br>
-                            *Conductive Wire<br>
-                            *Water Pump
+                            <span class="tech-credit">Tech · Arduino · Conductive wire · Water pump</span>
 
-                        </tspan>
+                        </span>
                     </div>
                 </div>
                 <div class="credit_container">
-                    <h2>
-                        <tspan style="font-size: smaller;">҉̇͊͑10th February 2022</tspan>
+                    <h2 aria-label="҉10 February 2022">
+                        <span style="font-size: smaller;">҉̇͊͑10 February 2022</span>
                     </h2>
                     <details class="event-info">
                         <summary>Work details</summary>
@@ -75,44 +63,37 @@
         <div>
             <div class="bottom_container">
                 <div class="video_container">
-                    <video src="assets/Scarphysical computing.mp4" controls data-autoplay preload="none" muted loop></video>
+                    <video playsinline src="assets/Scarphysical computing.mp4" controls data-autoplay preload="none" muted loop></video>
                 </div>
 
                 <div class="image_container">
-                    <img width="1232" height="1730" data-full="assets/Scarscare-first-pic.png" src="assets/previews/Scarscare-first-pic.png.webp" loading="lazy" decoding="async" alt="Description of the image" class="clickable-image">
-                    <img width="3024" height="3919" loading="lazy" decoding="async" data-full="assets/Scar01.jpg" alt="Description of the image" class="clickable-image">
-                    <img width="1440" height="1800" loading="lazy" decoding="async" data-full="assets/Scar02.JPG" alt="Description of the image" class="clickable-image">
-                    <img width="3024" height="4032" loading="lazy" decoding="async" data-full="assets/Scar03.jpg" alt="Description of the image" class="clickable-image">
-                    <img width="3024" height="4032" loading="lazy" decoding="async" data-full="assets/Scar04.jpg" alt="Description of the image" class="clickable-image">
-                    <img width="1066" height="748" loading="lazy" decoding="async" data-full="assets/Scarscare01.png" alt="Description of the image" class="clickable-image">
-                    <img width="1068" height="750" loading="lazy" decoding="async" data-full="assets/Scarscare02.png" alt="Description of the image" class="clickable-image">
-                    <img width="1066" height="748" loading="lazy" decoding="async" data-full="assets/Scarscare03.png" alt="Description of the image" class="clickable-image">
-                    <img width="2686" height="1692" loading="lazy" decoding="async" data-full="assets/Scarscare04.png" alt="Description of the image" class="clickable-image">
-                    <img width="2874" height="1690" loading="lazy" decoding="async" data-full="assets/Scarscare05.png" src="assets/previews/Scarscare05.png.webp" alt="Description of the image" class="clickable-image">
+                    <img width="1232" height="1730" data-full="assets/Scarscare-first-pic.png" src="assets/previews/Scarscare-first-pic.png.webp" loading="lazy" decoding="async" alt="A wire-wrapped figure standing against a tiled wall" class="clickable-image">
+                    <img width="3024" height="3919" loading="lazy" decoding="async" data-src="assets/previews/Scar01.jpg.webp" data-full="assets/Scar01.jpg" alt="A laptop with a red screen beside a wired torso" class="clickable-image">
+                    <img width="1440" height="1800" loading="lazy" decoding="async" data-src="assets/previews/Scar02.JPG.webp" data-full="assets/Scar02.JPG" alt="A pale torso surrounded by looping cables" class="clickable-image">
+                    <img width="3024" height="4032" loading="lazy" decoding="async" data-src="assets/previews/Scar03.jpg.webp" data-full="assets/Scar03.jpg" alt="A blue tube curving across the textured surface of the torso" class="clickable-image">
+                    <img width="3024" height="4032" loading="lazy" decoding="async" data-src="assets/previews/Scar04.jpg.webp" data-full="assets/Scar04.jpg" alt="Loose wires and electronics beside the laptop" class="clickable-image">
+                    <img width="1066" height="748" loading="lazy" decoding="async" data-src="assets/previews/Scarscare01.png.webp" data-full="assets/Scarscare01.png" alt="A grainy monochrome close-up of a dark textured surface" class="clickable-image">
+                    <img width="1068" height="750" loading="lazy" decoding="async" data-src="assets/previews/Scarscare02.png.webp" data-full="assets/Scarscare02.png" alt="A narrow line crossing a mottled grey surface" class="clickable-image">
+                    <img width="1066" height="748" loading="lazy" decoding="async" data-src="assets/previews/Scarscare03.png.webp" data-full="assets/Scarscare03.png" alt="A cloudy pale texture across a curved form" class="clickable-image">
+                    <img width="2686" height="1692" loading="lazy" decoding="async" data-src="assets/previews/Scarscare04.png.webp" data-full="assets/Scarscare04.png" alt="Red markings on a grey organic surface" class="clickable-image">
+                    <img width="2874" height="1690" loading="lazy" decoding="async" data-full="assets/Scarscare05.png" src="assets/previews/Scarscare05.png.webp" alt="A tangled dark filament stretching across a pink surface" class="clickable-image">
                 </div>
 
-
                 <div class="others_text" style="margin-bottom: 30%;">
-                    <h2>
-                        <tspan style="color:rgb(0, 0, 0);"><tspan style="font-size: smaller;">ℳ𝒶𝓉ℯ𝓇𝒾𝒶𝓁𝓈: </tspan></tspan><br>
-                        <tspan style="color:grey;"><tspan style="font-size: smaller;">leather,water pump，sillicone，fabric</tspan></tspan><br><br><br><br><br><br><br><br>
-
+                    <h2 aria-label="Materials: leather,water pump,sillicone,fabric">
+                        <span style="color:rgb(0, 0, 0);"><span style="font-size: smaller;">ℳ𝒶𝓉ℯ𝓇𝒾𝒶𝓁𝓈: </span></span><br>
+                        <span style="color:grey;"><span style="font-size: smaller;">leather,water pump，sillicone，fabric</span></span><br><br><br><br><br><br><br><br>
 
                     </h2>
                 </div>
 
-
             </div>
 
-        
-
         </div>
-
-        <link rel="stylesheet" href="css/gallery.css">
+    <link rel="stylesheet" href="css/gallery.css">
 
         <script src="js/exhibition-collections.js"></script>
         <script src="js/gallery.js"></script>
-
 
     </div>
 
