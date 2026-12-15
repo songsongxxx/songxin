@@ -19,7 +19,7 @@ body, button, a, tspan, h1, h2, h3, p, .modal-label, .exit-text, * {
     font-family: 'HIDESerif', serif !important;
     font-weight: bold !important;
     color: #000000 !important;
-    font-size: 1.5vw;
+    font-size: clamp(16px, 1.5vw, 22px);
 }
 
 h1 {
@@ -165,13 +165,37 @@ a {
 }
 
 @media (min-width: 761px) {
-    .mobile-work .top_container:has(.credit_container) { min-height: 0; }
+    .mobile-work #body-content {
+        width: min(83%, 1580px);
+        margin-inline: auto;
+    }
+    .mobile-work .top_container:has(.credit_container) { min-height: 0; height: auto; }
     .mobile-work .text_container:has(.credit_container) {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(20px, 3vw, 56px);
         height: auto;
         align-items: flex-start;
     }
     .mobile-work .text_container:has(.credit_container) > .description_container {
-        height: 46vh;
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr);
+        gap: clamp(16px, 3vh, 36px);
+        width: auto;
+        height: clamp(290px, 46svh, 490px);
+    }
+    .mobile-work .description_container .title_container { height: auto; }
+    .mobile-work .description_container .scroll_container {
+        height: auto;
+        min-height: 0;
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0 8px 0 0;
+    }
+    .mobile-work .text_container .credit_container {
+        width: auto;
+        padding: 0;
+        overflow-wrap: anywhere;
     }
     .mobile-work .top_container:has(.credit_container) { padding-bottom: 16px; }
 }
@@ -217,6 +241,11 @@ a {
 .title_container {
     width: 100%;
     height: 25%;
+}
+
+.mobile-work .title_container :is(h1, h2) {
+    overflow-wrap: anywhere;
+    text-wrap: balance;
 }
 
 .scroll_container {
@@ -355,19 +384,53 @@ video {
     font-size: var(--media-caption-size, 12px) !important;
 }
 .exhibition-collection > video,
-.exhibition-collection:fullscreen { cursor: default !important; }
+.exhibition-collection:is(:fullscreen, .in-page-video) { cursor: default !important; }
 body:has(.exhibition-collection > video:hover) #ascii-cursor { visibility: hidden; }
 .exhibition-collection > .exit-full-frame { display: none; }
-.exhibition-collection:fullscreen {
+html:has(.in-page-video), body:has(.in-page-video) { overflow: hidden; }
+.exhibition-collection.in-page-video {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+}
+.exhibition-collection:is(:fullscreen, .in-page-video) {
     width: 100%;
     height: 100%;
     background: black;
 }
-.exhibition-collection:fullscreen figcaption { display: none; }
-.exhibition-collection:fullscreen > video::-webkit-media-controls-fullscreen-button {
+.exhibition-collection.in-page-video { height: 100dvh; }
+.exhibition-collection:is(:fullscreen, .in-page-video) figcaption { display: none; }
+.exhibition-collection.video-playlist:is(:fullscreen, .in-page-video) figcaption {
+    display: flex;
+    position: absolute;
+    top: max(12px, env(safe-area-inset-top));
+    left: max(12px, env(safe-area-inset-left));
+    z-index: 1;
+    align-items: center;
+    padding: 0 14px 0 0;
+    gap: 0;
+    border-radius: 24px;
+    background: rgb(20 20 20 / 85%);
+}
+.video-playlist:is(:fullscreen, .in-page-video) figcaption :is(.view-full-frame, .others_text) {
     display: none;
 }
-.exhibition-collection:fullscreen > .exit-full-frame {
+.video-playlist:is(:fullscreen, .in-page-video) figcaption > :is(button, small) {
+    color: white !important;
+}
+.exhibition-collection.video-playlist:is(:fullscreen, .in-page-video) figcaption button {
+    width: 48px;
+    height: 44px;
+    font-size: 22px !important;
+    color: white !important;
+    touch-action: manipulation;
+}
+.video-playlist:is(:fullscreen, .in-page-video) > video { touch-action: pan-y pinch-zoom; }
+.exhibition-collection.video-playlist > video::-webkit-media-controls-fullscreen-button,
+.exhibition-collection:is(:fullscreen, .in-page-video) > video::-webkit-media-controls-fullscreen-button {
+    display: none;
+}
+.exhibition-collection:is(:fullscreen, .in-page-video) > .exit-full-frame {
     display: grid;
     place-items: center;
     position: absolute;
@@ -399,7 +462,7 @@ body:has(.exhibition-collection > video:hover) #ascii-cursor { visibility: hidde
     background-repeat: no-repeat;
 }
 .exhibition-collection:fullscreen > .exit-full-frame:is(:hover, :focus-visible) { color: #d5b4ff !important; }
-.exhibition-collection:fullscreen > video,
+.exhibition-collection:is(:fullscreen, .in-page-video) > video,
 .exhibition-collection > video:fullscreen {
     width: 100%;
     height: 100%;
@@ -443,7 +506,7 @@ body:has(.exhibition-collection > video:hover) #ascii-cursor { visibility: hidde
     -webkit-tap-highlight-color: transparent;
     cursor: pointer;
 }
-.exhibition-collection button:focus-visible {
+.exhibition-collection:not(:has(video)) button:focus-visible {
     outline: 2px solid #665699;
     outline-offset: 2px;
 }
@@ -456,10 +519,57 @@ body:has(.exhibition-collection > video:hover) #ascii-cursor { visibility: hidde
     padding: 0;
     font-size: var(--media-caption-size, 12px) !important;
     text-align: left;
-    text-decoration: underline;
-    text-underline-offset: .18em;
+    text-decoration: none;
 }
 @media (max-width: 600px) {
     .exhibition-collections { flex-direction: column; gap: 1rem; }
     .exhibition-collection { width: 100%; }
+}
+
+/* Inline video navigation. Keep fullscreen controls independent. */
+.mobile-work .video-playlist:not(:is(:fullscreen, .in-page-video)) figcaption {
+  align-items: center;
+  gap: 0;
+}
+.mobile-work .video-playlist:not(:is(:fullscreen, .in-page-video)) figcaption > small {
+  min-width: 3em;
+  text-align: center;
+  font: 13px/1 Georgia, serif !important;
+  font-variant-numeric: tabular-nums;
+  color: #536071 !important;
+}
+.mobile-work .video-playlist:not(:is(:fullscreen, .in-page-video)) figcaption > button:not(.view-full-frame) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  font-size: 0 !important;
+  color: #536071 !important;
+  touch-action: manipulation;
+}
+.mobile-work .video-playlist:not(:is(:fullscreen, .in-page-video)) figcaption > button:last-of-type {
+  order: 1;
+}
+.mobile-work .video-playlist figcaption > .others_text { order: 2; }
+.mobile-work .video-playlist:not(:is(:fullscreen, .in-page-video)) figcaption > button:not(.view-full-frame)::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: rotate(135deg);
+}
+.mobile-work .video-playlist figcaption > button:last-of-type:not(.view-full-frame)::before {
+  rotate: 180deg;
+}
+.mobile-work .video-playlist figcaption > button:not(.view-full-frame):active {
+  opacity: .55;
+}
+.mobile-work .video-playlist:not(:is(:fullscreen, .in-page-video)) figcaption > button:not(.view-full-frame):focus-visible {
+  color: #372354 !important;
+}
+.video-playlist figcaption > button:focus-visible::before {
+  border-width: 0 2px 2px 0 !important;
 }

@@ -92,13 +92,6 @@ p {
     }
 }
 
-.top_container {
-    height: 28vh;
-}
-
-@media (min-width: 761px) {
-    .bottom_container { transform: translateY(6%); padding-bottom: var(--page-end-space); }
-}
 
 
 

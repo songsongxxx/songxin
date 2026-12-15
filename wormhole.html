@@ -30,11 +30,13 @@
         .exhibition-collection figcaption .playback-speed {
             margin-right: auto;
             font-size: var(--media-caption-size, 12px) !important;
-            text-decoration: underline;
-            text-underline-offset: .18em;
+            text-decoration: none;
         }
         @media (max-width: 760px) {
             .playback-speed + small { display: none; }
+        }
+        @media (max-width: 374px) {
+            #playthrough-caption { --caption-title: 12px; }
         }
     </style>
 </head>

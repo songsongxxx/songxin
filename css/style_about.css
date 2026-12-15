@@ -132,6 +132,11 @@ body {
 .about-resources:has(details[open]) { display: block; }
 .about-resources:has(details[open]) footer { display: flex; justify-content: flex-end; }
 
+@media (max-width: 380px) {
+  .about-column .about-resources { margin-inline: 0; }
+  .about-resources details { min-width: 0; }
+}
+
 @media (max-width: 760px) {
   .about-layout { grid-template-columns: 1fr; gap: 18px; padding: 16px 18px 32px; }
   .about-column { grid-area: auto; }
@@ -141,10 +146,12 @@ body {
   }
 }
 
-.red-glow-all * {
+@media (min-width: 761px) {
+  .red-glow-all * {
     color: #e70000 !important;
     text-shadow:
       0 1px 4px #ff2222 !important;
+  }
 }
 
 /* 一定要把 #xin-message 放在最后，并加 !important */
@@ -171,6 +178,16 @@ body {
       0 0 0px #ff2222,
       1px 1px 0 #ff2222,
       0 12px 314px #ff2222 !important;
+}
+
+@media (min-width: 761px) {
+  #xin-message {
+    border: 0;
+    outline: none;
+    transition: color 120ms ease;
+  }
+  #xin-message:is(:hover, :focus-visible) { color: #fff !important; }
+  #xin-message:active { color: #ffe184 !important; transition: none; }
 }
 
 @media only screen and (max-width: 600px) {

@@ -94,7 +94,7 @@ nav.header .contributions-link {
 
 .tilt__container {
     position: relative; 
-    width: 45%;
+    width: clamp(475px, 45vw, 880px);
     justify-content: center;
     display: flex;
     margin: auto;

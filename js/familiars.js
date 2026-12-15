@@ -14,7 +14,7 @@ cover.addEventListener('click', function loadFilm(event) {
     const fallback = document.createElement('a');
     fallback.className = 'film-fallback';
     fallback.href = cover.href;
-    fallback.textContent = 'Watch on YouTube ↗';
+    fallback.textContent = 'Watch on YouTube';
     cover.parentElement.after(fallback);
     player.addEventListener('load', () => {
         if (document.activeElement === cover) player.focus();

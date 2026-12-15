@@ -46,6 +46,7 @@ html:has(.mobile-work), html:has(.mobile-about) {
 .mobile-home .svg__container { inset: 0; width: 100%; height: auto; }
 
 body.mobile-about {
+  --page-end-space: 0px;
   margin: 0;
   height: auto;
   min-height: 100svh;
@@ -53,22 +54,69 @@ body.mobile-about {
   background: var(--stage-tone);
   isolation: isolate;
 }
-.mobile-about .about-column::before {
+.mobile-about .about-layout {
+  height: calc(100dvh - 52px);
+  box-sizing: border-box;
+  padding: 0 14px max(6px, env(safe-area-inset-bottom));
+  grid-template-rows: minmax(0, 1fr);
+}
+.mobile-about .about-column::before { content: none; }
+.mobile-about .about-layout::before {
+  content: "";
+  position: absolute;
+  inset: 0 6px max(6px, env(safe-area-inset-bottom));
+  max-width: calc(27rem + 16px);
+  margin: auto;
+  opacity: .8;
+  transition: opacity 2s ease-in-out;
   background: radial-gradient(ellipse closest-side, rgb(228 218 237 / 96%) 60%,
     rgb(210 192 225 / 88%) 84%, rgb(174 146 196 / 42%) 94%, transparent);
-  box-shadow: none;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
 }
 .mobile-about .about-nav { position: relative; height: 52px; }
 .mobile-about #about-stage {
   position: fixed;
   inset: 0;
-  /* Keep vertical page scrolling available on the OrbitControls surface. */
-  touch-action: pan-y !important;
+  touch-action: none !important;
 }
 .mobile-about #body-content { z-index: 1; }
-.mobile-about .about-column { touch-action: pan-y; }
+.mobile-about .about-column {
+  height: 100%;
+  min-height: 0;
+  padding: 6dvh min(7vw, 42px) 5dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  transition: opacity 2s ease-in-out;
+}
+.mobile-about .about-column > * { flex-shrink: 0; }
+.mobile-about .about-column :is(section + section, details) {
+  margin-top: 5px;
+  padding-top: 4px;
+}
+.mobile-about .about-column h2 { margin-bottom: 0; }
+.mobile-about .about-column address { gap: 0; }
+.mobile-about .about-column .about-resources { margin-inline: min(6vw, 36px); }
+.mobile-about .about-column:has(details[open]) > :is(section, .about-resources) {
+  margin-inline: 0;
+}
+.mobile-about.exploring-mouse .about-layout::before,
+.mobile-about.exploring-mouse .about-column {
+  opacity: 0;
+  pointer-events: none;
+}
+.mobile-about #xin-message {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 2s ease-in-out, visibility 0s 2s;
+}
+.mobile-about.exploring-mouse #xin-message {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
 .mobile-about #loading { inset: 60px auto auto 16px; pointer-events: none; }
 .mobile-about #controls { display: none; }
 .mobile-about .cv-book.about-cv { position: absolute; top: 68px; right: 20px; bottom: auto; }
@@ -127,13 +175,23 @@ body.mobile-work {
   padding: 0 3px 0 0;
   overflow-y: auto;
 }
-.mobile-work .scroll_container.soft-bottom-edge {
+.mobile-work .reading-copy {
+  display: flow-root;
+  font: inherit !important;
+  transform: scale(.94);
+}
+.mobile-work .reading-active > .reading-copy { transform: scale(1); }
+.mobile-work .reading-active + .intro-slider { --handle: #526d8b; }
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-work .reading-copy { transition: transform 160ms ease-out; }
+}
+.mobile-work :is(.scroll_container, .credit_container).soft-bottom-edge {
   mask-image: linear-gradient(black calc(100% - 1.5em), transparent);
 }
-.mobile-work .scroll_container.soft-top-edge {
+.mobile-work :is(.scroll_container, .credit_container).soft-top-edge {
   mask-image: linear-gradient(transparent, black 1em);
 }
-.mobile-work .scroll_container.soft-top-edge.soft-bottom-edge {
+.mobile-work :is(.scroll_container, .credit_container).soft-top-edge.soft-bottom-edge {
   mask-image: linear-gradient(transparent, black 1em, black calc(100% - 1.5em), transparent);
 }
 .mobile-work .credit_container {
@@ -141,7 +199,10 @@ body.mobile-work {
   overflow-wrap: anywhere;
   --type-note: var(--type-note-small);
   width: auto;
-  max-height: clamp(16rem, 43svh, 24rem);
+  /* The title and description set the row height. Credits scroll within it. */
+  contain: size;
+  align-self: stretch;
+  min-height: 0;
   padding: 0;
   overflow-y: auto;
   scrollbar-width: none;
@@ -152,7 +213,43 @@ body.mobile-work {
   grid-template-columns: var(--project-columns);
   gap: var(--project-gap);
 }
+.mobile-work .exhibition-collections:has(> figure + figure) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
 .mobile-work .exhibition-collections > figure { width: 100%; }
+.mobile-work .exhibition-collection figcaption > :is(.open-photo-album, .view-full-frame) {
+  text-align: left;
+}
+.mobile-work .video-playlist:not(:is(:fullscreen, .in-page-video)) figcaption {
+  display: grid;
+  grid-template-columns: 1fr repeat(2, clamp(25px, 8vw, 34px));
+}
+.mobile-work .video-playlist:not(:is(:fullscreen, .in-page-video)) figcaption > .view-full-frame {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+}
+.mobile-work .video-playlist:not(:is(:fullscreen, .in-page-video)) figcaption > button:not(.view-full-frame) {
+  grid-area: 1 / 2;
+  min-width: 0;
+  width: 100%;
+  height: 32px;
+  justify-content: flex-start;
+  padding-inline: 4px;
+  box-sizing: border-box;
+}
+.mobile-work .video-playlist:not(:is(:fullscreen, .in-page-video)) figcaption > button:last-of-type {
+  grid-column: 3;
+  justify-content: flex-end;
+}
+/* Let each half of the count activate its corresponding arrow. */
+.mobile-work .video-playlist:not(:is(:fullscreen, .in-page-video)) figcaption > small {
+  grid-area: 1 / 2 / 2 / 4;
+  font: 11px/1 Georgia, serif !important;
+  pointer-events: none;
+}
+.mobile-work .video-playlist figcaption > .others_text {
+  grid-column: 1 / -1;
+}
 .mobile-work .exhibition-collections > .others_text {
   grid-column: 1 / -1;
   min-width: 0;
@@ -175,7 +272,21 @@ body.mobile-work {
 
 .mobile-about .about-column { min-width: 0; }
 .mobile-about .about-column summary,
-.mobile-about .about-column address a { min-height: 44px; align-content: center; }
+.mobile-about .about-column address a { min-height: clamp(32px, 4.8dvh, 44px); align-content: center; }
+@media (max-height: 700px) {
+  .mobile-about .about-column {
+    padding: 6dvh 5vw;
+    --type-subheading: 14px;
+  }
+  .mobile-about .about-column .cv-book.about-cv { width: 42px; }
+  @layer typography {
+    .mobile-about .about-column .artist-bio p { line-height: 1.32 !important; }
+  }
+}
+@media (max-height: 610px) {
+  .mobile-about .about-column { --type-note: 13px; }
+  .mobile-about .artist-bio p + p { margin-top: .5em; }
+}
 .mobile-about #xin-message { position: absolute; }
 .mobile-about #floor-title {
   position: static;

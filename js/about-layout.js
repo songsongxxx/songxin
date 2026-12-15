@@ -1,8 +1,23 @@
 // Match the text edges to the ellipse painted by .about-column::before.
 const panel = document.querySelector('.about-column');
 const bio = panel.querySelector('.artist-bio');
+const phoneLayout = matchMedia('(max-width: 760px)');
+
+// Reveal the expanded entry inside the egg without moving the 3D stage.
+panel.addEventListener('toggle', event => {
+  if (!phoneLayout.matches || !event.target.matches('details')) return;
+  if (event.target.open) {
+    const entry = event.target.getBoundingClientRect();
+    const bounds = panel.getBoundingClientRect();
+    panel.scrollTop += Math.min(entry.top - bounds.top, Math.max(0, entry.bottom - bounds.bottom + 48));
+  } else if (!panel.querySelector('details[open]')) {
+    panel.scrollTop = 0;
+    fitEllipse();
+  }
+}, true);
 
 function fitEllipse() {
+  if (phoneLayout.matches && panel.querySelector('details[open]')) return;
   const box = panel.getBoundingClientRect();
   if (!box.width || !box.height) return;
   const rx = box.width / 2 + 8;

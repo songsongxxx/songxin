@@ -32,6 +32,7 @@
       const item = items[active];
       if (!item.src) item.src = item.dataset.src || item.dataset.full;
       item.hidden = false;
+      if (label === 'Video' && items.length > 1) total.textContent = (index + 1) + ' / ' + items.length;
       total.setAttribute('aria-label', unit + ' ' + (index + 1) + ' of ' + items.length);
     }
 
@@ -41,6 +42,21 @@
       figure.append(item);
     }
     if (label === 'Video') {
+      const playlist = items.length > 1;
+      const expanded = () => document.fullscreenElement === figure || figure.classList.contains('in-page-video');
+      const shareMute = document.body.hasAttribute('data-share-mute');
+      function playWithControls(video) {
+        video.controls = true;
+        video.play().catch(() => { video.controls = true; });
+      }
+      function changeVideo(step) {
+        const previous = items[active];
+        const continuePlaying = !previous.paused && !previous.muted;
+        show((active + step + items.length) % items.length);
+        const next = items[active];
+        if (expanded() || shareMute) next.muted = previous.muted;
+        if (expanded() || (shareMute && continuePlaying)) playWithControls(next);
+      }
       const fullFrame = document.createElement('button');
       fullFrame.type = 'button';
       fullFrame.className = 'view-full-frame';
@@ -51,44 +67,90 @@
       exitFrame.className = 'exit-full-frame';
       exitFrame.title = 'Exit full screen';
       exitFrame.setAttribute('aria-label', 'Exit full screen');
-      exitFrame.onclick = () => document.exitFullscreen();
+      function syncFrame() {
+        (expanded() ? exitFrame : fullFrame).focus({ preventScroll: true });
+      }
+      // A native video-only player cannot display the gallery navigation.
+      function expandInPage() {
+        figure.classList.add('in-page-video');
+        syncFrame();
+      }
+      exitFrame.onclick = () => {
+        if (document.fullscreenElement === figure) return document.exitFullscreen();
+        figure.classList.remove('in-page-video');
+        syncFrame();
+      };
       figure.append(exitFrame);
       figure.addEventListener('fullscreenchange', event => {
         if (event.target !== figure) return;
-        (document.fullscreenElement === figure ? exitFrame : fullFrame).focus({ preventScroll: true });
+        syncFrame();
       });
-      fullFrame.onclick = () => {
+      fullFrame.onclick = async () => {
         const video = items[active];
         video.controls = true;
-        if (figure.requestFullscreen && document.fullscreenEnabled) {
-          figure.requestFullscreen().catch(() => window.open(video.currentSrc || video.src, '_blank', 'noopener'));
-        } else if (video.webkitEnterFullscreen) {
-          video.webkitEnterFullscreen();
-        } else {
-          window.open(video.currentSrc || video.src, '_blank', 'noopener');
+        try {
+          if (figure.requestFullscreen && document.fullscreenEnabled) {
+            await figure.requestFullscreen();
+            return;
+          }
+          if (!playlist && video.webkitEnterFullscreen && video.webkitSupportsFullscreen !== false) {
+            video.webkitEnterFullscreen();
+            return;
+          }
+        } catch {
+          // Some embedded browsers deny fullscreen even when the API is present.
         }
+        expandInPage();
       };
       caption.append(fullFrame);
-    }
-    if (label === 'Video' && items.length > 1) {
-      for (const step of [-1, 1]) {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.textContent = step < 0 ? '←' : '→';
-        button.setAttribute('aria-label', (step < 0 ? 'Previous ' : 'Next ') + label.toLowerCase());
-        button.onclick = () => show((active + step + items.length) % items.length);
-        caption.append(button);
+      figure.addEventListener('keydown', event => {
+        if (!expanded()) return;
+        if (event.key === 'Escape' && figure.classList.contains('in-page-video')) exitFrame.click();
+        if (!playlist || event.target instanceof HTMLVideoElement) return;
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+          event.preventDefault();
+          changeVideo(event.key === 'ArrowLeft' ? -1 : 1);
+        }
+      });
+      if (playlist) {
+        figure.classList.add('video-playlist');
+        for (const item of items) item.controlsList?.add('nofullscreen');
+        for (const step of [-1, 1]) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.textContent = step < 0 ? '←' : '→';
+          button.setAttribute('aria-label', step < 0 ? 'Previous video' : 'Next video');
+          button.onclick = () => changeVideo(step);
+          caption.append(button);
+        }
+        let start;
+        figure.addEventListener('touchstart', event => {
+          const touch = event.touches[0];
+          // Leave the seek bar and playback controls to the browser.
+          start = expanded() && event.touches.length === 1 && event.target instanceof HTMLVideoElement &&
+            touch.clientY < figure.getBoundingClientRect().bottom - 80 ? touch : null;
+        }, { passive: true });
+        figure.addEventListener('touchcancel', () => { start = null; });
+        figure.addEventListener('touchend', event => {
+          if (!start || !expanded()) return;
+          const dx = event.changedTouches[0].clientX - start.clientX;
+          const dy = event.changedTouches[0].clientY - start.clientY;
+          start = null;
+          if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+          if (event.cancelable) event.preventDefault();
+          changeVideo(dx < 0 ? 1 : -1);
+        }, { passive: false });
       }
     }
     if (label === 'Photo' && !staticPhoto) {
       const openAlbum = document.createElement('button');
       openAlbum.type = 'button';
       openAlbum.className = 'open-photo-album';
-      openAlbum.textContent = items.length > 1 ? 'View all ' + items.length + ' images ↗' : 'View full image ↗';
+      openAlbum.textContent = items.length > 1 ? 'View all ' + items.length + ' images' : 'View full image';
       openAlbum.setAttribute('aria-haspopup', 'dialog');
       openAlbum.onclick = () => items[active].click();
       caption.append(openAlbum);
-    } else if (label === 'Video') {
+    } else if (label === 'Video' && (items.length > 1 || !items[0].hasAttribute('data-silent'))) {
       caption.append(total);
     }
     figure.append(caption);

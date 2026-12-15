@@ -92,10 +92,11 @@
   border-top: 1px solid #d5d1d7;
 }
 .project-panel-body dd { margin: 0; }
-.project-panel-body dl :is(dt, dd) { overflow-wrap: normal; }
+.project-panel-body dl :is(dt, dd) { min-width: 0; overflow-wrap: anywhere; }
 .archive-cover figcaption { flex-wrap: wrap; gap: .25em .75em; }
 .archive-cover figcaption small { white-space: nowrap; }
 @media (min-width: 761px) {
+  .project-panel-body { max-height: min(32vh, 18rem, calc(38vw - 104px)); }
   .project-panels details[open]:has(dl) { width: 28rem; }
 }
 @media (max-width: 760px) {
