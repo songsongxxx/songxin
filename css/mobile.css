@@ -144,11 +144,6 @@ body.mobile-work {
   padding: 0;
   overflow-y: auto;
 }
-.mobile-work .transmedia-credits {
-  --type-note: 12px;
-  --type-note-small: 10px;
-  --collection-credit-size: var(--type-note-small);
-}
 .mobile-work .exhibition-collections {
   display: grid;
   grid-template-columns: var(--project-columns);
@@ -156,9 +151,6 @@ body.mobile-work {
 }
 .mobile-work .exhibition-collections > figure { width: 100%; }
 .mobile-work .exhibition-collections > .others_text {
-  --type-note: 10px;
-  --type-note-small: var(--type-note);
-  --collection-credit-size: var(--type-note);
   grid-column: 1 / -1;
   min-width: 0;
 }

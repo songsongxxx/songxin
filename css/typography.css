@@ -41,26 +41,47 @@
   .mobile-work .title_container h2 { font-size: var(--type-subheading) !important; }
   .mobile-work .title_container :is(h1, h2) * { font-size: inherit !important; }
 
-  /* Legacy gallery captions use heading and span markup throughout. */
-  .mobile-work :is(.others_text, .credit_container) {
+  /* Exhibition credits in the project introduction. */
+  .mobile-work .credit_container {
     font-size: var(--type-note) !important;
     font-weight: 400 !important;
     line-height: 1.45 !important;
   }
-  .mobile-work .others_text *,
   .mobile-work .credit_container :where(h2, h3, span, tspan, p, a, em, br) {
     font-size: inherit !important;
     font-weight: inherit !important;
     line-height: inherit !important;
   }
-  .mobile-work .others_text [style*="color:grey"],
-  .mobile-work .others_text small {
-    font-size: var(--type-note-small) !important;
+  /* Use the Transmedia caption scale for project media, including legacy markup. */
+  :is(.mobile-work .others_text, .mobile-contribution figcaption) {
+    --caption-title: 14px;
+    --caption-copy: 11px;
+    --caption-leading: 20.3px;
   }
-  .mobile-work .exhibition-collections .others_text :is([style*="color:grey"], [style*="color: grey"]) {
-    font-size: var(--collection-credit-size, 11px) !important;
+  @media (max-width: 760px) {
+    :is(.mobile-work .others_text, .mobile-contribution figcaption) {
+      --caption-title: 12px;
+      --caption-copy: 10px;
+      --caption-leading: 17.4px;
+    }
   }
-
+  .mobile-work .others_text, .mobile-contribution figcaption,
+  :is(.mobile-work .others_text, .mobile-contribution figcaption) * {
+    font-family: var(--reading-face) !important;
+    font-size: var(--caption-copy) !important;
+    font-weight: 400 !important;
+    font-style: normal !important;
+    line-height: var(--caption-leading) !important;
+    color: #838383 !important;
+  }
+  /* Older headings contain the date and credits after the first span. */
+  .mobile-work .others_text > h2,
+  .mobile-work .others_text > h2 > :is(tspan, span):first-child,
+  .mobile-work .others_text > h2 > tspan:first-child > tspan,
+  body.mobile-contribution figcaption {
+    font-size: var(--caption-title) !important;
+  }
+  .mobile-work .others_text :is(h2, p) { margin: 0; }
   .mobile-work .scroll_container {
     font-size: var(--type-body) !important;
     font-weight: 400 !important;
@@ -81,6 +102,15 @@
     font-size: var(--type-note) !important;
   }
 
+  .mobile-work .credit_container summary[aria-label="Exhibition details"] {
+    font-size: 1em !important;
+    line-height: 1 !important;
+    text-decoration: none !important;
+  }
+  .mobile-work .credit_container summary[aria-label="Exhibition details"]::marker {
+    font-size: 1em;
+  }
+
   .mobile-work .exhibition-credits h2 {
     display: grid;
     row-gap: 2px;
@@ -98,7 +128,6 @@
   }
 
   .mobile-contribution { --type-title: clamp(1.5rem, 2.6vw, 2rem); }
-  .mobile-contribution figcaption small { font-size: var(--type-note-small) !important; }
 
   @scope (body:not(.mobile-work)) {
     body, .about-column, .artist-bio, p, address, .scroll_container,
@@ -165,4 +194,45 @@
 
     .about-column strong { font-weight: 600 !important; }
   }
+}
+
+/* Expandable programme notes in the project credits column. */
+.mobile-work .credit_container .event-info,
+.mobile-work .credit_container .event-info * {
+  font: inherit !important;
+  overflow-wrap: anywhere;
+}
+.credit_container .event-info { margin-top: .4em; }
+.credit_container :is(.event-info, h2) + h2 { margin-top: 1.5em; }
+.credit_container .event-info :is(summary, a) {
+  text-decoration: underline;
+  text-underline-offset: .14em;
+  cursor: pointer;
+}
+.credit_container .event-info p { margin: .65em 0; max-width: 60ch; }
+.credit_container .event-info :is(summary, a):focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* Keep the last caption clear of the viewport edge. */
+:root { --page-end-space: clamp(64px, 12svh, 144px); }
+
+.mobile-work #body-content {
+  box-sizing: border-box;
+  height: auto;
+  min-height: calc(100svh + var(--page-end-space));
+  padding-bottom: var(--page-end-space);
+}
+
+:is(.mobile-home, .mobile-about) #body-content {
+  padding-bottom: var(--page-end-space);
+}
+
+body:is(.mobile-contributions, .mobile-contribution) > main {
+  margin-bottom: var(--page-end-space);
+}
+
+body:is(.mobile-about, .mobile-contributions, .mobile-contribution) {
+  min-height: calc(100svh + var(--page-end-space));
 }

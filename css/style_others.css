@@ -1,4 +1,4 @@
-﻿html, body {
+html, body {
     height: 100vh;
     margin: 0%;
     overflow: auto;
@@ -97,7 +97,7 @@ p {
 }
 
 @media (min-width: 761px) {
-    .bottom_container { transform: translateY(6%); }
+    .bottom_container { transform: translateY(6%); padding-bottom: var(--page-end-space); }
 }
 
 

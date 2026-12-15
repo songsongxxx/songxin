@@ -134,14 +134,6 @@ img{
 .svg__container .visited-title textPath {
     fill: #526d86 !important;
 }
-.project-trail { pointer-events: none; }
-.project-trail path {
-    fill: none;
-    stroke: #7793a9;
-    stroke-opacity: .52;
-    stroke-width: 1;
-    vector-effect: non-scaling-stroke;
-}
 .artwork-index-title {
   font-size: 6px;
   font-weight: bold;

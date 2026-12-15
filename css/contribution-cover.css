@@ -86,12 +86,18 @@
 .project-panel-body a { color: inherit; }
 .project-panel-body dl div {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10em), 1fr));
   gap: .6em;
   padding: .35em 0;
   border-top: 1px solid #d5d1d7;
 }
 .project-panel-body dd { margin: 0; }
+.project-panel-body dl :is(dt, dd) { overflow-wrap: normal; }
+.archive-cover figcaption { flex-wrap: wrap; gap: .25em .75em; }
+.archive-cover figcaption small { white-space: nowrap; }
+@media (min-width: 761px) {
+  .project-panels details[open]:has(dl) { width: 28rem; }
+}
 @media (max-width: 760px) {
   .project-cover:has(details[open]) { display: flex; flex-direction: column; }
   .project-cover:has(details[open]) .project-panels {

@@ -8,6 +8,7 @@
     const unit = label === 'Photo' ? 'image' : 'video';
     total.textContent = items.length + ' ' + unit + (items.length === 1 ? '' : 's');
     total.setAttribute('aria-live', 'polite');
+    const staticPhoto = label === 'Photo' && items.length === 1 && items[0].hasAttribute('data-static');
     let active = 0;
 
     function show(index) {
@@ -22,7 +23,7 @@
 
     for (const item of items) {
       item.hidden = true;
-      if (item instanceof HTMLImageElement) item.classList.add('clickable-image');
+      if (item instanceof HTMLImageElement && !staticPhoto) item.classList.add('clickable-image');
       figure.append(item);
     }
     if (label === 'Video') {
@@ -65,7 +66,7 @@
         caption.append(button);
       }
     }
-    if (label === 'Photo') {
+    if (label === 'Photo' && !staticPhoto) {
       const openAlbum = document.createElement('button');
       openAlbum.type = 'button';
       openAlbum.className = 'open-photo-album';
@@ -73,7 +74,7 @@
       openAlbum.setAttribute('aria-haspopup', 'dialog');
       openAlbum.onclick = () => items[active].click();
       caption.append(openAlbum);
-    } else {
+    } else if (label === 'Video') {
       caption.append(total);
     }
     figure.append(caption);
