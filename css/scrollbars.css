@@ -1,12 +1,14 @@
 :root { --scroll-thumb: #434146; }
 
 .description_container:has(> .intro-slider) { position: relative; }
-.mobile-work .top_container .scroll_container:has(+ .intro-slider) {
+.mobile-work .text_container { position: relative; }
+.mobile-work .text_container:has(> .credit_container + .intro-slider) { position: relative; }
+.mobile-work :is(.top_container .scroll_container, .credit_container):has(+ .intro-slider) {
   box-sizing: border-box;
   padding-right: 9px;
   scrollbar-width: none;
 }
-.scroll_container:has(+ .intro-slider)::-webkit-scrollbar { display: none; }
+.mobile-work :is(.scroll_container, .credit_container):has(+ .intro-slider)::-webkit-scrollbar { display: none; }
 
 .intro-slider {
   position: absolute;

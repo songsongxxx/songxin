@@ -1,6 +1,8 @@
 document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('body-content').classList.add('show-content');
-  for (const introduction of document.querySelectorAll('.mobile-work .description_container .scroll_container')) {
+  if (window.matchMedia('(max-width: 760px)').matches) for (const introduction of document.querySelectorAll(
+    '.mobile-work .description_container .scroll_container, .mobile-work .credit_container'
+  )) {
     const slider = document.createElement('input');
     slider.type = 'range';
     slider.className = 'intro-slider';

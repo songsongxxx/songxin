@@ -80,15 +80,6 @@ body.modal-open {
 }
 .touch-preview figure { margin: 0; }
 .touch-preview img { max-width: 90vw; max-height: 72dvh; object-fit: contain; }
-.touch-preview figcaption::after {
-  content: "View project →";
-  display: block;
-  margin-top: .4em;
-  color: inherit;
-  font-size: 12px;
-  text-shadow: none;
-  text-decoration: underline;
-}
 @media (prefers-reduced-motion: no-preference) {
   .hover-preview.show figure { animation: preview-breathe 3.2s ease-in-out infinite; }
   @keyframes preview-breathe { 50% { transform: scale(1.018); } }

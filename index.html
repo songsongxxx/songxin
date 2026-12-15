@@ -395,8 +395,6 @@
                     preview.classList.toggle('touch-preview', tapped);
                     const title = a.dataset.caption || a.dataset.title || '';
                     const year = a.dataset.year || '';
-                    const subtitle = a.dataset.subtitle || '';
-
                     preview.style.setProperty('--preview-accent', a.dataset.accent);
                     pImg.alt = title || 'project image';
 
@@ -411,13 +409,6 @@
                         y.className = 'hp-year';
                         y.textContent = ` · ${year}`;
                         pCap.appendChild(y);
-                    }
-
-                    if (subtitle) {
-                        const s = document.createElement('div');
-                        s.className = 'hp-subtitle';
-                        s.textContent = subtitle;
-                        pCap.appendChild(s);
                     }
 
                     preview.classList.add('show');
