@@ -21,7 +21,7 @@
   let timer;
   let frame = 0;
   let x = 0, y = 0;
-  const assetRoot = new URL('../assets/', document.currentScript.src);
+  const assetRoot = new URL('../assets/shared/cursors/', document.currentScript.src);
   const arrows = new Map();
   let direction = -1; // Right and up at rest.
   let lastPoint;

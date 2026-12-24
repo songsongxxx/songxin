@@ -2,7 +2,7 @@
   const book = document.querySelector('.cv-book');
   if (!book || typeof HTMLDialogElement === 'undefined') return;
 
-  const pages = ['assets/cv/page-1.png', 'assets/cv/page-2.png', 'assets/cv/page-3.png'];
+  const pages = ['assets/about/cv/page-1.png', 'assets/about/cv/page-2.png', 'assets/about/cv/page-3.png'];
   const reader = document.createElement('dialog');
   reader.className = 'cv-reader';
   reader.setAttribute('aria-labelledby', 'cv-heading');
