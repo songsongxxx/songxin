@@ -9,7 +9,7 @@
   reader.innerHTML = `
     <header class="cv-bar">
       <h2 id="cv-heading">Song Xin</h2>
-      <a class="cv-download" download="Song Xin - CV.pdf">Download PDF ↓</a>
+      <a class="cv-download" download="Song Xin – CV.pdf">Download PDF ↓</a>
       <button type="button" class="cv-close" aria-label="Close CV" autofocus>×</button>
     </header>
     <div class="cv-paper">
