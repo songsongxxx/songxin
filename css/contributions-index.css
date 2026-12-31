@@ -215,7 +215,7 @@ html:has(.mobile-contributions) { overflow-x: clip; }
 .caption > * { grid-column: 2; }
 .caption > span { color: #625d65; }
 .caption strong { line-height: 1.15; }
-.project:is(:hover, :focus-visible) strong { text-decoration: underline; text-underline-offset: .18em; }
+.project:is(:hover, :active, :focus-visible) strong { font-style: italic; }
 .project:focus-visible { outline: 2px solid #67596f; outline-offset: -3px; }
 
 @media (max-width: 960px) {
